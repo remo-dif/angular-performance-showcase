@@ -20,7 +20,7 @@ Open [localhost:4200](http://localhost:4200). The demo uses synthetic data.
 pnpm exec playwright install chromium
 pnpm test --watch=false
 pnpm e2e
-pnpm measure
+pnpm measure --label baseline
 ```
 
 See the [measurement protocol](docs/measurement-protocol.md) for settings, browser
