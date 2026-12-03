@@ -122,3 +122,20 @@ under comparable conditions. This is a lab comparison, not field INP.
 - **Measured before/after:** Pending.
 - **Verdict:** Pending.
 - **Surprises:** Pending.
+
+## Post-measurement review fixes
+
+- **What changed:** Constrained virtual-scroll rows and cards to the available
+  width, with a compact narrow-screen layout; added Tab and Shift+Tab movement
+  across rendered-range boundaries; reset the viewport to the top when search
+  or category changes; and strengthened e2e checks for decoded image identity,
+  recycled-row priority, filtered position, and narrow-screen button bounds.
+- **Benchmark clarification:** Renamed “Action to ready frame” to “Benchmark
+  target to ready frame” in summaries regenerated from stored samples. For
+  search/category, readiness is the product-count text followed by a frame;
+  it does not prove that visible result rows match the filter. No benchmark
+  scenario, readiness condition, or measurement was changed or rerun here.
+- **Validation:** `pnpm test --watch=false`, `pnpm e2e`, and `pnpm build:prod`
+  pass. These fixes have not been performance-measured. Previously recorded
+  Step 1 and Step 2 results describe their original measured code commits only;
+  do not treat them as measurements of the review-fixed worktree.

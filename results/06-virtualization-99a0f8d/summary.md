@@ -14,6 +14,8 @@ Lighthouse timing audits are in milliseconds. Total byte weight is in bytes, DOM
 Simulated Lighthouse throttling is near-deterministic under comparable conditions.
 p75 uses nearest rank. Event rows use the largest observed value per event name and metric in each repetition. Missing entries do not count as zero.
 
+Benchmark target-to-frame timing ends when that scenario’s readiness selector matches and a subsequent animation frame completes. For search and category this validates the product-count text, not visible product-row identity.
+
 ## Interaction comparison
 
 Each repetition contributes the maximum observed duration among entries with a nonzero interactionId. This lab metric is not field INP.
@@ -66,19 +68,19 @@ Each repetition contributes the maximum observed duration among entries with a n
 | products | dom-size | 7 | 147.00 | 147.00 | 147.00 | 147.00 |
 | products | mainthread-work-breakdown | 7 | 571.32 | 575.91 | 561.96 | 586.47 |
 | products | interactive | 7 | 9449.01 | 9449.96 | 9445.85 | 9449.99 |
-| category | Action to ready frame (ms) | 15 | 29.70 | 31.00 | 24.20 | 34.40 |
+| category | Benchmark target to ready frame (ms) | 15 | 29.70 | 31.00 | 24.20 | 34.40 |
 | category | Long task count | 15 | 0.00 | 0.00 | 0.00 | 0.00 |
 | category | Action-window blocking (ms) | 15 | 0.00 | 0.00 | 0.00 | 0.00 |
-| navigation | Action to ready frame (ms) | 15 | 41.70 | 44.10 | 39.30 | 89.90 |
+| navigation | Benchmark target to ready frame (ms) | 15 | 41.70 | 44.10 | 39.30 | 89.90 |
 | navigation | Long task count | 15 | 0.00 | 0.00 | 0.00 | 0.00 |
 | navigation | Action-window blocking (ms) | 15 | 0.00 | 0.00 | 0.00 | 0.00 |
-| orders | Action to ready frame (ms) | 15 | 2767.50 | 2929.40 | 2532.30 | 3060.60 |
+| orders | Benchmark target to ready frame (ms) | 15 | 2767.50 | 2929.40 | 2532.30 | 3060.60 |
 | orders | Long task count | 15 | 3.00 | 3.00 | 2.00 | 3.00 |
 | orders | Action-window blocking (ms) | 15 | 2467.00 | 2565.00 | 2365.00 | 2661.00 |
-| search-three-keys | Action to ready frame (ms) | 15 | 138.40 | 139.90 | 131.60 | 143.70 |
+| search-three-keys | Benchmark target to ready frame (ms) | 15 | 138.40 | 139.90 | 131.60 | 143.70 |
 | search-three-keys | Long task count | 15 | 0.00 | 0.00 | 0.00 | 0.00 |
 | search-three-keys | Action-window blocking (ms) | 15 | 0.00 | 0.00 | 0.00 | 0.00 |
-| search | Action to ready frame (ms) | 15 | 34.00 | 35.60 | 28.10 | 39.80 |
+| search | Benchmark target to ready frame (ms) | 15 | 34.00 | 35.60 | 28.10 | 39.80 |
 | search | Long task count | 15 | 0.00 | 0.00 | 0.00 | 0.00 |
 | search | Action-window blocking (ms) | 15 | 0.00 | 0.00 | 0.00 | 0.00 |
 | chunk-2VMXMS7J.js | Raw bytes | 1 | 661.00 | 661.00 | 661.00 | 661.00 |

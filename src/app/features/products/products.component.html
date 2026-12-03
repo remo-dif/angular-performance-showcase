@@ -16,7 +16,7 @@
         aria-label="Search products"
         placeholder="Search products..."
         [ngModel]="searchQuery()"
-        (ngModelChange)="searchQuery.set($event)"
+        (ngModelChange)="updateSearchQuery($event)"
         class="search-input"
       />
     </div>
@@ -26,7 +26,7 @@
       <select
         id="category"
         [ngModel]="selectedCategory()"
-        (ngModelChange)="selectedCategory.set($event)"
+        (ngModelChange)="updateCategory($event)"
         class="category-select"
       >
         <option value="all">All Categories</option>
@@ -56,11 +56,12 @@
         <div
           class="product-list-item"
           *cdkVirtualFor="let product of products; let index = index; let count = count"
+          [attr.data-product-index]="index"
           role="listitem"
           [attr.aria-posinset]="index + 1"
           [attr.aria-setsize]="count"
         >
-          <div class="product-card">
+          <div class="product-card" (keydown)="onProductKeydown($event, index)">
             <div class="product-image-wrapper">
               <picture>
                 <source type="image/webp" [srcset]="product.image.webpSrcset" />

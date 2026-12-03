@@ -73,7 +73,7 @@ export async function summarize(directory) {
     const completed = repetitions.filter(run => Number.isFinite(run.durationMs));
     const observed = completed.filter(run => run.events?.length > 0).length;
     coverage.push(`- ${scenario}: ${completed.length}/${repetitionsPerScenario ?? repetitions.length} completed, ${observed} with Event Timing entries.`);
-    rows.push(row(scenario, 'Action to ready frame (ms)', completed.map(run => run.durationMs)));
+    rows.push(row(scenario, 'Benchmark target to ready frame (ms)', completed.map(run => run.durationMs)));
     if (!repetitionsPerScenario) continue;
     const largestEventDurations = completed.map(run => Math.max(...run.events
       .filter(event => event.interactionId > 0).map(event => event.totalDurationMs)));
@@ -103,6 +103,7 @@ export async function summarize(directory) {
     'Lighthouse timing audits are in milliseconds. Total byte weight is in bytes, DOM size is an element count, and CLS is unitless.',
     'Simulated Lighthouse throttling is near-deterministic under comparable conditions.',
     'p75 uses nearest rank. Event rows use the largest observed value per event name and metric in each repetition. Missing entries do not count as zero.', '',
+    'Benchmark target-to-frame timing ends when that scenario’s readiness selector matches and a subsequent animation frame completes. For search and category this validates the product-count text, not visible product-row identity.', '',
     '## Interaction comparison', '',
     'Each repetition contributes the maximum observed duration among entries with a nonzero interactionId. This lab metric is not field INP.', '',
     '| Scenario | Largest Event Timing duration (ms), median (min–max) | Action-window blocking (ms), median (min–max) | Long-task count, median (min–max) |',

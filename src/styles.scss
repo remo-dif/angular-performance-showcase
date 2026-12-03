@@ -78,6 +78,10 @@ body {
   overflow-x: hidden;
 }
 
+.products-viewport .cdk-virtual-scroll-content-wrapper {
+  width: 100%;
+}
+
 // Typography Styles
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
