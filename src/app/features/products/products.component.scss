@@ -133,7 +133,10 @@
   background: var(--color-bg-secondary);
   border-radius: var(--border-radius-md);
   border: 1px solid rgba(255, 255, 255, 0.03);
-  transition: all var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
   height: calc(var(--product-item-size, 176px) - 16px);
 
   &:hover {

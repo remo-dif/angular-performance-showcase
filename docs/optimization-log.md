@@ -131,8 +131,10 @@ under comparable conditions. This is a lab comparison, not field INP.
   or category changes; and strengthened e2e checks for decoded image identity,
   recycled-row priority, filtered position, and narrow-screen button bounds.
   This follow-up also skips disabled product buttons when moving focus across
-  the virtual range, scales fixed row size with the root font size, and tests
-  1x/2x WebP plus decoded JPEG fallback and recycled-image loading priority.
+  the virtual range based on the next enabled row, and recalculates the shared
+  CDK/CSS row size when root font size changes at runtime. Tests cover disabled
+  rows at either rendered boundary, live 200% text scaling, 1x/2x WebP, decoded
+  JPEG fallback, and recycled-image loading priority.
 - **Benchmark clarification:** Renamed “Action to ready frame” to “Benchmark
   target to ready frame” in summaries regenerated from stored samples. The
   timestamp is captured inside the next animation-frame callback after the

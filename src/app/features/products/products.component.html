@@ -48,8 +48,7 @@
     @if (products.length > 0) {
       <cdk-virtual-scroll-viewport
         class="products-viewport"
-        [itemSize]="productItemSize"
-        [style.--product-item-size]="productItemSize + 'px'"
+        [itemSize]="productItemSize()"
         role="list"
         aria-label="Product results"
         tabindex="0"
@@ -57,6 +56,7 @@
         <div
           class="product-list-item"
           *cdkVirtualFor="let product of products; let index = index; let count = count"
+          [style.--product-item-size]="productItemSize() + 'px'"
           [attr.data-product-index]="index"
           role="listitem"
           [attr.aria-posinset]="index + 1"

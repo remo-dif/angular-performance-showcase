@@ -41,24 +41,29 @@ async function visibleProductImages(page: Page) {
   });
 }
 
-async function scrollToRenderedBoundary(
+async function findDisabledRenderedBoundary(
   viewport: Locator,
-  productIndex: number,
+  stocks: number[],
   boundary: 'start' | 'end',
-): Promise<void> {
-  const aligned = await viewport.evaluate(async (element: HTMLElement, target) => {
-    const itemSize = Number.parseFloat(getComputedStyle(element).getPropertyValue('--product-item-size'));
-    for (let offset = -20; offset <= 20; offset++) {
-      element.scrollTop = Math.max(0, (target.productIndex + offset) * itemSize);
-      await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
-      await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+): Promise<number> {
+  return viewport.evaluate(async (element: HTMLElement, target) => {
+    const itemSize = Number.parseFloat(
+      getComputedStyle(element.querySelector<HTMLElement>('[data-product-index]')!)
+        .getPropertyValue('--product-item-size'),
+    );
+    for (let scrollIndex = 0; scrollIndex < 250; scrollIndex++) {
+      element.scrollTop = scrollIndex * itemSize;
+      await new Promise<void>(resolve => requestAnimationFrame(() =>
+        requestAnimationFrame(() => resolve())));
       const items = [...element.querySelectorAll<HTMLElement>('[data-product-index]')];
       const item = target.boundary === 'start' ? items[0] : items.at(-1);
-      if (Number(item?.dataset['productIndex']) === target.productIndex) return true;
+      const index = Number(item?.dataset['productIndex']);
+      if (target.stocks[index] === 0 && target.stocks[index - 1] > 0 && target.stocks[index + 1] > 0) {
+        return index;
+      }
     }
-    return false;
-  }, { productIndex, boundary });
-  expect(aligned, `product ${productIndex} reaches the rendered ${boundary} boundary`).toBe(true);
+    return -1;
+  }, { stocks, boundary });
 }
 
 test('loads the dashboard and feature routes', async ({ page }) => {
@@ -208,52 +213,49 @@ test('keeps product controls inside the viewport on narrow screens', async ({ pa
 });
 
 test('skips disabled product buttons at both virtual-scroll keyboard boundaries', async ({ page }) => {
+  test.setTimeout(60_000);
   await page.goto('/products');
   await expect(page.getByTestId('product-count')).toHaveText('5000 products');
 
   const products = await page.request.get('/fixtures/products.json').then(response => response.json()) as
     Array<{ stock: number }>;
-  const disabledIndex = products.findIndex((product, index) =>
-    index > 0 && index < products.length - 1 &&
-    product.stock === 0 && products[index - 1].stock > 0 && products[index + 1].stock > 0);
-  expect(disabledIndex).toBeGreaterThan(0);
-
-  const beforeIndex = disabledIndex - 1;
-  const afterIndex = disabledIndex + 1;
+  const stocks = products.map(product => product.stock);
   const viewport = page.getByRole('list', { name: 'Product results' });
 
-  await scrollToRenderedBoundary(viewport, beforeIndex, 'end');
-  await viewport.locator(`[data-product-index="${beforeIndex}"] button`).focus();
+  const endDisabledIndex = await findDisabledRenderedBoundary(viewport, stocks, 'end');
+  expect(endDisabledIndex).toBeGreaterThan(0);
+  await expect(viewport.locator('[data-product-index]').last())
+    .toHaveAttribute('data-product-index', String(endDisabledIndex));
+  await viewport.locator(`[data-product-index="${endDisabledIndex - 1}"] button`).focus();
   await page.keyboard.press('Tab');
   await expect.poll(() => page.evaluate(() => Number(
     document.activeElement?.closest<HTMLElement>('[data-product-index]')?.dataset['productIndex'] ?? -1,
-  ))).toBe(afterIndex);
+  ))).toBe(endDisabledIndex + 1);
 
-  await scrollToRenderedBoundary(viewport, afterIndex, 'start');
-  await viewport.locator(`[data-product-index="${afterIndex}"] button`).focus();
+  const startDisabledIndex = await findDisabledRenderedBoundary(viewport, stocks, 'start');
+  expect(startDisabledIndex).toBeGreaterThan(0);
+  await expect(viewport.locator('[data-product-index]').first())
+    .toHaveAttribute('data-product-index', String(startDisabledIndex));
+  await viewport.locator(`[data-product-index="${startDisabledIndex + 1}"] button`).focus();
   await page.keyboard.press('Shift+Tab');
   await expect.poll(() => page.evaluate(() => Number(
     document.activeElement?.closest<HTMLElement>('[data-product-index]')?.dataset['productIndex'] ?? -1,
-  ))).toBe(beforeIndex);
+  ))).toBe(startDisabledIndex - 1);
 });
 
 test('keeps product controls inside rows when the root text size is enlarged', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
-  await page.route('**/products', async (route) => {
-    const response = await route.fetch();
-    const html = await response.text();
-    await route.fulfill({
-      response,
-      body: html.replace('<head>', '<head><style>html { font-size: 200% !important; }</style>'),
-    });
-  });
   await page.goto('/products');
 
   const viewport = page.getByRole('list', { name: 'Product results' });
   const row = viewport.getByRole('listitem').first();
   const card = row.locator('.product-card');
   const button = card.getByRole('button');
+  await expect(row).toBeVisible();
+  expect((await row.boundingBox())?.height).toBe(176);
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   await expect(button).toBeVisible();
+  await expect.poll(() => row.boundingBox().then(bounds => bounds?.height)).toBeGreaterThan(176);
   const [rowBounds, cardBounds, buttonBounds] = await Promise.all([
     row.boundingBox(),
     card.boundingBox(),
