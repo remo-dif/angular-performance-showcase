@@ -18,6 +18,14 @@ p75 uses nearest rank. Event rows use the largest observed value per event name 
 
 Each repetition contributes the maximum observed duration among entries with a nonzero interactionId. This lab metric is not field INP.
 
+| Scenario | Largest Event Timing duration (ms), median (min–max) | Action-window blocking (ms), median (min–max) | Long-task count, median (min–max) |
+| --- | ---: | ---: | ---: |
+| category | 528.00 (488.00–616.00) | 417.00 (379.00–523.00) | 2.00 (2.00–2.00) |
+| navigation | 384.00 (336.00–440.00) | 304.00 (252.00–361.00) | 1.00 (1.00–2.00) |
+| orders | 376.00 (328.00–464.00) | 3738.00 (3485.00–3900.00) | 4.00 (3.00–5.00) |
+| search-three-keys | 56.00 (40.00–80.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+| search | 912.00 (816.00–1032.00) | 818.00 (722.00–954.00) | 2.00 (2.00–2.00) |
+
 | Scenario | Metric | Samples | Median | p75 | Min | Max |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | category | Slowest observed interaction (ms) | 15 | 528.00 | 544.00 | 488.00 | 616.00 |

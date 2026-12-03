@@ -22,6 +22,14 @@ function row(scenario, metric, samples) {
   return `| ${scenario} | ${metric} | ${sorted.length} | ${median.toFixed(2)} | ${p75.toFixed(2)} | ${sorted[0].toFixed(2)} | ${sorted.at(-1).toFixed(2)} |`;
 }
 
+function rangeSummary(samples) {
+  const sorted = samples.filter(Number.isFinite).sort((a, b) => a - b);
+  if (!sorted.length) return '—';
+  const mid = Math.floor(sorted.length / 2);
+  const median = sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+  return `${median.toFixed(2)} (${sorted[0].toFixed(2)}–${sorted.at(-1).toFixed(2)})`;
+}
+
 export async function summarize(directory) {
   const read = async path => JSON.parse(await readFile(`${directory}/${path}`, 'utf8'));
   const { environment, chunks } = await read('bundle.json');
@@ -57,6 +65,7 @@ export async function summarize(directory) {
   }
   const coverage = [];
   const interactionRows = [];
+  const interactionSummaryRows = [];
   const eventRows = [];
   for (const file of (await readdir(`${directory}/interactions`)).filter(name => name.endsWith('.json')).sort()) {
     const { repetitions, repetitionsPerScenario } = await read(`interactions/${file}`);
@@ -66,8 +75,10 @@ export async function summarize(directory) {
     coverage.push(`- ${scenario}: ${completed.length}/${repetitionsPerScenario ?? repetitions.length} completed, ${observed} with Event Timing entries.`);
     rows.push(row(scenario, 'Action to ready frame (ms)', completed.map(run => run.durationMs)));
     if (!repetitionsPerScenario) continue;
-    interactionRows.push(row(scenario, 'Slowest observed interaction (ms)', completed.map(run =>
-      Math.max(...run.events.filter(event => event.interactionId > 0).map(event => event.totalDurationMs)))));
+    const largestEventDurations = completed.map(run => Math.max(...run.events
+      .filter(event => event.interactionId > 0).map(event => event.totalDurationMs)));
+    interactionRows.push(row(scenario, 'Slowest observed interaction (ms)', largestEventDurations));
+    interactionSummaryRows.push(`| ${scenario} | ${rangeSummary(largestEventDurations)} | ${rangeSummary(completed.map(run => run.blockingMs))} | ${rangeSummary(completed.map(run => run.longTaskCount))} |`);
     rows.push(row(scenario, 'Long task count', completed.map(run => run.longTaskCount)));
     rows.push(row(scenario, 'Action-window blocking (ms)', completed.map(run => run.blockingMs)));
     const eventNames = new Set(completed.flatMap(run => run.events.map(event => event.name)));
@@ -94,6 +105,9 @@ export async function summarize(directory) {
     'p75 uses nearest rank. Event rows use the largest observed value per event name and metric in each repetition. Missing entries do not count as zero.', '',
     '## Interaction comparison', '',
     'Each repetition contributes the maximum observed duration among entries with a nonzero interactionId. This lab metric is not field INP.', '',
+    '| Scenario | Largest Event Timing duration (ms), median (min–max) | Action-window blocking (ms), median (min–max) | Long-task count, median (min–max) |',
+    '| --- | ---: | ---: | ---: |',
+    ...interactionSummaryRows, '',
     '| Scenario | Metric | Samples | Median | p75 | Min | Max |',
     '| --- | --- | ---: | ---: | ---: | ---: | ---: |',
     ...interactionRows, '',
