@@ -1,18 +1,28 @@
 <div class="page">
   <h1>🛒 Orders Management</h1>
-  @if (orders.isLoading()) {
-    <p>Loading orders...</p>
-  } @else if (orders.error()) {
+  @if (pageCount() > 1) {
+    <nav class="pagination" aria-label="Orders pagination">
+      <button type="button" [disabled]="page() === 1" [attr.aria-disabled]="orderPage.isLoading() || null" (click)="changePage(-1)">Previous</button>
+      <span aria-live="polite">Page {{ page() }} of {{ pageCount() }}</span>
+      <button type="button" [disabled]="page() === pageCount()" [attr.aria-disabled]="orderPage.isLoading() || null" (click)="changePage(1)">Next</button>
+    </nav>
+  }
+  @if (orderPage.isLoading()) {
+    <p role="status">Loading orders...</p>
+  } @else if (orderPage.error()) {
     <p role="alert">Could not load orders.</p>
-  } @else {
-    <p>{{ orders.value().length }} orders</p>
-    <table>
-      <thead><tr><th>Order</th><th>Product</th><th>Quantity</th><th>Total (USD)</th></tr></thead>
-      <tbody>
-        @for (order of orders.value(); track $index) {
-          <tr><td>{{ order.id }}</td><td>{{ order.product }}</td><td>{{ order.quantity }}</td><td>{{ order.total }}</td></tr>
-        }
-      </tbody>
-    </table>
+    <button type="button" (click)="orderPage.reload()">Retry</button>
+  } @else if (orderPage.hasValue()) {
+    <p>{{ orderPage.value().total }} orders</p>
+    <div class="table-scroll" role="region" aria-label="Orders table" tabindex="0">
+      <table aria-label="Orders">
+        <thead><tr><th scope="col">Order</th><th scope="col">Product</th><th scope="col">Quantity</th><th scope="col">Total (USD)</th></tr></thead>
+        <tbody>
+          @for (order of orderPage.value().orders; track order.id) {
+            <tr><td>{{ order.id }}</td><td>{{ order.product }}</td><td>{{ order.quantity }}</td><td>{{ order.total }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
   }
 </div>

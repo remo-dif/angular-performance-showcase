@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
-import { loadOrders } from "../../data/orders";
+import { ChangeDetectionStrategy, Component, linkedSignal, signal } from "@angular/core";
+import { loadOrderPage } from "../../data/orders";
 
 @Component({
   selector: "app-orders",
@@ -9,5 +9,17 @@ import { loadOrders } from "../../data/orders";
   styleUrl: "./orders.component.scss",
 })
 export class OrdersComponent {
-  readonly orders = loadOrders();
+  protected readonly page = signal(1);
+  protected readonly orderPage = loadOrderPage(this.page);
+  protected readonly pageCount = linkedSignal({
+    source: () => this.orderPage.hasValue() ? this.orderPage.value().pageCount : undefined,
+    computation: (count, previous): number => count ?? previous?.value ?? 1,
+  });
+
+  protected changePage(offset: number): void {
+    const target = this.page() + offset;
+    if (!this.orderPage.isLoading() && target >= 1 && target <= this.pageCount()) {
+      this.page.set(target);
+    }
+  }
 }

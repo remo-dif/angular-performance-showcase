@@ -34,8 +34,10 @@ and 4× CPU throttling via CDP in each of 15 repetitions per scenario. Every
 repetition starts on the full catalog and waits for the local images. The
 five actions are typing `1`, typing `cat` as three key presses spaced
 by at least 50 ms, selecting Books by keyboard, navigating to the Analytics
-heading, and navigating until the entire Orders table renders. Search counts
-and the Orders row count are asserted against the generated fixtures.
+heading, and navigating until the first Orders page renders. Search counts
+and the first-page row count are asserted against the generated fixtures.
+The `orders-first-page` scenario has a different endpoint from the historical
+`orders` scenario, which waited for the full table. Treat them as separate metrics.
 
 Action-to-ready-frame starts at the first keydown or pointerdown timestamp
 and ends on the frame after the expected DOM state is detected. This interval

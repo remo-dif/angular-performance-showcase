@@ -33,12 +33,23 @@ const orders = Array.from({ length: 20000 }, (_, index) => {
   return { id: index + 1, product: product.name, quantity, total: quantity * product.price };
 });
 
+const ordersPerPage = 50;
+const orderPageCount = Math.ceil(orders.length / ordersPerPage);
+await mkdir('generated/orders-pages', { recursive: true });
+
 await Promise.all(categories.map(category =>
   rm(`generated/${category.toLowerCase()}.bmp`, { force: true })));
 
 await Promise.all([
   writeFile('generated/products.json', JSON.stringify(products)),
   writeFile('generated/orders.json', JSON.stringify(orders)),
+  ...Array.from({ length: orderPageCount }, (_, index) =>
+    writeFile(`generated/orders-pages/${index + 1}.json`, JSON.stringify({
+      total: orders.length,
+      pageCount: orderPageCount,
+      orders: orders.slice(index * ordersPerPage, (index + 1) * ordersPerPage),
+    })),
+  ),
   ...categories.map(async (category, index) => {
     const width = 1024;
     const height = 768;

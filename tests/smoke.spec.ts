@@ -145,6 +145,34 @@ test('loads the dashboard and feature routes', async ({ page }) => {
   expect(consoleErrors).toEqual([]);
 });
 
+test('loads orders one page at a time on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const fixtureRequests: string[] = [];
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname;
+    if (path.startsWith('/fixtures/orders')) fixtureRequests.push(path);
+  });
+
+  await page.goto('/orders');
+  const table = page.getByRole('table', { name: 'Orders', exact: true });
+  const rows = table.locator('tbody tr');
+  const previous = page.getByRole('button', { name: 'Previous' });
+  await expect(rows).toHaveCount(50);
+  await expect(rows.first().locator('td').first()).toHaveText('1');
+  await expect(previous).toBeDisabled();
+  expect(fixtureRequests).toEqual(['/fixtures/orders-pages/1.json']);
+
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(rows.first().locator('td').first()).toHaveText('51');
+  await expect(rows).toHaveCount(50);
+  expect(fixtureRequests).toEqual(['/fixtures/orders-pages/1.json', '/fixtures/orders-pages/2.json']);
+
+  await previous.click();
+  await expect(rows.first().locator('td').first()).toHaveText('1');
+  await expect(previous).toBeDisabled();
+  expect(fixtureRequests).not.toContain('/fixtures/orders.json');
+});
+
 test('filters the product catalog', async ({ page }) => {
   const consoleErrors = await openApp(page);
 

@@ -10,10 +10,34 @@ p {
   color: var(--color-text-secondary);
   margin-bottom: var(--space-xl);
 }
-.placeholder {
-  padding: var(--space-2xl);
-  background: var(--color-bg-card);
-  border-radius: var(--border-radius-lg);
-  text-align: center;
-  color: var(--color-text-muted);
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: var(--space-xs) var(--space-sm);
+  text-align: start;
+  border-bottom: 1px solid var(--color-bg-elevated);
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-block: var(--space-md);
+}
+
+button {
+  min-height: 44px;
+  padding-inline: var(--space-md);
+}
+
+button[aria-disabled="true"] {
+  opacity: 0.6;
 }

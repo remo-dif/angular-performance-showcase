@@ -7,6 +7,16 @@ export interface Order {
   total: number;
 }
 
+export interface OrderPage {
+  total: number;
+  pageCount: number;
+  orders: Order[];
+}
+
+export function loadOrderPage(page: () => number) {
+  return httpResource<OrderPage>(() => `/fixtures/orders-pages/${page()}.json`);
+}
+
 export function loadOrders() {
   return httpResource<Order[]>(() => '/fixtures/orders.json', { defaultValue: [] });
 }

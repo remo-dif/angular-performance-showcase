@@ -9,7 +9,7 @@ const scenarios = [
   { name: 'search-three-keys', target: searchInput, event: 'keydown', ready: productCount, query: 'cat' },
   { name: 'category', target: '#category', event: 'keydown', ready: productCount },
   { name: 'navigation', target: 'a[href="/analytics"]', event: 'pointerdown', ready: 'app-analytics h1' },
-  { name: 'orders', target: 'a[href="/orders"]', event: 'pointerdown', ready: 'app-orders tbody' },
+  { name: 'orders-first-page', target: 'a[href="/orders"]', event: 'pointerdown', ready: 'app-orders tbody' },
 ] as const;
 
 interface FixtureProduct { name: string; description: string; category: string }
@@ -80,13 +80,13 @@ for (const scenario of scenarios) {
     const environment = JSON.parse(process.env['BENCHMARK_ENVIRONMENT']!);
     const cpuThrottlingRate = environment.interactionCpuThrottlingRate as number;
     const products: FixtureProduct[] = JSON.parse(await readFile('generated/products.json', 'utf8'));
-    const orderCount = JSON.parse(await readFile('generated/orders.json', 'utf8')).length as number;
     const expectedProductCount = 'query' in scenario
       ? products.filter(product => [product.name, product.description, product.category]
         .some(value => value.toLowerCase().includes(scenario.query))).length
       : products.filter(product => product.category === 'Books').length;
     if ('query' in scenario) expect(expectedProductCount).toBeGreaterThanOrEqual(2000);
-    const readiness: Readiness = scenario.name === 'orders' ? { rows: orderCount }
+    const readiness: Readiness = scenario.name === 'orders-first-page'
+      ? { rows: JSON.parse(await readFile('generated/orders-pages/1.json', 'utf8')).orders.length }
       : scenario.name === 'navigation' ? { text: 'Analytics Dashboard' }
         : { text: `${expectedProductCount} products`, ...('query' in scenario ? { query: scenario.query } : {}) };
     const repetitions: Array<Record<string, unknown>> = [];
@@ -117,7 +117,7 @@ for (const scenario of scenarios) {
         else if (scenario.name === 'category') await target.press('ArrowDown');
         else await target.click();
 
-        if (scenario.name === 'orders') await expect(page.locator(`${scenario.ready} tr`)).toHaveCount(orderCount);
+        if (readiness.rows !== undefined) await expect(page.locator(`${scenario.ready} tr`)).toHaveCount(readiness.rows);
         else await expect(page.locator(scenario.ready)).toHaveText(readiness.text!);
         if ('query' in scenario) await expect(target).toHaveValue(scenario.query);
         if (scenario.name === 'category') await expect(target).toHaveValue('Books');
