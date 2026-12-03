@@ -1,16 +1,22 @@
 import { execFileSync, spawn } from 'node:child_process';
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { availableParallelism, cpus, platform, release, arch } from 'node:os';
+import { parseArgs } from 'node:util';
+import { gzipSync } from 'node:zlib';
 import { chromium } from '@playwright/test';
 import { launch } from 'chrome-launcher';
 import lighthouse from 'lighthouse';
 import { serve } from './serve.mjs';
 import { bundleReport } from './analyze.mjs';
-import { summarize } from './summary.mjs';
+import { lighthouseAudits, lcpSelector, summarize } from './summary.mjs';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 const gitSha = git('rev-parse', 'HEAD');
+const { values: { label } } = parseArgs({ options: { label: { type: 'string', default: 'baseline' } } });
+if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(label)) {
+  throw new Error('Use a lowercase, hyphen-separated measurement label.');
+}
 if (git('status', '--porcelain', '--', '.', ':(exclude)results')) {
   throw new Error('Commit the measured source before running benchmarks.');
 }
@@ -40,11 +46,23 @@ const environment = {
   cpu: cpus()[0]?.model,
   cpuCount: cpus().length,
   availableParallelism: availableParallelism(),
+  interactionCpuThrottlingRate: 4,
 };
 await browser.close();
 
 await command('build:prod');
-const output = `results/${gitSha}`;
+await mkdir('results', { recursive: true });
+const entries = await readdir('results', { withFileTypes: true });
+const indices = entries.filter(entry => entry.isDirectory())
+  .map(entry => entry.name.match(/^(\d+)-/)).filter(Boolean).map(match => Number(match[1]));
+const index = String(Math.max(-1, ...indices) + 1).padStart(2, '0');
+const name = `${index}-${label}-${gitSha.slice(0, 7)}`;
+const output = `results/${name}`;
+const archives = `.lighthouse-reports/${name}`;
+await mkdir(output);
+await mkdir(archives, { recursive: true });
+if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `results=${output}\n`);
+console.log(`Recording measurements in ${output}`);
 for (const directory of ['lighthouse', 'interactions']) {
   await mkdir(`${output}/${directory}`, { recursive: true });
 }
@@ -84,7 +102,28 @@ try {
         if (!result || result.lhr.runtimeError) {
           throw new Error(result?.lhr.runtimeError?.message ?? 'Lighthouse returned no report');
         }
-        await save(`lighthouse/${scenario}-${run}.json`, { environment, report: result.lhr });
+        const { lhr } = result;
+        const audits = Object.fromEntries(lighthouseAudits.flatMap(id => {
+          const audit = lhr.audits[id];
+          return audit ? [[id, {
+            numericValue: audit.numericValue,
+            numericUnit: audit.numericUnit,
+            score: audit.score,
+            warnings: audit.warnings,
+          }]] : [];
+        }));
+        const filename = `${scenario}-${run}.json`;
+        await writeFile(`${archives}/${filename}.gz`, gzipSync(JSON.stringify({ environment, report: lhr })));
+        await save(`lighthouse/${filename}`, {
+          environment, scenario, run,
+          lighthouseVersion: lhr.lighthouseVersion,
+          fetchTime: lhr.fetchTime,
+          configSettings: lhr.configSettings,
+          performanceScore: lhr.categories.performance.score,
+          lcpElementSelector: lcpSelector(lhr),
+          runWarnings: lhr.runWarnings,
+          audits,
+        });
       } finally {
         await chrome.kill();
         await rm(userDataDir, { recursive: true, force: true, maxRetries: 2 }).catch(error => {
