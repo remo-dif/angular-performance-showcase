@@ -1,7 +1,7 @@
 # Baseline report
 
 Measured commit `f98e2890f0cec73884eacdbd34b5eea1ca52371c`.
-The [generated summary](../results/f98e2890f0cec73884eacdbd34b5eea1ca52371c/summary.md)
+The [generated summary](../results/00-baseline-f98e289/summary.md)
 contains the machine details, ranges, and per-chunk bundle sizes.
 
 ## Lighthouse mobile simulation
