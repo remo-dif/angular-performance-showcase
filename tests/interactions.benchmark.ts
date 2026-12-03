@@ -11,13 +11,15 @@ for (const scenario of scenarios) {
   test(`measures ${scenario.name}`, async ({ browser, baseURL }) => {
     const repetitions = [];
     for (let run = 1; run <= 7; run++) {
+      console.log(`Interaction ${scenario.name} ${run}/7`);
       const page = await browser.newPage({ baseURL });
       try {
         await page.goto('/products', { waitUntil: 'load' });
         await expect(page.getByTestId('product-count')).toHaveText('5000 products');
-        await page.evaluate(async () => {
-          await Promise.all([...document.images].map(image => image.decode()));
-        });
+        await expect.poll(() => page.evaluate(() => {
+          const images = new Map([...document.images].map(image => [image.src, image]));
+          return images.size > 0 && [...images.values()].every(image => image.complete && image.naturalWidth > 0);
+        }), { message: 'local fixture images loaded', timeout: 15_000 }).toBe(true);
         await page.evaluate(({ event, target, ready, text }) => {
           const events: PerformanceEntry[] = [];
           const observer = new PerformanceObserver(list => events.push(...list.getEntries()));
@@ -25,8 +27,7 @@ for (const scenario of scenarios) {
             const options = { type: 'event', durationThreshold: 16 };
             observer.observe(options);
           }
-          const result = new Promise((resolve) => {
-            document.querySelector(target)!.addEventListener(event, () => {
+          document.querySelector(target)!.addEventListener(event, () => {
               const start = performance.mark('benchmark-start').startTime;
               const checkFrame = () => {
                 if (document.querySelector(ready)?.textContent?.trim() !== text) {
@@ -37,7 +38,7 @@ for (const scenario of scenarios) {
                   const duration = performance.measure('action-to-ready-frame', 'benchmark-start').duration;
                   events.push(...observer.takeRecords());
                   observer.disconnect();
-                  resolve({
+                  Reflect.set(window, 'benchmarkResult', {
                     durationMs: duration,
                     events: events.filter(entry => entry.startTime + entry.duration >= start)
                       .map(entry => entry.toJSON()),
@@ -45,15 +46,16 @@ for (const scenario of scenarios) {
                 });
               };
               requestAnimationFrame(checkFrame);
-            }, { once: true, capture: true });
-          });
-          Reflect.set(window, 'benchmarkResult', result);
+          }, { once: true, capture: true });
         }, scenario);
         const target = page.locator(scenario.target);
         if (scenario.name === 'search') await target.press('x');
         else if (scenario.name === 'category') await target.selectOption('Books');
         else await target.click();
         await expect(page.locator(scenario.ready)).toHaveText(scenario.text);
+        await expect.poll(() => page.evaluate(() => Boolean(Reflect.get(window, 'benchmarkResult'))), {
+          message: 'action-to-ready-frame performance entry',
+        }).toBe(true);
         const result = await page.evaluate(() => Reflect.get(window, 'benchmarkResult')) as {
           durationMs: number;
           events: unknown[];

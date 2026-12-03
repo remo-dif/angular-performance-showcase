@@ -10,11 +10,16 @@ import { summarize } from './summary.mjs';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 const gitSha = git('rev-parse', 'HEAD');
-if (git('status', '--porcelain')) throw new Error('Commit the measured source before running benchmarks.');
+if (git('status', '--porcelain', '--', '.', ':(exclude)results')) {
+  throw new Error('Commit the measured source before running benchmarks.');
+}
 
-const pnpm = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm';
 function command(...args) {
-  execFileSync(pnpm, args, { shell: process.platform === 'win32', stdio: 'inherit' });
+  if (process.platform === 'win32') {
+    execFileSync('cmd.exe', ['/d', '/c', 'pnpm.cmd', ...args], { stdio: 'inherit' });
+  } else {
+    execFileSync('pnpm', args, { stdio: 'inherit' });
+  }
 }
 
 const chromePath = process.env.CHROME_PATH || chromium.executablePath();

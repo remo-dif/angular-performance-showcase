@@ -27,8 +27,8 @@ The pinned Lighthouse package uses its default mobile screen and simulated
 throttling presets. Each raw report records the resolved configuration.
 
 Playwright uses its Desktop Chrome viewport preset with a fresh browser
-context on each repetition. It starts from the full catalog, waits for image
-decoding, then sends one search keystroke, selects Books, or navigates from
+context on each repetition. It starts from the full catalog, waits for the
+local image URLs to load, then sends one search keystroke, selects Books, or navigates from
 Products to Analytics. Each scenario repeats seven times. User Timing marks
 measure from the input, change, or click event until the expected DOM state
 and the following animation frame. Event Timing entries, when available, are
