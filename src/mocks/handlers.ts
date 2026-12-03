@@ -1,25 +1,8 @@
-import { delay, http, HttpResponse } from "msw";
-import { createMockProducts } from "../app/data/products/product.mock";
-
-const products = createMockProducts();
+import { delay, http, passthrough } from "msw";
 
 export const handlers = [
-  http.get("/api/products", async () => {
+  http.get("/fixtures/products.json", async () => {
     await delay(350);
-
-    return HttpResponse.json(products);
-  }),
-
-  http.get("/api/products/:id", ({ params }) => {
-    const product = products.find(({ id }) => id === params["id"]);
-
-    if (!product) {
-      return HttpResponse.json(
-        { message: "Product not found" },
-        { status: 404 },
-      );
-    }
-
-    return HttpResponse.json(product);
+    return passthrough();
   }),
 ];

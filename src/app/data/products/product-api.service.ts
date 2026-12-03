@@ -6,7 +6,7 @@ import { Product } from "../../domain/products/product.model";
   providedIn: "root",
 })
 export class ProductApiService {
-  private readonly apiUrl = "/api/products";
+  private readonly apiUrl = "/fixtures/products.json";
 
   readonly productsResource = httpResource<Product[]>(() => this.apiUrl, {
     debugName: "ProductApiService.products",

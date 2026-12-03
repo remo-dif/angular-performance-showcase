@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { loadOrders } from "../../data/orders";
 
 @Component({
   selector: "app-orders",
@@ -7,4 +8,6 @@ import { ChangeDetectionStrategy, Component } from "@angular/core";
   templateUrl: "./orders.component.html",
   styleUrl: "./orders.component.scss",
 })
-export class OrdersComponent {}
+export class OrdersComponent {
+  readonly orders = loadOrders();
+}

@@ -1,32 +1,20 @@
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter, withComponentInputBinding, withInMemoryScrolling, withViewTransitions } from '@angular/router';
-import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
+import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
 import { routes } from './app.routes';
-import { cachingInterceptor } from './core/interceptors/caching.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    // Optimized Zone.js configuration
-    provideZoneChangeDetection({ 
-      eventCoalescing: true,
-      runCoalescing: true
-    }),
+    provideZoneChangeDetection(),
     
-    // Router with performance optimizations
     provideRouter(
       routes,
-      withComponentInputBinding(), // Bind route params to component inputs
-      withViewTransitions(), // Native view transitions API
       withInMemoryScrolling({
         scrollPositionRestoration: 'enabled',
         anchorScrolling: 'enabled'
       })
     ),
     
-    // HTTP with fetch API and caching interceptor
-    provideHttpClient(
-      withFetch(), // Use native fetch instead of XMLHttpRequest
-      withInterceptors([cachingInterceptor])
-    ),
+    provideHttpClient(),
   ]
 };

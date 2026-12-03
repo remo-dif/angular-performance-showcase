@@ -1,6 +1,5 @@
 import { computed, inject, Injectable } from "@angular/core";
 import { ProductApiService } from "../../data/products/product-api.service";
-import { createMockProducts } from "../../data/products/product.mock";
 import { Product } from "../../domain/products/product.model";
 import { ProductCatalogService } from "./product-catalog.service";
 
@@ -14,14 +13,13 @@ export class ProductService {
   private readonly catalog = inject(ProductCatalogService);
 
   private readonly productsResource = this.productApi.productsResource;
-  private readonly fallbackProducts = createMockProducts();
 
   readonly products = computed(() => {
     if (this.productsResource.hasValue()) {
       return this.productsResource.value();
     }
 
-    return this.productsResource.status() === "error" ? this.fallbackProducts : [];
+    return [];
   });
 
   readonly loading = this.productsResource.isLoading;
@@ -45,7 +43,4 @@ export class ProductService {
     return this.catalog.getProductById(this.products(), id);
   }
 
-  clearCache(): void {
-    this.productsResource.reload();
-  }
 }
