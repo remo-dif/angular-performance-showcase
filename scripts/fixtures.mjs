@@ -33,6 +33,38 @@ const orders = Array.from({ length: 20000 }, (_, index) => {
   return { id: index + 1, product: product.name, quantity, total: quantity * product.price };
 });
 
+const productCountByCategory = new Map();
+for (const product of products) {
+  const count = productCountByCategory.get(product.category) ?? 0;
+  productCountByCategory.set(product.category, count + 1);
+}
+const topCategories = [...productCountByCategory.entries()]
+  .map(([name, count]) => ({ name, count }))
+  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'en'))
+  .slice(0, 5);
+
+// Assign reproducible demo statuses for the dashboard without changing order payloads.
+const statusCycle = [
+  ...Array(7).fill('Delivered'),
+  'Shipped',
+  'Pending',
+  'Cancelled',
+];
+const orderCountByStatus = new Map([...new Set(statusCycle)].map(status => [status, 0]));
+let deliveredRevenue = 0;
+for (const order of orders) {
+  const status = statusCycle[(order.id - 1) % statusCycle.length];
+  orderCountByStatus.set(status, orderCountByStatus.get(status) + 1);
+  if (status === 'Delivered') deliveredRevenue += order.total;
+}
+const dashboardSummary = {
+  productCount: products.length,
+  orderCount: orders.length,
+  deliveredRevenue,
+  topCategories,
+  orderStatuses: [...orderCountByStatus.entries()].map(([name, count]) => ({ name, count })),
+};
+
 const ordersPerPage = 50;
 const orderPageCount = Math.ceil(orders.length / ordersPerPage);
 await mkdir('generated/orders-pages', { recursive: true });
@@ -41,6 +73,7 @@ await Promise.all(categories.map(category =>
   rm(`generated/${category.toLowerCase()}.bmp`, { force: true })));
 
 await Promise.all([
+  writeFile('generated/dashboard-summary.json', JSON.stringify(dashboardSummary)),
   writeFile('generated/products.json', JSON.stringify(products)),
   writeFile('generated/products-preview.json', JSON.stringify({
     total: products.length,

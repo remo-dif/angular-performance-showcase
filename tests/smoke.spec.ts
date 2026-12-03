@@ -76,7 +76,10 @@ test('loads the dashboard and feature routes', async ({ page }) => {
   const consoleErrors = await openApp(page);
 
   await expect(page.getByRole('heading', { name: /welcome to performance dashboard/i })).toBeVisible();
-  await expect(page.getByText('Angular 22', { exact: true })).toBeVisible();
+  await expect(page.getByText('5,000', { exact: true })).toBeVisible();
+  await expect(page.getByText('20,000', { exact: true })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Top product categories' })).toContainText('Books');
+  await expect(page.getByRole('region', { name: 'Order statuses' })).toContainText('14,000 orders');
 
   await page.getByRole('link', { name: /products/i }).click();
   await expect(page.getByRole('heading', { name: /product catalog/i })).toBeVisible();

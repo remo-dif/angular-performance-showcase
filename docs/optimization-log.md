@@ -5,6 +5,15 @@ the recorded repetitions; a change is clear only when the before and after
 ranges do not overlap. Lighthouse uses near-deterministic simulated metrics
 under comparable conditions. This is a lab comparison, not field INP.
 
+## Dashboard measurement boundary
+
+The earlier Dashboard Lighthouse runs measured a lightweight shell control.
+The new Dashboard fetches a generated summary with catalog and order totals,
+top categories by product count, synthetic order statuses, and revenue for
+delivered orders. The page now has a different request and render path, so its
+Lighthouse results need a new baseline. No performance measurement has been
+recorded for the new Dashboard.
+
 ## Step 0 — measurement tooling
 
 - **What changed:** Added a compact interaction summary to the baseline report,

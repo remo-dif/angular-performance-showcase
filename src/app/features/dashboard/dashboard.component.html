@@ -1,9 +1,55 @@
 <div class="dashboard">
   <div class="welcome-section">
     <h1 class="welcome-title">Welcome to Performance Dashboard</h1>
-    <p class="welcome-subtitle">Synthetic catalog and order data</p>
+    <p>Synthetic catalog and order data</p>
   </div>
-  <div class="tech-section">
-    <div class="tech-grid"><span class="tech-badge">Angular 22</span></div>
-  </div>
+
+  @if (summary.hasValue()) {
+    @let data = summary.value();
+    <dl class="metrics-grid">
+      <div class="panel">
+        <dt>Products</dt>
+        <dd>{{ data.productCount | number }}</dd>
+      </div>
+      <div class="panel">
+        <dt>Orders</dt>
+        <dd>{{ data.orderCount | number }}</dd>
+      </div>
+      <div class="panel">
+        <dt>Delivered revenue (USD)</dt>
+        <dd>{{ data.deliveredRevenue | currency:'USD':'symbol':'1.0-0' }}</dd>
+      </div>
+    </dl>
+
+    <div class="breakdown-grid">
+      <section class="panel" aria-labelledby="top-categories-title">
+        <h2 id="top-categories-title">Top product categories</h2>
+        <dl class="breakdown-list">
+          @for (category of data.topCategories; track category.name) {
+            <div>
+              <dt>{{ category.name }}</dt>
+              <dd>{{ category.count | number }} products</dd>
+            </div>
+          }
+        </dl>
+      </section>
+
+      <section class="panel" aria-labelledby="order-statuses-title">
+        <h2 id="order-statuses-title">Order statuses</h2>
+        <dl class="breakdown-list">
+          @for (status of data.orderStatuses; track status.name) {
+            <div>
+              <dt>{{ status.name }}</dt>
+              <dd>{{ status.count | number }} orders</dd>
+            </div>
+          }
+        </dl>
+      </section>
+    </div>
+  } @else if (summary.error()) {
+    <p role="alert">Could not load the dashboard summary.</p>
+    <button class="retry-button" type="button" (click)="summary.reload()">Retry</button>
+  } @else {
+    <p role="status">Loading dashboard summary...</p>
+  }
 </div>
