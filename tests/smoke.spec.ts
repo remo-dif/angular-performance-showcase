@@ -2,6 +2,12 @@ import { expect, type Locator, type Page, test } from '@playwright/test';
 
 const productCategories = ['electronics', 'clothing', 'home', 'sports', 'books'];
 
+async function loadRemainingProducts(page: Page) {
+  const load = page.getByRole('button', { name: 'Load remaining products' });
+  await load.click();
+  await expect(load).toHaveCount(0);
+}
+
 async function openApp(page: Page): Promise<string[]> {
   const consoleErrors: string[] = [];
 
@@ -109,6 +115,7 @@ test('loads the dashboard and feature routes', async ({ page }) => {
     return Number(focusedItem?.dataset['productIndex'] ?? -1);
   })).toBeGreaterThan(Number(initialLastIndex));
 
+  await loadRemainingProducts(page);
   await viewport.evaluate((element: HTMLElement) => { element.scrollTop = 176 * 100; });
   await expect.poll(() => viewport.locator('[data-product-index]').first()
     .getAttribute('data-product-index').then(Number)).toBeGreaterThan(50);
@@ -171,6 +178,38 @@ test('loads orders one page at a time on mobile', async ({ page }) => {
   await expect(rows.first().locator('td').first()).toHaveText('1');
   await expect(previous).toBeDisabled();
   expect(fixtureRequests).not.toContain('/fixtures/orders.json');
+});
+
+test('opens a lightweight catalog on mobile and searches beyond the preview', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const requests: string[] = [];
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname;
+    if (path.startsWith('/fixtures/products')) requests.push(path);
+  });
+  await page.goto('/products');
+  await expect(page.getByTestId('product-count')).toHaveText('5000 products');
+  await expect(page.getByRole('button', { name: 'Load remaining products' })).toBeEnabled();
+  expect(requests).toEqual(['/fixtures/products-preview.json']);
+
+  await page.getByRole('textbox', { name: 'Search products' }).fill('Product 4999');
+  await expect(page.getByRole('heading', { name: 'Product 4999', exact: true })).toBeVisible();
+  await expect(page.getByTestId('product-count')).toHaveText('1 products');
+  expect(requests).toEqual(['/fixtures/products-preview.json', '/fixtures/products.json']);
+});
+
+test('loads the full catalog when scrolling nears the end of the preview', async ({ page }) => {
+  await page.goto('/products');
+  const viewport = page.getByRole('list', { name: 'Product results' });
+  const load = page.getByRole('button', { name: 'Load remaining products' });
+  await expect(load).toBeEnabled();
+  const response = page.waitForResponse('**/fixtures/products.json');
+  await viewport.evaluate(element => { element.scrollTop = element.scrollHeight; });
+  expect((await response).ok()).toBe(true);
+  await expect(load).toHaveCount(0);
+  await viewport.evaluate(element => { element.scrollTop = 176 * 100; });
+  await expect.poll(() => viewport.getByRole('listitem').first()
+    .getAttribute('aria-posinset').then(Number)).toBeGreaterThan(50);
 });
 
 test('filters the product catalog', async ({ page }) => {
@@ -237,7 +276,7 @@ test('shows no matches and restores results when the search is cleared', async (
 });
 
 test('announces a failed catalog request instead of showing the no-match state', async ({ page }) => {
-  await page.route('**/fixtures/products.json', route => route.fulfill({ status: 503 }));
+  await page.route('**/fixtures/products-preview.json', route => route.fulfill({ status: 503 }));
   await page.goto('/products');
 
   await expect(page.getByRole('alert')).toHaveText('Failed to load products');
@@ -276,6 +315,7 @@ test('skips disabled product buttons at both virtual-scroll keyboard boundaries'
     Array<{ stock: number }>;
   const stocks = products.map(product => product.stock);
   const viewport = page.getByRole('list', { name: 'Product results' });
+  await loadRemainingProducts(page);
 
   const endDisabledIndex = await findDisabledRenderedBoundary(viewport, stocks, 'end');
   expect(endDisabledIndex).toBeGreaterThan(0);
@@ -384,6 +424,7 @@ test('selects and decodes responsive product image sources and keeps recycled im
       }
 
       const viewport = page.getByRole('list', { name: 'Product results' });
+      await loadRemainingProducts(page);
       await viewport.evaluate((element: HTMLElement) => { element.scrollTop = 176 * 100; });
       const recycledImage = viewport.locator('.product-list-item').first().locator('img');
       await expect.poll(() => recycledImage.getAttribute('loading')).toBe('lazy');

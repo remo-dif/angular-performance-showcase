@@ -37,8 +37,24 @@ describe("ProductService", () => {
   afterEach(() => http.verify());
 
   function expectCatalogRequest() {
+    http.expectOne({ method: "GET", url: "/fixtures/products-preview.json" })
+      .flush({ total: 0, categories: [], products: [] });
+    service.loadFullCatalog();
+    TestBed.tick();
     return http.expectOne({ method: "GET", url: "/fixtures/products.json" });
   }
+
+  it("loads the preview and leaves the full catalog unfetched until needed", async () => {
+    http.expectOne({ method: "GET", url: "/fixtures/products-preview.json" })
+      .flush({ total: 5000, categories: ["Books", "Home"], products: [lamp] });
+    await TestBed.inject(ApplicationRef).whenStable();
+
+    expect(service.total()).toBe(5000);
+    expect(service.categories()).toEqual(["Books", "Home"]);
+    expect(service.getFilteredProducts("", "all")).toEqual([lamp]);
+    expect(service.getFilteredProducts("Notebook", "all")).toEqual([]);
+    http.expectNone("/fixtures/products.json");
+  });
 
   it("exposes loading while the catalog request is pending", async () => {
     const request = expectCatalogRequest();

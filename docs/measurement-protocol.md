@@ -31,7 +31,8 @@ Simulated throttling is near-deterministic under comparable conditions.
 
 Playwright uses its Desktop Chrome viewport preset, a fresh context and page,
 and 4× CPU throttling via CDP in each of 15 repetitions per scenario. Every
-repetition starts on the full catalog and waits for the local images. The
+repetition expands the catalog preview before timing starts, then waits for
+the local images. Lighthouse still loads the catalog from a fresh page. The
 five actions are typing `1`, typing `cat` as three key presses spaced
 by at least 50 ms, selecting Books by keyboard, navigating to the Analytics
 heading, and navigating until the first Orders page renders. Search counts

@@ -42,6 +42,11 @@ await Promise.all(categories.map(category =>
 
 await Promise.all([
   writeFile('generated/products.json', JSON.stringify(products)),
+  writeFile('generated/products-preview.json', JSON.stringify({
+    total: products.length,
+    categories: [...categories].sort(),
+    products: products.slice(0, 50),
+  })),
   writeFile('generated/orders.json', JSON.stringify(orders)),
   ...Array.from({ length: orderPageCount }, (_, index) =>
     writeFile(`generated/orders-pages/${index + 1}.json`, JSON.stringify({

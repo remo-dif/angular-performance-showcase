@@ -13,24 +13,37 @@ export class ProductService {
   private readonly catalog = inject(ProductCatalogService);
 
   private readonly productsResource = this.productApi.productsResource;
+  private readonly previewResource = this.productApi.previewResource;
+  readonly fullCatalogReady = computed(() => this.productsResource.hasValue());
 
   readonly products = computed(() => {
     if (this.productsResource.hasValue()) {
       return this.productsResource.value();
     }
 
-    return [];
+    return this.previewResource.hasValue() ? this.previewResource.value().products : [];
   });
 
-  readonly loading = this.productsResource.isLoading;
+  readonly total = computed(() => !this.fullCatalogReady() && this.previewResource.hasValue()
+    ? this.previewResource.value().total : this.products().length);
 
-  readonly error = computed(() =>
-    this.productsResource.status() === "error" ? "Failed to load products" : null,
-  );
+  readonly loading = computed(() => this.previewResource.isLoading() || this.productsResource.isLoading());
 
-  readonly categories = computed(() => this.catalog.getCategories(this.products()));
+  readonly error = computed(() => {
+    if (this.fullCatalogReady()) return null;
+    return this.previewResource.error() || this.productsResource.error() ? "Failed to load products" : null;
+  });
+
+  readonly categories = computed(() => !this.fullCatalogReady() && this.previewResource.hasValue()
+    ? this.previewResource.value().categories : this.catalog.getCategories(this.products()));
+
+  loadFullCatalog(): void {
+    this.productApi.loadFullCatalog();
+  }
 
   getFilteredProducts(searchQuery: string, selectedCategory: string): Product[] {
+    if (!searchQuery.trim() && selectedCategory === "all") return this.products();
+    if (!this.fullCatalogReady()) return [];
     const categoryProducts = this.catalog.filterByCategory(
       this.products(),
       selectedCategory,

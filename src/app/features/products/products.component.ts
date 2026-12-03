@@ -3,6 +3,7 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   ElementRef,
   inject,
@@ -30,6 +31,8 @@ export class ProductsComponent {
   // State management with signals
   readonly searchQuery = signal("");
   readonly selectedCategory = signal("all");
+  protected readonly isFiltering = computed(() => Boolean(this.searchQuery().trim()) ||
+    this.selectedCategory() !== "all");
 
   readonly categories = this.productService.categories;
   readonly productItemSize = signal(this.getProductItemSize());
@@ -53,13 +56,22 @@ export class ProductsComponent {
   updateSearchQuery(query: string): void {
     this.pendingFocus?.unsubscribe();
     this.searchQuery.set(query);
+    if (this.isFiltering()) this.productService.loadFullCatalog();
     this.viewport?.scrollToIndex(0);
   }
 
   updateCategory(category: string): void {
     this.pendingFocus?.unsubscribe();
     this.selectedCategory.set(category);
+    if (this.isFiltering()) this.productService.loadFullCatalog();
     this.viewport?.scrollToIndex(0);
+  }
+
+  protected loadMoreOnScroll(index: number, loadedCount: number): void {
+    if (!this.isFiltering() && !this.productService.fullCatalogReady() &&
+        !this.productService.error() && index >= Math.max(1, loadedCount - 10)) {
+      this.productService.loadFullCatalog();
+    }
   }
 
   onProductKeydown(event: KeyboardEvent, index: number): void {

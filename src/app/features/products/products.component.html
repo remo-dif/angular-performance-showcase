@@ -1,4 +1,5 @@
 @let products = filteredProducts();
+@let resultCount = isFiltering() ? products.length : productService.total();
 
 <div class="products-page">
   <span #rootFontProbe class="root-font-probe" aria-hidden="true"></span>
@@ -38,9 +39,9 @@
     </div>
 
     <div class="stats">
-      <span class="stat-badge" data-testid="product-count">{{ products.length }} products</span>
+      <span class="stat-badge" data-testid="product-count">{{ resultCount }} products</span>
       @if (productService.loading()) {
-        <span class="stat-badge">Loading...</span>
+        <span class="stat-badge" role="status">Loading...</span>
       }
     </div>
   </div>
@@ -50,18 +51,19 @@
       <cdk-virtual-scroll-viewport
         class="products-viewport"
         [itemSize]="productItemSize()"
+        (scrolledIndexChange)="loadMoreOnScroll($event, products.length)"
         role="list"
         aria-label="Product results"
         tabindex="0"
       >
         <div
           class="product-list-item"
-          *cdkVirtualFor="let product of products; let index = index; let count = count"
+          *cdkVirtualFor="let product of products; let index = index"
           [style.--product-item-size]="productItemSize() + 'px'"
           [attr.data-product-index]="index"
           role="listitem"
           [attr.aria-posinset]="index + 1"
-          [attr.aria-setsize]="count"
+          [attr.aria-setsize]="resultCount"
         >
           <div class="product-card" (keydown)="onProductKeydown($event, index)">
             <div class="product-image-wrapper">
@@ -122,14 +124,21 @@
           </div>
         </div>
       </cdk-virtual-scroll-viewport>
-    } @else if (productService.error(); as error) {
+    }
+    @if (productService.error(); as error) {
       <p role="alert">{{ error }}</p>
-    } @else if (!productService.loading()) {
+      <button type="button" class="catalog-more" (click)="productService.loadFullCatalog()">Retry</button>
+    } @else if (!productService.loading() && products.length === 0) {
       <div class="empty-state">
         <div class="empty-icon">🔍</div>
         <h3>No products found</h3>
         <p>Try adjusting your search or filters</p>
       </div>
+    }
+    @if (!isFiltering() && products.length > 0 && products.length < resultCount && !productService.error()) {
+      <button type="button" class="catalog-more" [disabled]="productService.loading()" (click)="productService.loadFullCatalog()">
+        Load remaining products
+      </button>
     }
   </div>
 </div>

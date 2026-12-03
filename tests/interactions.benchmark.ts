@@ -100,6 +100,10 @@ for (const scenario of scenarios) {
         await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpuThrottlingRate });
         await page.goto('/products', { waitUntil: 'load', timeout: 30_000 });
         await expect(page.getByTestId('product-count')).toHaveText(`${products.length} products`);
+        const loadRemaining = page.getByRole('button', { name: 'Load remaining products' });
+        await loadRemaining.click();
+        await expect(loadRemaining).toHaveCount(0);
+        await page.locator('.content-wrapper').evaluate(content => content.scrollTo(0, 0));
         await expect.poll(() => page.evaluate(() => {
           const visibleImages = [...document.images].filter(image => {
             const rect = image.getBoundingClientRect();
