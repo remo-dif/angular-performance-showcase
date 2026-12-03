@@ -1,15 +1,18 @@
 import { DOCUMENT, NgOptimizedImage } from "@angular/common";
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
   inject,
   signal,
   ViewChild,
 } from "@angular/core";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { CdkVirtualScrollViewport, ScrollingModule } from "@angular/cdk/scrolling";
 import { FormsModule } from "@angular/forms";
-import { filter, take } from "rxjs";
+import { animationFrameScheduler, filter, observeOn, Subscription, take } from "rxjs";
 import { Product, ProductService } from "../../core/services/product.service";
 
 @Component({
@@ -34,8 +37,13 @@ export class ProductsComponent {
   @ViewChild(CdkVirtualScrollViewport)
   private viewport?: CdkVirtualScrollViewport;
 
+  @ViewChild("rootFontProbe", { static: true })
+  private rootFontProbe!: ElementRef<HTMLElement>;
+
+  private pendingFocus?: Subscription;
+
   constructor() {
-    this.observeRootFontSize();
+    afterNextRender(() => this.observeRootFontSize());
   }
 
   filteredProducts(): Product[] {
@@ -43,11 +51,13 @@ export class ProductsComponent {
   }
 
   updateSearchQuery(query: string): void {
+    this.pendingFocus?.unsubscribe();
     this.searchQuery.set(query);
     this.viewport?.scrollToIndex(0);
   }
 
   updateCategory(category: string): void {
+    this.pendingFocus?.unsubscribe();
     this.selectedCategory.set(category);
     this.viewport?.scrollToIndex(0);
   }
@@ -68,15 +78,19 @@ export class ProductsComponent {
 
     event.preventDefault();
     const viewport = this.viewport;
-    viewport.renderedRangeStream.pipe(
+    const source = this.document.activeElement;
+    this.pendingFocus?.unsubscribe();
+    this.pendingFocus = viewport.renderedRangeStream.pipe(
       filter(nextRange => nextIndex >= nextRange.start && nextIndex < nextRange.end),
       take(1),
+      observeOn(animationFrameScheduler),
+      takeUntilDestroyed(this.destroyRef),
     ).subscribe(() => {
-      requestAnimationFrame(() => {
-        viewport.elementRef.nativeElement
-          .querySelector<HTMLButtonElement>(`[data-product-index="${nextIndex}"] button`)
-          ?.focus();
-      });
+      const active = this.document.activeElement;
+      if (active !== source && active !== this.document.body) return;
+      viewport.elementRef.nativeElement
+        .querySelector<HTMLButtonElement>(`[data-product-index="${nextIndex}"] button:not(:disabled)`)
+        ?.focus();
     });
     viewport.scrollToIndex(nextIndex);
   }
@@ -93,28 +107,10 @@ export class ProductsComponent {
     const window = this.document.defaultView;
     if (!window) return;
 
-    const updateItemSize = () => {
-      const itemSize = this.getProductItemSize();
-      if (itemSize === this.productItemSize()) return;
-
-      this.productItemSize.set(itemSize);
-      window.requestAnimationFrame(() => this.viewport?.checkViewportSize());
-    };
-
-    const mutationObserver = new window.MutationObserver(updateItemSize);
-    mutationObserver.observe(this.document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class", "style"],
+    const resizeObserver = new window.ResizeObserver(() => {
+      this.productItemSize.set(this.getProductItemSize());
     });
-
-    const resizeObserver = new window.ResizeObserver(updateItemSize);
-    resizeObserver.observe(this.document.documentElement);
-    window.addEventListener("resize", updateItemSize);
-
-    this.destroyRef.onDestroy(() => {
-      mutationObserver.disconnect();
-      resizeObserver.disconnect();
-      window.removeEventListener("resize", updateItemSize);
-    });
+    resizeObserver.observe(this.rootFontProbe.nativeElement);
+    this.destroyRef.onDestroy(() => resizeObserver.disconnect());
   }
 }

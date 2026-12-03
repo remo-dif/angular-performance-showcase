@@ -241,6 +241,23 @@ test('skips disabled product buttons at both virtual-scroll keyboard boundaries'
   await expect.poll(() => page.evaluate(() => Number(
     document.activeElement?.closest<HTMLElement>('[data-product-index]')?.dataset['productIndex'] ?? -1,
   ))).toBe(startDisabledIndex - 1);
+
+  expect(await findDisabledRenderedBoundary(viewport, stocks, 'end')).toBeGreaterThan(0);
+  const pendingTarget = await viewport.evaluate(element => {
+    const lastRow = [...element.querySelectorAll<HTMLElement>('[data-product-index]')].at(-1)!;
+    const source = lastRow.previousElementSibling!.querySelector('button')!;
+    source.focus({ preventScroll: true });
+    const handled = !source.dispatchEvent(new KeyboardEvent('keydown', {
+      key: 'Tab', bubbles: true, cancelable: true,
+    }));
+    document.querySelector<HTMLInputElement>('#search-products')!.focus();
+    return { handled, index: Number(lastRow.dataset['productIndex']) + 1 };
+  });
+  expect(pendingTarget.handled).toBe(true);
+  await expect(viewport.locator(`[data-product-index="${pendingTarget.index}"]`)).toBeAttached();
+  await page.evaluate(() => new Promise<void>(resolve =>
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  await expect(page.getByRole('textbox', { name: 'Search products' })).toBeFocused();
 });
 
 test('keeps product controls inside rows when the root text size is enlarged', async ({ page }) => {
@@ -253,7 +270,12 @@ test('keeps product controls inside rows when the root text size is enlarged', a
   const button = card.getByRole('button');
   await expect(row).toBeVisible();
   expect((await row.boundingBox())?.height).toBe(176);
-  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  const stylesheet = await page.addStyleTag({ content: 'html { height: 100%; }' });
+  await stylesheet.evaluate(async style => {
+    await new Promise<void>(resolve =>
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    (style as HTMLStyleElement).sheet!.insertRule('html { font-size: 200%; }');
+  });
   await expect(button).toBeVisible();
   await expect.poll(() => row.boundingBox().then(bounds => bounds?.height)).toBeGreaterThan(176);
   const [rowBounds, cardBounds, buttonBounds] = await Promise.all([
@@ -269,6 +291,12 @@ test('keeps product controls inside rows when the root text size is enlarged', a
   expect(buttonBounds!.x + buttonBounds!.width).toBeLessThanOrEqual(cardBounds!.x + cardBounds!.width);
   expect(buttonBounds!.y).toBeGreaterThanOrEqual(cardBounds!.y);
   expect(buttonBounds!.y + buttonBounds!.height).toBeLessThanOrEqual(cardBounds!.y + cardBounds!.height);
+
+  await page.setViewportSize({ width: 500, height: 720 });
+  await expect.poll(() => button.evaluate(element =>
+    element.getBoundingClientRect().right -
+    element.closest('.product-card')!.getBoundingClientRect().right,
+  )).toBeLessThanOrEqual(0);
 });
 
 test('selects and decodes responsive product image sources and keeps recycled images lazy', async ({ browser, baseURL }) => {

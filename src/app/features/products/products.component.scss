@@ -103,6 +103,15 @@
 
 .products-container {
   position: relative;
+  container-type: inline-size;
+}
+
+.root-font-probe {
+  position: absolute;
+  width: 1rem;
+  height: 1px;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .products-viewport {
@@ -321,7 +330,7 @@
   }
 }
 
-@media (max-width: 480px) {
+@container (max-width: 29rem) {
   .product-card {
     gap: var(--space-sm);
     padding: var(--space-sm);
