@@ -5,16 +5,17 @@
   <span #rootFontProbe class="root-font-probe" aria-hidden="true"></span>
   <!-- Header -->
   <div class="page-header">
-    <h1>📦 Product Catalog</h1>
+    <h1><span class="catalog-icon" aria-hidden="true">📦 </span>Product Catalog</h1>
   </div>
 
   <!-- Filters & Search -->
   <div class="controls-bar">
     <div class="search-box">
-      <span class="search-icon">🔍</span>
+      <span class="search-icon" aria-hidden="true">🔍</span>
       <input
         id="search-products"
         type="text"
+        enterkeyhint="search"
         aria-label="Search products"
         placeholder="Search products..."
         [ngModel]="searchQuery()"
@@ -95,6 +96,7 @@
 
             <div class="product-info">
               <h3 class="product-name">{{ product.name }}</h3>
+              <span class="product-category-inline">{{ product.category }}</span>
               <p class="product-description">{{ product.description }}</p>
 
               <div class="product-footer">

@@ -36,7 +36,7 @@ recorded for the new Dashboard.
   local image implementation generates 120px and 240px WebP/JPEG assets with
   Sharp, uses `NgOptimizedImage` with a local width-aware loader, prioritizes
   the first three images, and leaves the rest lazy. The 5,000-product count is
-  unchanged. Image code has not been measured.
+  unchanged. The image implementation was measured at `2f390a6`.
 - **Expected metrics:** Products byte weight, image LCP, and time to interactive.
 - **Measured before/after:** The initial rebench at SHA `97bd2e0` was superseded
   after commit messages were rewritten. The
@@ -89,7 +89,7 @@ recorded for the new Dashboard.
   bytes; both regressions are clear by non-overlapping ranges.
 - **Verdict:** Worse overall under the stop rule. The targeted virtualization
   metrics improved clearly, but products LCP and byte weight worsened clearly;
-  stopped before Step 3.
+  stopped before Step 3. The cause of the LCP increase has not been verified.
 - **Surprises:** Adding CDK increased the raw main bundle from 348,051 to
   392,199 bytes. The first e2e run caught `NgOptimizedImage` rejecting a
   changing `priority` input when virtual-scroll views are recycled. Separate
@@ -155,3 +155,15 @@ recorded for the new Dashboard.
   pass. These fixes have not been performance-measured. Previously recorded
   Step 1 and Step 2 results describe their original measured code commits only;
   do not treat them as measurements of the review-fixed worktree.
+
+## Changes after the recorded runs
+
+- **Orders (`e3e246e`):** The route now requests 50 orders at a time. The
+  `orders-first-page` benchmark waits for the first page, while the archived
+  `orders` scenario waited for the full table. Report them as separate
+  scenarios with different readiness conditions.
+- **Products (`f7e796a`):** The route starts with a 50-product preview and loads
+  the full catalog when needed. A new measurement is needed for this loading
+  path.
+- **Dashboard:** The lightweight dashboard was a shell control. The 42 DOM
+  elements in the virtualization run describe that control page.

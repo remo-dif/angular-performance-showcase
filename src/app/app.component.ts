@@ -22,7 +22,6 @@ export class AppComponent {
     { path: "/products", label: "Products", icon: "📦" },
     { path: "/analytics", label: "Analytics", icon: "📈" },
     { path: "/orders", label: "Orders", icon: "🛒" },
-    { path: "/settings", label: "Settings", icon: "⚙️" },
   ];
 
   toggleSidebar(): void {

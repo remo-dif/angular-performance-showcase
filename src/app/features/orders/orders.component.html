@@ -1,5 +1,5 @@
 <div class="page">
-  <h1>🛒 Orders Management</h1>
+  <h1><span class="heading-icon" aria-hidden="true">🛒 </span>Orders Management</h1>
   @if (pageCount() > 1) {
     <nav class="pagination" aria-label="Orders pagination">
       <button type="button" [disabled]="page() === 1" [attr.aria-disabled]="orderPage.isLoading() || null" (click)="changePage(-1)">Previous</button>
@@ -15,11 +15,23 @@
   } @else if (orderPage.hasValue()) {
     <p>{{ orderPage.value().total }} orders</p>
     <div class="table-scroll" role="region" aria-label="Orders table" tabindex="0">
-      <table aria-label="Orders">
-        <thead><tr><th scope="col">Order</th><th scope="col">Product</th><th scope="col">Quantity</th><th scope="col">Total (USD)</th></tr></thead>
-        <tbody>
+      <table aria-label="Orders" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Order</th>
+            <th scope="col" role="columnheader">Product</th>
+            <th scope="col" role="columnheader">Quantity</th>
+            <th scope="col" role="columnheader">Total (USD)</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
           @for (order of orderPage.value().orders; track order.id) {
-            <tr><td>{{ order.id }}</td><td>{{ order.product }}</td><td>{{ order.quantity }}</td><td>{{ order.total }}</td></tr>
+            <tr role="row">
+              <td role="cell"><span class="card-label" aria-hidden="true">Order</span>{{ order.id }}</td>
+              <td role="cell"><span class="card-label" aria-hidden="true">Product</span>{{ order.product }}</td>
+              <td role="cell"><span class="card-label" aria-hidden="true">Quantity</span>{{ order.quantity }}</td>
+              <td role="cell"><span class="card-label" aria-hidden="true">Total (USD)</span>{{ order.total }}</td>
+            </tr>
           }
         </tbody>
       </table>

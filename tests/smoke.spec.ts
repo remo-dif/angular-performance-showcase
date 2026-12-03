@@ -149,14 +149,13 @@ test('loads the dashboard and feature routes', async ({ page }) => {
   await expect(page.getByRole('heading', { name: /orders management/i })).toBeVisible();
   await expect(page.getByText('20000 orders', { exact: true })).toBeVisible();
 
-  await page.getByRole('link', { name: /settings/i }).click();
-  await expect(page.getByRole('heading', { name: /settings/i })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Settings', exact: true })).toHaveCount(0);
 
   expect(consoleErrors).toEqual([]);
 });
 
 test('loads orders one page at a time on mobile', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({ width: 320, height: 720 });
   const fixtureRequests: string[] = [];
   page.on('request', request => {
     const path = new URL(request.url()).pathname;
@@ -167,20 +166,34 @@ test('loads orders one page at a time on mobile', async ({ page }) => {
   const table = page.getByRole('table', { name: 'Orders', exact: true });
   const rows = table.locator('tbody tr');
   const previous = page.getByRole('button', { name: 'Previous' });
+  const next = page.getByRole('button', { name: 'Next' });
   await expect(rows).toHaveCount(50);
-  await expect(rows.first().locator('td').first()).toHaveText('1');
+  await expect(rows.first().getByRole('cell', { name: '1', exact: true })).toBeVisible();
+  await expect(rows.first().getByRole('cell')).toHaveCount(4);
+  await expect(table.getByRole('columnheader', { name: 'Total (USD)' })).toBeAttached();
+  await expect(rows.first().getByText('Total (USD)', { exact: true })).toBeVisible();
+  expect((await rows.first().boundingBox())?.y).toBeLessThan(260);
+  expect((await next.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   await expect(previous).toBeDisabled();
   expect(fixtureRequests).toEqual(['/fixtures/orders-pages/1.json']);
 
-  await page.getByRole('button', { name: 'Next' }).click();
-  await expect(rows.first().locator('td').first()).toHaveText('51');
+  await next.click();
+  await expect(next).toBeFocused();
+  await expect(page.getByText('Page 2 of 400', { exact: true })).toBeVisible();
+  await expect(rows.first().getByRole('cell', { name: '51', exact: true })).toBeVisible();
   await expect(rows).toHaveCount(50);
   expect(fixtureRequests).toEqual(['/fixtures/orders-pages/1.json', '/fixtures/orders-pages/2.json']);
 
   await previous.click();
-  await expect(rows.first().locator('td').first()).toHaveText('1');
+  await expect(rows.first().getByRole('cell', { name: '1', exact: true })).toBeVisible();
   await expect(previous).toBeDisabled();
   expect(fixtureRequests).not.toContain('/fixtures/orders.json');
+
+  await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+  const widths = await rows.first().evaluate(row => [row.clientWidth, row.scrollWidth]);
+  expect(widths[1]).toBe(widths[0]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
 test('opens a lightweight catalog on mobile and searches beyond the preview', async ({ page }) => {
@@ -292,9 +305,18 @@ test('keeps product controls inside the viewport on narrow screens', async ({ pa
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto('/products');
 
+  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
+  const productsLink = navigation.getByRole('link', { name: 'Products' });
+  const search = page.getByRole('textbox', { name: 'Search products' });
+  const category = page.getByRole('combobox', { name: /category/i });
   const viewport = page.getByRole('list', { name: 'Product results' });
   const addToCart = viewport.getByRole('button', { name: 'Add to Cart' }).first();
   await expect(addToCart).toBeVisible();
+  await expect(productsLink).toHaveAttribute('aria-current', 'page');
+  for (const control of [productsLink, search, category, addToCart]) {
+    expect((await control.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   const bounds = await Promise.all([
     addToCart.boundingBox(),
     viewport.boundingBox(),
@@ -302,6 +324,7 @@ test('keeps product controls inside the viewport on narrow screens', async ({ pa
   ]);
   expect(bounds[0]).not.toBeNull();
   expect(bounds[1]).not.toBeNull();
+  expect(bounds[1]!.y).toBeLessThan(260);
   expect(bounds[2]?.height).toBe(176);
   expect(bounds[0]!.x).toBeGreaterThanOrEqual(bounds[1]!.x);
   expect(bounds[0]!.x + bounds[0]!.width).toBeLessThanOrEqual(bounds[1]!.x + bounds[1]!.width);
