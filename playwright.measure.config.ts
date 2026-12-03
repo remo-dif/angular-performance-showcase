@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './tests',
   testMatch: '**/interactions.benchmark.ts',
-  timeout: 240_000,
+  timeout: 600_000,
   workers: 1,
   use: {
     ...devices['Desktop Chrome'],

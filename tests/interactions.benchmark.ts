@@ -1,77 +1,138 @@
-import { devices, expect, test } from '@playwright/test';
-import { writeFile } from 'node:fs/promises';
+import { devices, expect, test, type Page } from '@playwright/test';
+import { readFile, writeFile } from 'node:fs/promises';
 
+const repetitionsPerScenario = 15;
+const searchInput = '#search-products';
+const productCount = '[data-testid="product-count"]';
 const scenarios = [
-  { name: 'search', event: 'input', target: '#search-products', ready: '[data-testid="product-count"]', text: '0 products' },
-  { name: 'category', event: 'change', target: '#category', ready: '[data-testid="product-count"]', text: '1000 products' },
-  { name: 'navigation', event: 'click', target: 'a[href="/analytics"]', ready: 'app-analytics h1', text: 'Analytics Dashboard' },
+  { name: 'search', target: searchInput, event: 'keydown', ready: productCount, query: '1' },
+  { name: 'search-three-keys', target: searchInput, event: 'keydown', ready: productCount, query: 'cat' },
+  { name: 'category', target: '#category', event: 'keydown', ready: productCount },
+  { name: 'navigation', target: 'a[href="/analytics"]', event: 'pointerdown', ready: 'app-analytics h1' },
+  { name: 'orders', target: 'a[href="/orders"]', event: 'pointerdown', ready: 'app-orders tbody' },
 ] as const;
+
+interface FixtureProduct { name: string; description: string; category: string }
+type Scenario = typeof scenarios[number];
+type Readiness = { text?: string; query?: string; rows?: number };
+
+async function observeAction(page: Page, scenario: Scenario, readiness: Readiness) {
+  await page.evaluate(({ target, event, ready, text, query, rows }) => {
+    const entries: PerformanceEntry[] = [];
+    const observer = new PerformanceObserver(list => entries.push(...list.getEntries()));
+    const supported = PerformanceObserver.supportedEntryTypes;
+    const eventOptions = { type: 'event', durationThreshold: 16 };
+    if (supported.includes('event')) observer.observe(eventOptions);
+    if (supported.includes('longtask')) observer.observe({ type: 'longtask' });
+
+    document.querySelector(target)!.addEventListener(event, (trigger) => {
+      const start = trigger.timeStamp;
+      const isReady = () => {
+        const element = document.querySelector(ready);
+        if (rows !== undefined) return (element as HTMLTableSectionElement | null)?.rows.length === rows;
+        if (query !== undefined && (document.querySelector(target) as HTMLInputElement).value !== query) return false;
+        return element?.textContent?.trim() === text;
+      };
+      const checkFrame = () => {
+        if (!isReady()) {
+          requestAnimationFrame(checkFrame);
+          return;
+        }
+        requestAnimationFrame(() => {
+          const end = performance.mark('benchmark-ready-frame').startTime;
+          const durationMs = performance.measure('action-to-ready-frame', { start, end }).duration;
+          Reflect.set(window, 'benchmarkReady', true);
+          Reflect.set(window, 'readBenchmark', () => {
+            entries.push(...observer.takeRecords());
+            observer.disconnect();
+            const events = entries.filter((entry): entry is PerformanceEventTiming =>
+              entry.entryType === 'event' && entry.startTime >= start && entry.startTime <= end)
+              .map(entry => ({
+                ...entry.toJSON(),
+                inputDelayMs: entry.processingStart - entry.startTime,
+                processingMs: entry.processingEnd - entry.processingStart,
+                presentationDelayMs: Math.max(0, entry.startTime + entry.duration - entry.processingEnd),
+                totalDurationMs: entry.duration,
+              }));
+            const longTasks = entries.filter(entry =>
+              entry.entryType === 'longtask' && entry.startTime < end && entry.startTime + entry.duration > start)
+              .map(entry => ({
+                ...entry.toJSON(),
+                blockingMs: Math.max(0, Math.min(end, entry.startTime + entry.duration) -
+                  Math.max(start, entry.startTime + 50)),
+              }));
+            return {
+              startMs: start, readyFrameMs: end, durationMs, events, longTasks,
+              longTaskCount: longTasks.length,
+              blockingMs: longTasks.reduce((sum, task) => sum + task.blockingMs, 0),
+              supportedEntryTypes: supported.filter(type => type === 'event' || type === 'longtask'),
+            };
+          });
+        });
+      };
+      requestAnimationFrame(checkFrame);
+    }, { once: true, capture: true });
+  }, { ...scenario, ...readiness });
+}
 
 for (const scenario of scenarios) {
   test(`measures ${scenario.name}`, async ({ browser, baseURL }) => {
-    const repetitions = [];
-    for (let run = 1; run <= 7; run++) {
-      console.log(`Interaction ${scenario.name} ${run}/7`);
+    const environment = JSON.parse(process.env['BENCHMARK_ENVIRONMENT']!);
+    const cpuThrottlingRate = environment.interactionCpuThrottlingRate as number;
+    const products: FixtureProduct[] = JSON.parse(await readFile('generated/products.json', 'utf8'));
+    const orderCount = JSON.parse(await readFile('generated/orders.json', 'utf8')).length as number;
+    const expectedProductCount = 'query' in scenario
+      ? products.filter(product => [product.name, product.description, product.category]
+        .some(value => value.toLowerCase().includes(scenario.query))).length
+      : products.filter(product => product.category === 'Books').length;
+    if ('query' in scenario) expect(expectedProductCount).toBeGreaterThanOrEqual(2000);
+    const readiness: Readiness = scenario.name === 'orders' ? { rows: orderCount }
+      : scenario.name === 'navigation' ? { text: 'Analytics Dashboard' }
+        : { text: `${expectedProductCount} products`, ...('query' in scenario ? { query: scenario.query } : {}) };
+    const repetitions: Array<Record<string, unknown>> = [];
+    const output = `${process.env['BENCHMARK_OUTPUT']}/interactions/${scenario.name}.json`;
+
+    for (let run = 1; run <= repetitionsPerScenario; run++) {
+      console.log(`Interaction ${scenario.name} ${run}/${repetitionsPerScenario}`);
       const page = await browser.newPage({ ...devices['Desktop Chrome'], baseURL });
       try {
+        const cdp = await page.context().newCDPSession(page);
+        await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpuThrottlingRate });
         await page.goto('/products', { waitUntil: 'load', timeout: 30_000 });
-        await expect(page.getByTestId('product-count')).toHaveText('5000 products');
+        await expect(page.getByTestId('product-count')).toHaveText(`${products.length} products`);
         await expect.poll(() => page.evaluate(() => {
           const images = new Map([...document.images].map(image => [image.src, image]));
           return images.size > 0 && [...images.values()].every(image => image.complete && image.naturalWidth > 0);
         }), { message: 'local fixture images loaded', timeout: 15_000 }).toBe(true);
-        await page.evaluate(({ event, target, ready, text }) => {
-          const events: PerformanceEntry[] = [];
-          const observer = new PerformanceObserver(list => events.push(...list.getEntries()));
-          if (PerformanceObserver.supportedEntryTypes.includes('event')) {
-            const options = { type: 'event', durationThreshold: 16 };
-            observer.observe(options);
-          }
-          document.querySelector(target)!.addEventListener(event, () => {
-              const start = performance.mark('benchmark-start').startTime;
-              const checkFrame = () => {
-                if (document.querySelector(ready)?.textContent?.trim() !== text) {
-                  requestAnimationFrame(checkFrame);
-                  return;
-                }
-                requestAnimationFrame(() => {
-                  const duration = performance.measure('action-to-ready-frame', 'benchmark-start').duration;
-                  events.push(...observer.takeRecords());
-                  observer.disconnect();
-                  Reflect.set(window, 'benchmarkResult', {
-                    durationMs: duration,
-                    events: events.filter(entry => entry.startTime + entry.duration >= start)
-                      .map(entry => entry.toJSON()),
-                  });
-                });
-              };
-              requestAnimationFrame(checkFrame);
-          }, { once: true, capture: true });
-        }, scenario);
+
         const target = page.locator(scenario.target);
-        if (scenario.name === 'search') await target.press('x');
-        else if (scenario.name === 'category') await target.selectOption('Books');
+        if (scenario.event === 'keydown') await target.focus();
+        await observeAction(page, scenario, readiness);
+        if (scenario.name === 'search') await target.press(scenario.query);
+        else if (scenario.name === 'search-three-keys') await target.pressSequentially(scenario.query, { delay: 50 });
+        else if (scenario.name === 'category') await target.press('ArrowDown');
         else await target.click();
-        await expect(page.locator(scenario.ready)).toHaveText(scenario.text);
-        await expect.poll(() => page.evaluate(() => Boolean(Reflect.get(window, 'benchmarkResult'))), {
-          message: 'action-to-ready-frame performance entry',
-        }).toBe(true);
-        const result = await page.evaluate(() => Reflect.get(window, 'benchmarkResult')) as {
-          durationMs: number;
-          events: unknown[];
-        };
-        repetitions.push({ run, ...result });
+
+        if (scenario.name === 'orders') await expect(page.locator(`${scenario.ready} tr`)).toHaveCount(orderCount);
+        else await expect(page.locator(scenario.ready)).toHaveText(readiness.text!);
+        if ('query' in scenario) await expect(target).toHaveValue(scenario.query);
+        if (scenario.name === 'category') await expect(target).toHaveValue('Books');
+        await expect.poll(() => page.evaluate(() => Reflect.get(window, 'benchmarkReady'))).toBe(true);
+        // Event Timing is delivered after paint. This grace period is outside the measurement window.
+        const result = await page.evaluate(async () => {
+          await new Promise(resolve => setTimeout(resolve, 200));
+          return Reflect.get(window, 'readBenchmark')();
+        });
+        repetitions.push({ run, cpuThrottlingRate, ...result });
+      } catch (error) {
+        repetitions.push({ run, cpuThrottlingRate, error: String(error) });
       } finally {
         await page.close();
+        await writeFile(output, JSON.stringify({
+          environment, scenario: scenario.name, readiness, repetitionsPerScenario, repetitions,
+        }, null, 2) + '\n');
       }
     }
-
-    const samples = repetitions.map(sample => sample.durationMs).sort((a, b) => a - b);
-    await writeFile(`${process.env['BENCHMARK_OUTPUT']}/interactions/${scenario.name}.json`, JSON.stringify({
-      environment: JSON.parse(process.env['BENCHMARK_ENVIRONMENT']!),
-      metric: 'action-to-ready-frame',
-      repetitions,
-      medianMs: samples[3],
-    }, null, 2) + '\n');
+    expect(repetitions.filter(run => 'error' in run), 'failed repetitions retained in the result').toEqual([]);
   });
 }
