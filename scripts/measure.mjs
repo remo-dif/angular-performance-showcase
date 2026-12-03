@@ -1,5 +1,6 @@
 import { execFileSync, spawn } from 'node:child_process';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { availableParallelism, cpus, platform, release, arch } from 'node:os';
 import { chromium } from '@playwright/test';
 import { launch } from 'chrome-launcher';
@@ -60,11 +61,15 @@ try {
   });
   await command('exec', 'playwright', 'test', '--config', 'playwright.measure.config.ts');
 
+  const profileRoot = resolve('.lighthouseci', 'profiles');
+  await mkdir(profileRoot, { recursive: true });
   for (const scenario of ['dashboard', 'products', 'analytics']) {
     for (let run = 1; run <= 7; run++) {
       console.log(`Lighthouse ${scenario} ${run}/7`);
+      const userDataDir = await mkdtemp(resolve(profileRoot, 'chrome-'));
       const chrome = await launch({
         chromePath,
+        userDataDir,
         chromeFlags: ['--headless=new', '--disable-background-networking'],
       });
       try {
@@ -82,6 +87,9 @@ try {
         await save(`lighthouse/${scenario}-${run}.json`, { environment, report: result.lhr });
       } finally {
         await chrome.kill();
+        await rm(userDataDir, { recursive: true, force: true, maxRetries: 2 }).catch(error => {
+          console.warn(`Could not remove the temporary Chrome profile: ${error.code}`);
+        });
       }
     }
   }

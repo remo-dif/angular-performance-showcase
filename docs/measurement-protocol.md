@@ -23,8 +23,9 @@ The runner builds with Angular's production configuration and serves the
 browser output on an ephemeral loopback port. Each Lighthouse scenario
 (`/dashboard`, `/products`, and `/analytics`) gets seven sequential runs.
 Each run launches a fresh Chrome profile and enables Lighthouse storage reset.
-The pinned Lighthouse package uses its default mobile screen and simulated
-throttling presets. Each raw report records the resolved configuration.
+The pinned Lighthouse package uses its default 412 × 823 mobile viewport
+at device scale 1.75, with simulated 150 ms RTT, 1638.4 Kbps throughput, and
+4× CPU slowdown. Each raw report records the resolved configuration.
 
 Playwright uses its Desktop Chrome viewport preset with a fresh browser
 context on each repetition. It starts from the full catalog, waits for the
