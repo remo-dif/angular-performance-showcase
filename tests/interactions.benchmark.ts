@@ -101,9 +101,13 @@ for (const scenario of scenarios) {
         await page.goto('/products', { waitUntil: 'load', timeout: 30_000 });
         await expect(page.getByTestId('product-count')).toHaveText(`${products.length} products`);
         await expect.poll(() => page.evaluate(() => {
-          const images = new Map([...document.images].map(image => [image.src, image]));
-          return images.size > 0 && [...images.values()].every(image => image.complete && image.naturalWidth > 0);
-        }), { message: 'local fixture images loaded', timeout: 15_000 }).toBe(true);
+          const visibleImages = [...document.images].filter(image => {
+            const rect = image.getBoundingClientRect();
+            return rect.bottom > 0 && rect.top < innerHeight && rect.right > 0 && rect.left < innerWidth;
+          });
+          return visibleImages.length > 0 &&
+            visibleImages.every(image => image.complete && image.naturalWidth > 0);
+        }), { message: 'visible local fixture images loaded', timeout: 15_000 }).toBe(true);
 
         const target = page.locator(scenario.target);
         if (scenario.event === 'keydown') await target.focus();

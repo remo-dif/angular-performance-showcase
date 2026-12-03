@@ -19,9 +19,14 @@ under comparable conditions. This is a lab comparison, not field INP.
 
 ## Step 1 — images (`images`)
 
-- **What changed:** Pending.
+- **What changed:** Before the image fix, the benchmark setup was adjusted in a
+  separate commit to wait for visible catalog images only. The previous wait
+  required every distinct catalog image URL to load, which conflicts with the
+  required lazy loading of offscreen images. The preceding code state is
+  remeasured as `baseline-rebench` to keep the image comparison valid. Image
+  fix pending.
 - **Expected metrics:** Products byte weight, image LCP, and time to interactive.
-- **Measured before/after:** Pending.
+- **Measured before/after:** Baseline rebench pending; image result pending.
 - **Verdict:** Pending.
 - **Surprises:** Pending.
 
