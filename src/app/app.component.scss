@@ -30,20 +30,21 @@
 }
 
 .sidebar-header {
-  padding: var(--space-xl) var(--space-lg);
+  padding: var(--space-md);
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
+  gap: var(--space-sm);
 }
 
 .logo {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space-xs);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: var(--text-xl);
+  font-size: var(--text-base);
 }
 
 .logo-icon {
@@ -52,6 +53,9 @@
 }
 
 .logo-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   background: linear-gradient(
     135deg,
     var(--color-accent-gold),
@@ -66,15 +70,46 @@
 }
 
 .collapse-btn {
-  background: transparent;
-  color: var(--color-text-secondary);
-  padding: var(--space-sm);
-  border-radius: var(--border-radius-sm);
-  font-size: var(--text-lg);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-text-muted);
+  border-radius: var(--border-radius-md);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-primary);
 
-  &:hover {
-    background: rgba(255, 255, 255, 0.05);
+  &:hover,
+  &:active,
+  &[aria-expanded="false"] {
     color: var(--color-accent-gold);
+    border-color: currentColor;
+  }
+}
+
+.sidebar-chevron {
+  width: 10px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: translateX(2px) rotate(-135deg);
+}
+
+.collapse-btn[aria-expanded="false"] .sidebar-chevron {
+  transform: translateX(-2px) rotate(45deg);
+}
+
+@media (width > 1024px) {
+  .sidebar.collapsed {
+    .sidebar-header {
+      grid-template-columns: auto;
+      justify-content: center;
+    }
+
+    .logo {
+      display: none;
+    }
   }
 }
 
@@ -252,8 +287,25 @@
     }
   }
 
+  .sidebar-header {
+    grid-template-columns: auto;
+    justify-content: center;
+  }
+
+  .collapse-btn {
+    display: none;
+  }
+
   .metrics-strip {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar .logo-text,
+  .sidebar .nav-label {
+    transition: none;
   }
 }
 

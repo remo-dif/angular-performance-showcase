@@ -154,6 +154,33 @@ test('loads the dashboard and feature routes', async ({ page }) => {
   expect(consoleErrors).toEqual([]);
 });
 
+test('collapses and expands the desktop sidebar with mouse and keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/dashboard');
+
+  const sidebar = page.locator('#sidebar');
+  const collapse = page.getByRole('button', { name: 'Collapse sidebar' });
+  const expand = page.getByRole('button', { name: 'Expand sidebar' });
+  await expect(collapse).toHaveAttribute('aria-expanded', 'true');
+  await expect(collapse).toHaveAttribute('aria-controls', 'sidebar');
+  await expect(sidebar).toHaveCSS('width', '280px');
+
+  await collapse.click();
+  await expect(expand).toHaveAttribute('aria-expanded', 'false');
+  await expect(expand).toBeFocused();
+  await expect(sidebar).toHaveCSS('width', '80px');
+  await expect(sidebar.getByRole('link', { name: 'Orders' })).toBeVisible();
+
+  await page.keyboard.press('Space');
+  await expect(collapse).toHaveAttribute('aria-expanded', 'true');
+  await expect(collapse).toBeFocused();
+  await expect(sidebar).toHaveCSS('width', '280px');
+
+  await page.setViewportSize({ width: 768, height: 900 });
+  await expect(collapse).toHaveCount(0);
+  await expect(sidebar.getByRole('link', { name: 'Orders' })).toBeVisible();
+});
+
 test('loads orders one page at a time on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   const fixtureRequests: string[] = [];
@@ -165,14 +192,17 @@ test('loads orders one page at a time on mobile', async ({ page }) => {
   await page.goto('/orders');
   const table = page.getByRole('table', { name: 'Orders', exact: true });
   const rows = table.locator('tbody tr');
-  const previous = page.getByRole('button', { name: 'Previous' });
-  const next = page.getByRole('button', { name: 'Next' });
+  const pagination = page.getByRole('navigation', { name: 'Orders pagination' });
+  const previous = pagination.getByRole('button', { name: 'Previous' });
+  const next = pagination.getByRole('button', { name: 'Next' });
   await expect(rows).toHaveCount(50);
   await expect(rows.first().getByRole('cell', { name: '1', exact: true })).toBeVisible();
   await expect(rows.first().getByRole('cell')).toHaveCount(4);
   await expect(table.getByRole('columnheader', { name: 'Total (USD)' })).toBeAttached();
   await expect(rows.first().getByText('Total (USD)', { exact: true })).toBeVisible();
   expect((await rows.first().boundingBox())?.y).toBeLessThan(260);
+  const tableBounds = (await table.boundingBox())!;
+  expect((await pagination.boundingBox())?.y).toBeGreaterThan(tableBounds.y + tableBounds.height);
   expect((await next.boundingBox())?.height).toBeGreaterThanOrEqual(44);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   await expect(previous).toBeDisabled();

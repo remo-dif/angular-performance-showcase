@@ -1,12 +1,5 @@
 <div class="page">
   <h1><span class="heading-icon" aria-hidden="true">🛒 </span>Orders Management</h1>
-  @if (pageCount() > 1) {
-    <nav class="pagination" aria-label="Orders pagination">
-      <button type="button" [disabled]="page() === 1" [attr.aria-disabled]="orderPage.isLoading() || null" (click)="changePage(-1)">Previous</button>
-      <span aria-live="polite">Page {{ page() }} of {{ pageCount() }}</span>
-      <button type="button" [disabled]="page() === pageCount()" [attr.aria-disabled]="orderPage.isLoading() || null" (click)="changePage(1)">Next</button>
-    </nav>
-  }
   @if (orderPage.isLoading()) {
     <p role="status">Loading orders...</p>
   } @else if (orderPage.error()) {
@@ -36,5 +29,12 @@
         </tbody>
       </table>
     </div>
+  }
+  @if (pageCount() > 1) {
+    <nav class="pagination" aria-label="Orders pagination">
+      <button type="button" [disabled]="page() === 1" [attr.aria-disabled]="orderPage.isLoading() || null" (click)="changePage(-1)">Previous</button>
+      <span aria-live="polite">Page {{ page() }} of {{ pageCount() }}</span>
+      <button type="button" [disabled]="page() === pageCount()" [attr.aria-disabled]="orderPage.isLoading() || null" (click)="changePage(1)">Next</button>
+    </nav>
   }
 </div>

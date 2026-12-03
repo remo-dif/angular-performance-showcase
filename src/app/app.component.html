@@ -1,6 +1,6 @@
 <div class="app-container">
   <!-- Sidebar Navigation -->
-  <aside class="sidebar" [class.collapsed]="sidebarCollapsed()">
+  <aside id="sidebar" class="sidebar" [class.collapsed]="sidebarCollapsed()">
     <div class="sidebar-header">
       <div class="logo">
         <span class="logo-icon">⚡</span>
@@ -9,11 +9,15 @@
         }
       </div>
       <button
+        type="button"
         class="collapse-btn"
         (click)="toggleSidebar()"
-        aria-label="Toggle sidebar"
+        aria-controls="sidebar"
+        [attr.aria-expanded]="!sidebarCollapsed()"
+        [attr.aria-label]="sidebarCollapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+        [title]="sidebarCollapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
       >
-        <span>{{ sidebarCollapsed() ? "→" : "←" }}</span>
+        <span class="sidebar-chevron" aria-hidden="true"></span>
       </button>
     </div>
 
