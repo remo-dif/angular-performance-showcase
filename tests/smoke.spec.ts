@@ -26,7 +26,12 @@ test('loads the dashboard and feature routes', async ({ page }) => {
   await page.getByRole('link', { name: /products/i }).click();
   await expect(page.getByRole('heading', { name: /product catalog/i })).toBeVisible();
   await expect(page.getByTestId('product-count')).toHaveText('5000 products');
-  await expect(page.locator('.product-card')).toHaveCount(5000);
+  const viewport = page.getByRole('list', { name: 'Product results' });
+  await expect(viewport).toHaveAttribute('tabindex', '0');
+  const firstProduct = viewport.getByRole('listitem').first();
+  await expect(firstProduct).toHaveAttribute('aria-posinset', '1');
+  await expect(firstProduct).toHaveAttribute('aria-setsize', '5000');
+  expect(await page.locator('.product-card').count()).toBeLessThan(50);
   const firstProductImage = page.locator('.product-card img').first();
   await expect(firstProductImage).toHaveAttribute('fetchpriority', 'high');
   await expect(firstProductImage).toHaveAttribute('width', '120');
@@ -34,6 +39,13 @@ test('loads the dashboard and feature routes', async ({ page }) => {
   await expect(page.locator('.product-card picture source').first()).toHaveAttribute('type', 'image/webp');
   await expect(firstProductImage).toHaveAttribute('srcset', /electronics-120\.jpg 1x, fixtures\/electronics-240\.jpg 2x/);
   await expect(page.locator('.product-card img').nth(3)).toHaveAttribute('loading', 'lazy');
+
+  await viewport.focus();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.product-card').first().getByRole('button')).toBeFocused();
+  await viewport.focus();
+  await page.keyboard.press('PageDown');
+  await expect.poll(() => viewport.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
 
   await page.getByRole('link', { name: /analytics/i }).click();
   await expect(page.getByRole('heading', { name: /analytics dashboard/i })).toBeVisible();
@@ -57,6 +69,7 @@ test('filters the product catalog', async ({ page }) => {
 
   await page.getByRole('textbox', { name: 'Search products' }).fill('Product 4999');
   await expect(page.getByTestId('product-count')).toHaveText('1 products');
+  await expect(page.getByRole('listitem').first()).toHaveAttribute('aria-setsize', '1');
   await expect(page.getByRole('heading', { name: 'Product 4999', exact: true })).toBeVisible();
 
   await page.getByPlaceholder('Search products...').fill('Product 1');

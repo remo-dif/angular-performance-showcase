@@ -106,16 +106,26 @@
 }
 
 .products-viewport {
+  display: block;
+  height: 70vh;
+  min-height: 320px;
+  max-height: 720px;
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: var(--border-radius-lg);
   background: var(--color-bg-card);
+}
+
+.product-list-item {
+  height: 176px;
+  padding: var(--space-sm) 0;
+  box-sizing: border-box;
 }
 
 .product-card {
   display: flex;
   gap: var(--space-lg);
   padding: var(--space-lg);
-  margin: var(--space-sm) var(--space-md);
+  margin: 0 var(--space-md);
   background: var(--color-bg-secondary);
   border-radius: var(--border-radius-md);
   border: 1px solid rgba(255, 255, 255, 0.03);
@@ -295,8 +305,7 @@
   }
 
   .product-card {
-    flex-direction: column;
-    height: auto;
+    gap: var(--space-sm);
   }
 
   .product-image-wrapper {
