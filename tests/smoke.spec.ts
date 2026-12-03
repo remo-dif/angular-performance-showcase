@@ -27,6 +27,13 @@ test('loads the dashboard and feature routes', async ({ page }) => {
   await expect(page.getByRole('heading', { name: /product catalog/i })).toBeVisible();
   await expect(page.getByTestId('product-count')).toHaveText('5000 products');
   await expect(page.locator('.product-card')).toHaveCount(5000);
+  const firstProductImage = page.locator('.product-card img').first();
+  await expect(firstProductImage).toHaveAttribute('fetchpriority', 'high');
+  await expect(firstProductImage).toHaveAttribute('width', '120');
+  await expect(firstProductImage).toHaveAttribute('height', '120');
+  await expect(page.locator('.product-card picture source').first()).toHaveAttribute('type', 'image/webp');
+  await expect(firstProductImage).toHaveAttribute('srcset', /electronics-120\.jpg 1x, fixtures\/electronics-240\.jpg 2x/);
+  await expect(page.locator('.product-card img').nth(3)).toHaveAttribute('loading', 'lazy');
 
   await page.getByRole('link', { name: /analytics/i }).click();
   await expect(page.getByRole('heading', { name: /analytics dashboard/i })).toBeVisible();

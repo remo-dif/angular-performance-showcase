@@ -1,4 +1,5 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, rm, writeFile } from 'node:fs/promises';
+import sharp from 'sharp';
 
 await mkdir('generated', { recursive: true });
 
@@ -18,7 +19,10 @@ const products = Array.from({ length: 5000 }, (_, index) => {
     category,
     price: 10 + next(990),
     stock: next(100),
-    image: `fixtures/${category.toLowerCase()}.bmp`,
+    image: {
+      src: `fixtures/${category.toLowerCase()}-120.jpg`,
+      webpSrcset: `fixtures/${category.toLowerCase()}-120.webp 1x, fixtures/${category.toLowerCase()}-240.webp 2x`,
+    },
     description: `${category} catalog item ${number}`,
   };
 });
@@ -29,31 +33,33 @@ const orders = Array.from({ length: 20000 }, (_, index) => {
   return { id: index + 1, product: product.name, quantity, total: quantity * product.price };
 });
 
+await Promise.all(categories.map(category =>
+  rm(`generated/${category.toLowerCase()}.bmp`, { force: true })));
+
 await Promise.all([
   writeFile('generated/products.json', JSON.stringify(products)),
   writeFile('generated/orders.json', JSON.stringify(orders)),
   ...categories.map(async (category, index) => {
-    // Uncompressed artwork is deliberate. Cards display it at 120 by 120.
     const width = 1024;
     const height = 768;
-    const bitmap = Buffer.alloc(54 + width * height * 3);
-    bitmap.write('BM');
-    bitmap.writeUInt32LE(bitmap.length, 2);
-    bitmap.writeUInt32LE(54, 10);
-    bitmap.writeUInt32LE(40, 14);
-    bitmap.writeInt32LE(width, 18);
-    bitmap.writeInt32LE(height, 22);
-    bitmap.writeUInt16LE(1, 26);
-    bitmap.writeUInt16LE(24, 28);
+    const pixels = Buffer.alloc(width * height * 3);
     for (let y = 0; y < height; y++) {
       for (let x = 0; x < width; x++) {
-        const offset = 54 + (y * width + x) * 3;
+        const offset = (y * width + x) * 3;
         const stripe = ((x >> 6) + (y >> 6)) % 2;
-        bitmap[offset] = 45 + stripe * 110;
-        bitmap[offset + 1] = 50 + index * 36;
-        bitmap[offset + 2] = 180 - index * 26 + stripe * 55;
+        pixels[offset] = 180 - index * 26 + stripe * 55;
+        pixels[offset + 1] = 50 + index * 36;
+        pixels[offset + 2] = 45 + stripe * 110;
       }
     }
-    await writeFile(`generated/${category.toLowerCase()}.bmp`, bitmap);
+    const base = `generated/${category.toLowerCase()}`;
+    const source = sharp(pixels, { raw: { width, height, channels: 3 } });
+    const encode = size => source.clone().resize(size, size, { fit: 'cover' });
+    await Promise.all([
+      encode(120).webp({ quality: 80 }).toFile(`${base}-120.webp`),
+      encode(240).webp({ quality: 80 }).toFile(`${base}-240.webp`),
+      encode(120).jpeg({ quality: 80 }).toFile(`${base}-120.jpg`),
+      encode(240).jpeg({ quality: 80 }).toFile(`${base}-240.jpg`),
+    ]);
   }),
 ]);

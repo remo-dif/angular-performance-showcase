@@ -1,10 +1,11 @@
+import { NgOptimizedImage } from "@angular/common";
 import { ChangeDetectionStrategy, Component, inject, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { Product, ProductService } from "../../core/services/product.service";
 
 @Component({
   selector: "app-products",
-  imports: [FormsModule],
+  imports: [FormsModule, NgOptimizedImage],
   changeDetection: ChangeDetectionStrategy.Default,
   templateUrl: "./products.component.html",
   styleUrl: "./products.component.scss",

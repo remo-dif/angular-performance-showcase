@@ -43,16 +43,21 @@
   </div>
 
   <div class="products-container">
-    @for (product of filteredProducts(); track $index) {
+    @for (product of filteredProducts(); track $index; let index = $index) {
       <div class="product-card">
         <div class="product-image-wrapper">
-          <img
-            [src]="product.image"
-            [alt]="product.name"
-            width="120"
-            height="120"
-            class="product-image"
-          />
+          <picture>
+            <source type="image/webp" [srcset]="product.image.webpSrcset" />
+            <img
+              [ngSrc]="product.image.src"
+              ngSrcset="1x, 2x"
+              [priority]="index < 3"
+              [alt]="product.name"
+              width="120"
+              height="120"
+              class="product-image"
+            />
+          </picture>
           <span class="product-category">{{ product.category }}</span>
         </div>
 

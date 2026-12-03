@@ -4,9 +4,9 @@ import { ProductCatalogService } from "./product-catalog.service";
 describe("ProductCatalogService", () => {
   const catalog = new ProductCatalogService();
   const products: Product[] = [
-    { id: "1", name: "Desk lamp", category: "Home", description: "Adjustable", price: 20, stock: 3, image: "" },
-    { id: "2", name: "Notebook", category: "Books", description: "Desk stationery", price: 5, stock: 9, image: "" },
-    { id: "3", name: "Chair", category: "Home", description: "Oak", price: 60, stock: 2, image: "" },
+    { id: "1", name: "Desk lamp", category: "Home", description: "Adjustable", price: 20, stock: 3, image: { src: "", webpSrcset: "" } },
+    { id: "2", name: "Notebook", category: "Books", description: "Desk stationery", price: 5, stock: 9, image: { src: "", webpSrcset: "" } },
+    { id: "3", name: "Chair", category: "Home", description: "Oak", price: 60, stock: 2, image: { src: "", webpSrcset: "" } },
   ];
 
   it("searches names, descriptions and categories with a normalized query", () => {
