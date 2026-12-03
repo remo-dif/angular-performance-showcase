@@ -1,0 +1,71 @@
+# Optimization log
+
+Measurements are from committed result folders only. Ranges are min–max across
+the recorded repetitions; a change is clear only when the before and after
+ranges do not overlap. Lighthouse uses near-deterministic simulated metrics
+under comparable conditions. This is a lab comparison, not field INP.
+
+## Step 0 — measurement tooling
+
+- **What changed:** Added a compact interaction summary to the baseline report,
+  regenerated from stored samples without measuring; added the run comparator.
+- **Expected metrics:** No application performance change; tooling only.
+- **Measured before/after:** Not applicable. No new measurement was run; the
+  regenerated [baseline summary](../results/01-baseline-60816f2/summary.md)
+  preserves the stored measurements.
+- **Verdict:** Not applicable.
+- **Surprises:** A self-comparison of the stored baseline correctly labels
+  overlapping ranges as inconclusive; no performance measurement was run.
+
+## Step 1 — images (`images`)
+
+- **What changed:** Pending.
+- **Expected metrics:** Products byte weight, image LCP, and time to interactive.
+- **Measured before/after:** Pending.
+- **Verdict:** Pending.
+- **Surprises:** Pending.
+
+## Step 2 — virtualization (`virtualization`)
+
+- **What changed:** Pending.
+- **Expected metrics:** Products DOM count, main-thread work, Lighthouse TBT,
+  search and category presentation delay.
+- **Measured before/after:** Pending.
+- **Verdict:** Pending.
+- **Surprises:** Pending.
+
+## Step 3 — computed filtering (`computed-filter`)
+
+- **What changed:** Pending.
+- **Expected metrics:** Search and category processing time and long-task
+  blocking.
+- **Measured before/after:** Pending.
+- **Verdict:** Pending.
+- **Surprises:** Pending.
+
+## Step 4 — track by ID (`track-by-id`)
+
+- **What changed:** Pending.
+- **Expected metrics:** Search and category processing and presentation time
+  when the visible rows change identity.
+- **Measured before/after:** Pending.
+- **Verdict:** Pending.
+- **Surprises:** Pending.
+
+## Step 5 — OnPush (`onpush`)
+
+- **What changed:** Pending.
+- **Expected metrics:** Processing time and action-window blocking.
+- **Measured before/after:** Pending.
+- **Verdict:** Pending.
+- **Surprises:** Pending.
+
+## Step 6 — search debounce (`debounce`)
+
+- **What changed:** Pending.
+- **Expected metrics:** Three-key processing and blocking; debounce may add
+  time to final readiness. The single-key ready-frame may get longer because of
+  the debounce delay; this is not tuned away.
+- **Measured before/after:** Pending.
+- **Verdict:** Pending.
+- **Surprises:** Pending.
