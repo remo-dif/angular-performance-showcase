@@ -29,15 +29,18 @@ under comparable conditions. This is a lab comparison, not field INP.
   the first three images, and leaves the rest lazy. The 5,000-product count is
   unchanged. Image code has not been measured.
 - **Expected metrics:** Products byte weight, image LCP, and time to interactive.
-- **Measured before/after:** No valid before/after comparison yet. The initial
-  rebench at SHA `97bd2e0` was superseded after commit messages were rewritten.
-  The
+- **Measured before/after:** The initial rebench at SHA `97bd2e0` was superseded
+  after commit messages were rewritten. The
   [idle rebench](../results/04-baseline-rebench-idle-4c9c7bc/summary.md) is the
   before reference: products total-byte-weight 12,966,564
   [12,966,564–12,966,564] bytes, LCP 23,327.31
   [23,324.28–23,333.76] ms, and interactive 24,955.18
-  [24,952.40–24,961.26] ms. No image-after run has been made yet.
-- **Verdict:** Pending the image-after measurement.
+  [24,952.40–24,961.26] ms. The
+  [image run](../results/05-images-2f390a6/summary.md) measured 1,616,627
+  [1,616,627–1,616,627] bytes, LCP 9,301.38
+  [9,234.53–9,314.13] ms, and interactive 9,301.38
+  [9,242.03–9,314.13] ms. All three primary metrics are clear improvements.
+- **Verdict:** Clear improvement on the expected metrics.
 - **Surprises:** The original baseline is not used as the image-step before
   value because the visible-image readiness condition changed. Same-tree
   rebenches at `97bd2e0` and `4c9c7bc` have overlapping interaction ranges.
@@ -48,8 +51,13 @@ under comparable conditions. This is a lab comparison, not field INP.
   rebench. A post-run CPU check found Brave still active; after it was fully
   closed, the idle rebench's interaction ranges overlapped the earlier
   same-tree run. The first e2e attempt caught that Angular `ngSrcset` accepts
-  density descriptors, not URL-plus-descriptor pairs; the implementation now
-  uses static density descriptors and a local loader.
+  density descriptors, not URL-plus-descriptor pairs; the implementation uses
+  static density descriptors and a local loader. The `<picture>` fallback adds
+  10,000 DOM elements: products DOM size rose from 75,054 to 85,054, and TBT
+  rose from 392.00 [380.00–428.50] to 2,269.00 [2,229.00–2,353.00] ms. Category
+  and navigation interaction durations also worsened clearly (528 to 864 ms
+  and 336 to 544 ms, respectively). These regressions are recorded; they are
+  not among this step's specified primary metrics.
 
 ## Step 2 — virtualization (`virtualization`)
 
