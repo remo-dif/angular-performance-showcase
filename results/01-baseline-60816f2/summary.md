@@ -14,6 +14,18 @@ Lighthouse timing audits are in milliseconds. Total byte weight is in bytes, DOM
 Simulated Lighthouse throttling is near-deterministic under comparable conditions.
 p75 uses nearest rank. Event rows use the largest observed value per event name and metric in each repetition. Missing entries do not count as zero.
 
+## Interaction comparison
+
+Each repetition contributes the maximum observed duration among entries with a nonzero interactionId. This lab metric is not field INP.
+
+| Scenario | Metric | Samples | Median | p75 | Min | Max |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| category | Slowest observed interaction (ms) | 15 | 528.00 | 544.00 | 488.00 | 616.00 |
+| navigation | Slowest observed interaction (ms) | 15 | 384.00 | 392.00 | 336.00 | 440.00 |
+| orders | Slowest observed interaction (ms) | 15 | 376.00 | 400.00 | 328.00 | 464.00 |
+| search-three-keys | Slowest observed interaction (ms) | 15 | 56.00 | 64.00 | 40.00 | 80.00 |
+| search | Slowest observed interaction (ms) | 15 | 912.00 | 968.00 | 816.00 | 1032.00 |
+
 | Scenario | Metric | Samples | Median | p75 | Min | Max |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | analytics | Lighthouse performance (0-100) | 7 | 70.00 | 70.00 | 70.00 | 70.00 |
@@ -49,6 +61,40 @@ p75 uses nearest rank. Event rows use the largest observed value per event name 
 | category | Action to ready frame (ms) | 15 | 520.80 | 546.30 | 481.70 | 625.30 |
 | category | Long task count | 15 | 2.00 | 2.00 | 2.00 | 2.00 |
 | category | Action-window blocking (ms) | 15 | 417.00 | 435.00 | 379.00 | 523.00 |
+| navigation | Action to ready frame (ms) | 15 | 376.40 | 389.60 | 326.00 | 438.60 |
+| navigation | Long task count | 15 | 1.00 | 1.00 | 1.00 | 2.00 |
+| navigation | Action-window blocking (ms) | 15 | 304.00 | 321.00 | 252.00 | 361.00 |
+| orders | Action to ready frame (ms) | 15 | 4197.60 | 4292.40 | 3760.30 | 4436.50 |
+| orders | Long task count | 15 | 4.00 | 5.00 | 3.00 | 5.00 |
+| orders | Action-window blocking (ms) | 15 | 3738.00 | 3844.00 | 3485.00 | 3900.00 |
+| search-three-keys | Action to ready frame (ms) | 15 | 196.20 | 210.40 | 166.40 | 246.10 |
+| search-three-keys | Long task count | 15 | 0.00 | 0.00 | 0.00 | 0.00 |
+| search-three-keys | Action-window blocking (ms) | 15 | 0.00 | 0.00 | 0.00 | 0.00 |
+| search | Action to ready frame (ms) | 15 | 937.40 | 1005.80 | 849.00 | 1092.60 |
+| search | Long task count | 15 | 2.00 | 2.00 | 2.00 | 2.00 |
+| search | Action-window blocking (ms) | 15 | 818.00 | 881.00 | 722.00 | 954.00 |
+| chunk-2VMXMS7J.js | Raw bytes | 1 | 661.00 | 661.00 | 661.00 | 661.00 |
+| chunk-2VMXMS7J.js | Gzip bytes | 1 | 370.00 | 370.00 | 370.00 | 370.00 |
+| main-4A6IKNPM.js | Raw bytes | 1 | 342183.00 | 342183.00 | 342183.00 | 342183.00 |
+| main-4A6IKNPM.js | Gzip bytes | 1 | 100971.00 | 100971.00 | 100971.00 | 100971.00 |
+| polyfills-7R4CRVNH.js | Raw bytes | 1 | 34585.00 | 34585.00 | 34585.00 | 34585.00 |
+| polyfills-7R4CRVNH.js | Gzip bytes | 1 | 12463.00 | 12463.00 | 12463.00 | 12463.00 |
+| styles-YOMLMXHH.css | Raw bytes | 1 | 3450.00 | 3450.00 | 3450.00 | 3450.00 |
+| styles-YOMLMXHH.css | Gzip bytes | 1 | 1295.00 | 1295.00 | 1295.00 | 1295.00 |
+
+## Interaction coverage
+
+- category: 15/15 completed, 15 with Event Timing entries.
+- navigation: 15/15 completed, 15 with Event Timing entries.
+- orders: 15/15 completed, 15 with Event Timing entries.
+- search-three-keys: 15/15 completed, 15 with Event Timing entries.
+- search: 15/15 completed, 15 with Event Timing entries.
+
+<details>
+<summary>Per-event diagnostics</summary>
+
+| Scenario | Metric | Samples | Median | p75 | Min | Max |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
 | category | keydown input delay (ms) | 15 | 0.70 | 1.10 | 0.40 | 1.40 |
 | category | keydown processing (ms) | 15 | 437.10 | 447.50 | 401.60 | 520.60 |
 | category | keydown presentation delay (ms) | 15 | 89.80 | 95.10 | 81.80 | 99.90 |
@@ -57,9 +103,6 @@ p75 uses nearest rank. Event rows use the largest observed value per event name 
 | category | keyup processing (ms) | 15 | 0.00 | 0.20 | 0.00 | 0.50 |
 | category | keyup presentation delay (ms) | 15 | 5.70 | 86.40 | 0.00 | 95.30 |
 | category | keyup duration (ms) | 15 | 88.00 | 96.00 | 72.00 | 104.00 |
-| navigation | Action to ready frame (ms) | 15 | 376.40 | 389.60 | 326.00 | 438.60 |
-| navigation | Long task count | 15 | 1.00 | 1.00 | 1.00 | 2.00 |
-| navigation | Action-window blocking (ms) | 15 | 304.00 | 321.00 | 252.00 | 361.00 |
 | navigation | click input delay (ms) | 15 | 146.60 | 155.10 | 118.00 | 159.30 |
 | navigation | click processing (ms) | 15 | 212.50 | 219.20 | 187.40 | 249.00 |
 | navigation | click presentation delay (ms) | 15 | 23.30 | 26.20 | 14.90 | 38.10 |
@@ -92,9 +135,6 @@ p75 uses nearest rank. Event rows use the largest observed value per event name 
 | navigation | pointerup processing (ms) | 15 | 0.40 | 0.60 | 0.20 | 2.80 |
 | navigation | pointerup presentation delay (ms) | 15 | 237.10 | 246.50 | 210.70 | 284.80 |
 | navigation | pointerup duration (ms) | 15 | 384.00 | 392.00 | 336.00 | 440.00 |
-| orders | Action to ready frame (ms) | 15 | 4197.60 | 4292.40 | 3760.30 | 4436.50 |
-| orders | Long task count | 15 | 4.00 | 5.00 | 3.00 | 5.00 |
-| orders | Action-window blocking (ms) | 15 | 3738.00 | 3844.00 | 3485.00 | 3900.00 |
 | orders | click input delay (ms) | 15 | 139.60 | 154.70 | 122.90 | 177.70 |
 | orders | click processing (ms) | 15 | 212.10 | 222.30 | 171.50 | 257.00 |
 | orders | click presentation delay (ms) | 15 | 27.90 | 30.80 | 19.50 | 41.10 |
@@ -115,9 +155,6 @@ p75 uses nearest rank. Event rows use the largest observed value per event name 
 | orders | pointerup processing (ms) | 15 | 0.40 | 0.40 | 0.30 | 0.60 |
 | orders | pointerup presentation delay (ms) | 15 | 238.50 | 246.30 | 191.10 | 286.60 |
 | orders | pointerup duration (ms) | 15 | 376.00 | 400.00 | 328.00 | 464.00 |
-| search-three-keys | Action to ready frame (ms) | 15 | 196.20 | 210.40 | 166.40 | 246.10 |
-| search-three-keys | Long task count | 15 | 0.00 | 0.00 | 0.00 | 0.00 |
-| search-three-keys | Action-window blocking (ms) | 15 | 0.00 | 0.00 | 0.00 | 0.00 |
 | search-three-keys | beforeinput input delay (ms) | 15 | 0.00 | 0.00 | 0.00 | 0.20 |
 | search-three-keys | beforeinput processing (ms) | 15 | 0.00 | 0.00 | 0.00 | 0.20 |
 | search-three-keys | beforeinput presentation delay (ms) | 15 | 48.00 | 64.00 | 40.00 | 80.00 |
@@ -138,9 +175,6 @@ p75 uses nearest rank. Event rows use the largest observed value per event name 
 | search-three-keys | keyup processing (ms) | 15 | 0.00 | 0.30 | 0.00 | 1.20 |
 | search-three-keys | keyup presentation delay (ms) | 15 | 31.70 | 44.20 | 4.50 | 47.10 |
 | search-three-keys | keyup duration (ms) | 15 | 32.00 | 48.00 | 24.00 | 72.00 |
-| search | Action to ready frame (ms) | 15 | 937.40 | 1005.80 | 849.00 | 1092.60 |
-| search | Long task count | 15 | 2.00 | 2.00 | 2.00 | 2.00 |
-| search | Action-window blocking (ms) | 15 | 818.00 | 881.00 | 722.00 | 954.00 |
 | search | beforeinput input delay (ms) | 15 | 0.00 | 0.00 | 0.00 | 0.10 |
 | search | beforeinput processing (ms) | 15 | 0.00 | 0.00 | 0.00 | 0.20 |
 | search | beforeinput presentation delay (ms) | 15 | 904.00 | 967.80 | 816.00 | 1032.00 |
@@ -161,22 +195,8 @@ p75 uses nearest rank. Event rows use the largest observed value per event name 
 | search | keyup processing (ms) | 15 | 0.00 | 0.10 | 0.00 | 0.20 |
 | search | keyup presentation delay (ms) | 15 | 191.90 | 206.40 | 3.50 | 223.60 |
 | search | keyup duration (ms) | 15 | 200.00 | 208.00 | 160.00 | 232.00 |
-| chunk-2VMXMS7J.js | Raw bytes | 1 | 661.00 | 661.00 | 661.00 | 661.00 |
-| chunk-2VMXMS7J.js | Gzip bytes | 1 | 370.00 | 370.00 | 370.00 | 370.00 |
-| main-4A6IKNPM.js | Raw bytes | 1 | 342183.00 | 342183.00 | 342183.00 | 342183.00 |
-| main-4A6IKNPM.js | Gzip bytes | 1 | 100971.00 | 100971.00 | 100971.00 | 100971.00 |
-| polyfills-7R4CRVNH.js | Raw bytes | 1 | 34585.00 | 34585.00 | 34585.00 | 34585.00 |
-| polyfills-7R4CRVNH.js | Gzip bytes | 1 | 12463.00 | 12463.00 | 12463.00 | 12463.00 |
-| styles-YOMLMXHH.css | Raw bytes | 1 | 3450.00 | 3450.00 | 3450.00 | 3450.00 |
-| styles-YOMLMXHH.css | Gzip bytes | 1 | 1295.00 | 1295.00 | 1295.00 | 1295.00 |
 
-## Interaction coverage
-
-- category: 15/15 completed, 15 with Event Timing entries.
-- navigation: 15/15 completed, 15 with Event Timing entries.
-- orders: 15/15 completed, 15 with Event Timing entries.
-- search-three-keys: 15/15 completed, 15 with Event Timing entries.
-- search: 15/15 completed, 15 with Event Timing entries.
+</details>
 
 ## LCP element selectors
 

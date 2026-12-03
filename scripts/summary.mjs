@@ -56,6 +56,8 @@ export async function summarize(directory) {
     }
   }
   const coverage = [];
+  const interactionRows = [];
+  const eventRows = [];
   for (const file of (await readdir(`${directory}/interactions`)).filter(name => name.endsWith('.json')).sort()) {
     const { repetitions, repetitionsPerScenario } = await read(`interactions/${file}`);
     const scenario = file.slice(0, -5);
@@ -64,6 +66,8 @@ export async function summarize(directory) {
     coverage.push(`- ${scenario}: ${completed.length}/${repetitionsPerScenario ?? repetitions.length} completed, ${observed} with Event Timing entries.`);
     rows.push(row(scenario, 'Action to ready frame (ms)', completed.map(run => run.durationMs)));
     if (!repetitionsPerScenario) continue;
+    interactionRows.push(row(scenario, 'Slowest observed interaction (ms)', completed.map(run =>
+      Math.max(...run.events.filter(event => event.interactionId > 0).map(event => event.totalDurationMs)))));
     rows.push(row(scenario, 'Long task count', completed.map(run => run.longTaskCount)));
     rows.push(row(scenario, 'Action-window blocking (ms)', completed.map(run => run.blockingMs)));
     const eventNames = new Set(completed.flatMap(run => run.events.map(event => event.name)));
@@ -74,7 +78,7 @@ export async function summarize(directory) {
       ]) {
         const samples = completed.map(run => Math.max(...run.events.filter(event => event.name === name)
           .map(event => event[key])));
-        rows.push(row(scenario, `${name} ${label.toLowerCase()} (ms)`, samples));
+        eventRows.push(row(scenario, `${name} ${label.toLowerCase()} (ms)`, samples));
       }
     }
   }
@@ -88,10 +92,21 @@ export async function summarize(directory) {
     'Lighthouse timing audits are in milliseconds. Total byte weight is in bytes, DOM size is an element count, and CLS is unitless.',
     'Simulated Lighthouse throttling is near-deterministic under comparable conditions.',
     'p75 uses nearest rank. Event rows use the largest observed value per event name and metric in each repetition. Missing entries do not count as zero.', '',
+    '## Interaction comparison', '',
+    'Each repetition contributes the maximum observed duration among entries with a nonzero interactionId. This lab metric is not field INP.', '',
+    '| Scenario | Metric | Samples | Median | p75 | Min | Max |',
+    '| --- | --- | ---: | ---: | ---: | ---: | ---: |',
+    ...interactionRows, '',
     '| Scenario | Metric | Samples | Median | p75 | Min | Max |',
     '| --- | --- | ---: | ---: | ---: | ---: | ---: |',
     ...rows.filter(Boolean), '',
     '## Interaction coverage', '', ...coverage, '',
+    ...eventRows.length ? [
+      '<details>', '<summary>Per-event diagnostics</summary>', '',
+      '| Scenario | Metric | Samples | Median | p75 | Min | Max |',
+      '| --- | --- | ---: | ---: | ---: | ---: | ---: |',
+      ...eventRows, '', '</details>', '',
+    ] : [],
     '## LCP element selectors', '', ...selectors, '',
     '## Lighthouse configuration', '',
     ...[...settings].flatMap(setting => ['```json', setting, '```', '']),

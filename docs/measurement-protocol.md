@@ -47,7 +47,9 @@ at zero when Chrome's duration rounding would make it negative. For each
 event name and metric, the summary takes the largest observed value within
 each repetition, then reports median, nearest-rank p75, and max across
 repetitions with entries. Missing observations are shown through the sample
-counts. Long-task blocking time sums the portion after the first 50 ms of
+counts. For comparisons, each repetition contributes its longest observed
+event with a nonzero `interactionId`. This lab metric excludes entries that
+Chrome did not associate with an interaction. Long-task blocking time sums the portion after the first 50 ms of
 each task that overlaps the action window. Attempted repetitions, including
 failures, stay in the result.
 

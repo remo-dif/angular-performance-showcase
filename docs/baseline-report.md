@@ -28,15 +28,18 @@ Each scenario has 15 repetitions. Every cell with three numbers shows median / p
 
 ## Event Timing
 
-The table shows keydown for keyboard actions and click for navigation. Each timing cell shows median / p75 / max in milliseconds. The generated summary includes the other recorded events.
+Each repetition contributes the longest Event Timing duration with a nonzero
+`interactionId`. Entries such as `input` with ID zero are still available
+in the per-event diagnostics. Using the same rule across scenarios avoids
+choosing a representative event by hand.
 
-| Action | Event | Repetitions with event | Input delay | Processing | Presentation delay | Total duration |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Search `1` | `keydown` | 15 | 0.60 / 0.60 / 4.70 | 2.30 / 3.00 / 11.50 | 908.60 / 965.30 / 1028.30 | 912.00 / 968.00 / 1032.00 |
-| Type `cat` | `keydown` | 15 | 1.10 / 1.50 / 2.80 | 2.00 / 2.30 / 3.20 | 52.10 / 61.20 / 75.70 | 56.00 / 64.00 / 80.00 |
-| Select Books | `keydown` | 15 | 0.70 / 1.10 / 1.40 | 437.10 / 447.50 / 520.60 | 89.80 / 95.10 / 99.90 | 528.00 / 544.00 / 616.00 |
-| Navigate to Analytics | `click` | 15 | 146.60 / 155.10 / 159.30 | 212.50 / 219.20 / 249.00 | 23.30 / 26.20 / 38.10 | 384.00 / 392.00 / 440.00 |
-| Render Orders table | `click` | 15 | 139.60 / 154.70 / 177.70 | 212.10 / 222.30 / 257.00 | 27.90 / 30.80 / 41.10 | 376.00 / 400.00 / 464.00 |
+| Action | Samples | Median (ms) | p75 (ms) | Max (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Search `1` | 15 | 912.00 | 968.00 | 1032.00 |
+| Type `cat` | 15 | 56.00 | 64.00 | 80.00 |
+| Select Books | 15 | 528.00 | 544.00 | 616.00 |
+| Navigate to Analytics | 15 | 384.00 | 392.00 | 440.00 |
+| Render Orders table | 15 | 376.00 | 400.00 | 464.00 |
 
 ## Limits
 
