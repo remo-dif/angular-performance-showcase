@@ -23,12 +23,31 @@ under comparable conditions. This is a lab comparison, not field INP.
   separate commit to wait for visible catalog images only. The previous wait
   required every distinct catalog image URL to load, which conflicts with the
   required lazy loading of offscreen images. The preceding code state is
-  remeasured as `baseline-rebench` to keep the image comparison valid. Image
-  fix pending.
+  remeasured as `baseline-rebench` to keep the image comparison valid. The
+  local image implementation generates 120px and 240px WebP/JPEG assets with
+  Sharp, uses `NgOptimizedImage` with a local width-aware loader, prioritizes
+  the first three images, and leaves the rest lazy. The 5,000-product count is
+  unchanged. Image code has not been measured.
 - **Expected metrics:** Products byte weight, image LCP, and time to interactive.
-- **Measured before/after:** Baseline rebench pending; image result pending.
-- **Verdict:** Pending.
-- **Surprises:** Pending.
+- **Measured before/after:** No valid before/after comparison yet. The initial
+  rebench at SHA `97bd2e0` was superseded after commit messages were rewritten.
+  The replacement
+  [rebench](../results/03-baseline-rebench-after-rewrite-4c9c7bc/summary.md)
+  records products total-byte-weight 12,966,564 [12,966,564–12,966,564] bytes,
+  LCP 23,341.00 [23,331.96–23,350.55] ms, and interactive 24,968.50
+  [24,959.46–24,978.05] ms. Its interaction timings differ substantially from
+  the prior same-tree rebench, so it is not accepted as a comparable
+  interaction baseline. No image-after run was made.
+- **Verdict:** Inconclusive; stopped before the image measurement because the
+  preceding interaction measurements were not reproducible.
+- **Surprises:** The rebench is the comparison reference because its image
+  readiness setup changed. The original baseline is not used as the image-step
+  before value. Rebench interaction medians for the unchanged code shifted
+  sharply: search Event Timing duration 720 ms to 2,824 ms, category 432 ms to
+  1,992 ms, and three-key search 48 ms to 248 ms. The cause was not isolated.
+  The first e2e attempt caught that Angular `ngSrcset` accepts density
+  descriptors, not URL-plus-descriptor pairs; the implementation now uses
+  static density descriptors and a local loader, and the rerun passes.
 
 ## Step 2 — virtualization (`virtualization`)
 
