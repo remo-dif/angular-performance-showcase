@@ -1,0 +1,119 @@
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+
+export const lighthouseAudits = [
+  'first-contentful-paint', 'largest-contentful-paint', 'speed-index',
+  'total-blocking-time', 'cumulative-layout-shift', 'total-byte-weight',
+  'dom-size', 'mainthread-work-breakdown', 'interactive',
+];
+
+export function lcpSelector(report) {
+  const items = report.audits['largest-contentful-paint-element']?.details?.items;
+  return items?.[0]?.items?.[0]?.node?.selector ?? items?.[0]?.node?.selector ??
+    report.audits['lcp-lazy-loaded']?.details?.items?.[0]?.node?.selector ?? null;
+}
+
+function row(scenario, metric, samples) {
+  const sorted = samples.filter(Number.isFinite).sort((a, b) => a - b);
+  if (!sorted.length) return `| ${scenario} | ${metric} | 0 | — | — | — | — |`;
+  const mid = Math.floor(sorted.length / 2);
+  const median = sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+  const p75 = sorted[Math.ceil(sorted.length * 0.75) - 1];
+  return `| ${scenario} | ${metric} | ${sorted.length} | ${median.toFixed(2)} | ${p75.toFixed(2)} | ${sorted[0].toFixed(2)} | ${sorted.at(-1).toFixed(2)} |`;
+}
+
+export async function summarize(directory) {
+  const read = async path => JSON.parse(await readFile(`${directory}/${path}`, 'utf8'));
+  const { environment, chunks } = await read('bundle.json');
+  const lighthouse = new Map();
+  for (const file of (await readdir(`${directory}/lighthouse`)).filter(name => name.endsWith('.json')).sort()) {
+    const scenario = file.replace(/-\d+\.json$/, '');
+    const sample = await read(`lighthouse/${file}`);
+    const report = sample.report ?? sample;
+    const reports = lighthouse.get(scenario) ?? [];
+    reports.push(report);
+    lighthouse.set(scenario, reports);
+  }
+  const rows = [];
+  const selectors = [];
+  const settings = new Set();
+  for (const [scenario, reports] of lighthouse) {
+    rows.push(row(scenario, 'Lighthouse performance (0-100)',
+      reports.map(report => (report.performanceScore ?? report.categories?.performance?.score) * 100)));
+    for (const audit of lighthouseAudits) {
+      rows.push(row(scenario, audit, reports.map(report => report.audits[audit]?.numericValue)));
+    }
+    const selectorCounts = new Map();
+    for (const report of reports) {
+      const selector = report.lcpElementSelector ?? lcpSelector(report) ?? 'Unavailable';
+      selectorCounts.set(selector, (selectorCounts.get(selector) ?? 0) + 1);
+      const { formFactor, screenEmulation, throttlingMethod, throttling, disableStorageReset } = report.configSettings;
+      settings.add(JSON.stringify({ lighthouseVersion: report.lighthouseVersion, formFactor,
+        screenEmulation, throttlingMethod, throttling, disableStorageReset }, null, 2));
+    }
+    for (const [selector, count] of selectorCounts) {
+      selectors.push(`- ${scenario} (${count}/${reports.length}) — \`${selector}\``);
+    }
+  }
+  const coverage = [];
+  const interactionRows = [];
+  const eventRows = [];
+  for (const file of (await readdir(`${directory}/interactions`)).filter(name => name.endsWith('.json')).sort()) {
+    const { repetitions, repetitionsPerScenario } = await read(`interactions/${file}`);
+    const scenario = file.slice(0, -5);
+    const completed = repetitions.filter(run => Number.isFinite(run.durationMs));
+    const observed = completed.filter(run => run.events?.length > 0).length;
+    coverage.push(`- ${scenario}: ${completed.length}/${repetitionsPerScenario ?? repetitions.length} completed, ${observed} with Event Timing entries.`);
+    rows.push(row(scenario, 'Action to ready frame (ms)', completed.map(run => run.durationMs)));
+    if (!repetitionsPerScenario) continue;
+    interactionRows.push(row(scenario, 'Slowest observed interaction (ms)', completed.map(run =>
+      Math.max(...run.events.filter(event => event.interactionId > 0).map(event => event.totalDurationMs)))));
+    rows.push(row(scenario, 'Long task count', completed.map(run => run.longTaskCount)));
+    rows.push(row(scenario, 'Action-window blocking (ms)', completed.map(run => run.blockingMs)));
+    const eventNames = new Set(completed.flatMap(run => run.events.map(event => event.name)));
+    for (const name of [...eventNames].sort()) {
+      for (const [label, key] of [
+        ['Input delay', 'inputDelayMs'], ['Processing', 'processingMs'],
+        ['Presentation delay', 'presentationDelayMs'], ['Duration', 'totalDurationMs'],
+      ]) {
+        const samples = completed.map(run => Math.max(...run.events.filter(event => event.name === name)
+          .map(event => event[key])));
+        eventRows.push(row(scenario, `${name} ${label.toLowerCase()} (ms)`, samples));
+      }
+    }
+  }
+  for (const { chunk, rawBytes, gzipBytes } of chunks) {
+    rows.push(row(chunk, 'Raw bytes', [rawBytes]), row(chunk, 'Gzip bytes', [gzipBytes]));
+  }
+
+  await writeFile(`${directory}/summary.md`, [
+    '# Measurement summary', '',
+    ...Object.entries(environment).map(([key, value]) => `- ${key}: ${value}`), '',
+    'Lighthouse timing audits are in milliseconds. Total byte weight is in bytes, DOM size is an element count, and CLS is unitless.',
+    'Simulated Lighthouse throttling is near-deterministic under comparable conditions.',
+    'p75 uses nearest rank. Event rows use the largest observed value per event name and metric in each repetition. Missing entries do not count as zero.', '',
+    '## Interaction comparison', '',
+    'Each repetition contributes the maximum observed duration among entries with a nonzero interactionId. This lab metric is not field INP.', '',
+    '| Scenario | Metric | Samples | Median | p75 | Min | Max |',
+    '| --- | --- | ---: | ---: | ---: | ---: | ---: |',
+    ...interactionRows, '',
+    '| Scenario | Metric | Samples | Median | p75 | Min | Max |',
+    '| --- | --- | ---: | ---: | ---: | ---: | ---: |',
+    ...rows.filter(Boolean), '',
+    '## Interaction coverage', '', ...coverage, '',
+    ...eventRows.length ? [
+      '<details>', '<summary>Per-event diagnostics</summary>', '',
+      '| Scenario | Metric | Samples | Median | p75 | Min | Max |',
+      '| --- | --- | ---: | ---: | ---: | ---: | ---: |',
+      ...eventRows, '', '</details>', '',
+    ] : [],
+    '## LCP element selectors', '', ...selectors, '',
+    '## Lighthouse configuration', '',
+    ...[...settings].flatMap(setting => ['```json', setting, '```', '']),
+  ].join('\n'));
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  if (!process.argv[2]) throw new Error('Usage: pnpm summary results/<index>-<label>-<short-sha>');
+  await summarize(process.argv[2]);
+}

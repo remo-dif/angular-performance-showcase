@@ -1,4 +1,10 @@
 import { Routes } from '@angular/router';
+import { DashboardComponent } from './features/dashboard/dashboard.component';
+import { ProductsComponent } from './features/products/products.component';
+import { AnalyticsComponent } from './features/analytics/analytics.component';
+import { OrdersComponent } from './features/orders/orders.component';
+import { SettingsComponent } from './features/settings/settings.component';
+import { NotFoundComponent } from './features/not-found/not-found.component';
 
 export const routes: Routes = [
   {
@@ -8,40 +14,32 @@ export const routes: Routes = [
   },
   {
     path: 'dashboard',
-    loadComponent: () => import('./features/dashboard/dashboard.component')
-      .then(m => m.DashboardComponent),
+    component: DashboardComponent,
     title: 'Dashboard | Performance Showcase'
   },
   {
     path: 'products',
-    loadComponent: () => import('./features/products/products.component')
-      .then(m => m.ProductsComponent),
-    title: 'Products | Performance Showcase',
-    data: { preload: true, preloadDelay: 2000 } // Smart preloading
+    component: ProductsComponent,
+    title: 'Products | Performance Showcase'
   },
   {
     path: 'analytics',
-    loadComponent: () => import('./features/analytics/analytics.component')
-      .then(m => m.AnalyticsComponent),
-    title: 'Analytics | Performance Showcase',
-    data: { preload: false } // Heavy charts - load on demand only
+    component: AnalyticsComponent,
+    title: 'Analytics | Performance Showcase'
   },
   {
     path: 'orders',
-    loadComponent: () => import('./features/orders/orders.component')
-      .then(m => m.OrdersComponent),
+    component: OrdersComponent,
     title: 'Orders | Performance Showcase'
   },
   {
     path: 'settings',
-    loadComponent: () => import('./features/settings/settings.component')
-      .then(m => m.SettingsComponent),
+    component: SettingsComponent,
     title: 'Settings | Performance Showcase'
   },
   {
     path: '**',
-    loadComponent: () => import('./features/not-found/not-found.component')
-      .then(m => m.NotFoundComponent),
+    component: NotFoundComponent,
     title: '404 | Performance Showcase'
   }
 ];

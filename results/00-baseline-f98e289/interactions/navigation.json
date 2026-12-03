@@ -1,0 +1,51 @@
+{
+  "environment": {
+    "gitSha": "f98e2890f0cec73884eacdbd34b5eea1ca52371c",
+    "date": "2026-12-03T10:23:42.544Z",
+    "node": "v24.20.0",
+    "chrome": "151.0.7922.34",
+    "os": "win32 10.0.26300 x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "cpuCount": 20,
+    "availableParallelism": 20
+  },
+  "metric": "action-to-ready-frame",
+  "repetitions": [
+    {
+      "run": 1,
+      "durationMs": 37.900000005960464,
+      "events": []
+    },
+    {
+      "run": 2,
+      "durationMs": 37.70000000298023,
+      "events": []
+    },
+    {
+      "run": 3,
+      "durationMs": 37.5,
+      "events": []
+    },
+    {
+      "run": 4,
+      "durationMs": 39.20000000298023,
+      "events": []
+    },
+    {
+      "run": 5,
+      "durationMs": 36.29999999701977,
+      "events": []
+    },
+    {
+      "run": 6,
+      "durationMs": 48.20000000298023,
+      "events": []
+    },
+    {
+      "run": 7,
+      "durationMs": 38.29999999701977,
+      "events": []
+    }
+  ],
+  "medianMs": 37.900000005960464
+}

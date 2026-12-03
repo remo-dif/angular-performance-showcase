@@ -2,9 +2,6 @@
   <!-- Header -->
   <div class="page-header">
     <h1>📦 Product Catalog</h1>
-    <p class="subtitle">
-      Browse our extensive collection with optimized virtual scrolling
-    </p>
   </div>
 
   <!-- Filters & Search -->
@@ -12,7 +9,9 @@
     <div class="search-box">
       <span class="search-icon">🔍</span>
       <input
+        id="search-products"
         type="text"
+        aria-label="Search products"
         placeholder="Search products..."
         [ngModel]="searchQuery()"
         (ngModelChange)="searchQuery.set($event)"
@@ -21,8 +20,9 @@
     </div>
 
     <div class="filter-group">
-      <label>Category:</label>
+      <label for="category">Category:</label>
       <select
+        id="category"
         [ngModel]="selectedCategory()"
         (ngModelChange)="selectedCategory.set($event)"
         class="category-select"
@@ -35,29 +35,20 @@
     </div>
 
     <div class="stats">
-      <span class="stat-badge"> {{ filteredProducts().length }} products </span>
+      <span class="stat-badge" data-testid="product-count">{{ filteredProducts().length }} products</span>
       @if (productService.loading()) {
         <span class="stat-badge">Loading...</span>
       }
     </div>
   </div>
 
-  <!-- Virtual Scroll List -->
   <div class="products-container">
-    <cdk-virtual-scroll-viewport
-      itemSize="180"
-      class="products-viewport"
-      [style.height.px]="600"
-    >
-      <div
-        *cdkVirtualFor="let product of filteredProducts(); trackBy: trackById"
-        class="product-card"
-      >
+    @for (product of filteredProducts(); track $index) {
+      <div class="product-card">
         <div class="product-image-wrapper">
           <img
             [src]="product.image"
             [alt]="product.name"
-            loading="lazy"
             width="120"
             height="120"
             class="product-image"
@@ -72,7 +63,7 @@
           <div class="product-footer">
             <div class="product-price">
               <span class="price-label">Price:</span>
-              <span class="price-value">\${{ product.price }}</span>
+              <span class="price-value">${{ product.price }}</span>
             </div>
 
             <div class="product-stock" [class.low]="product.stock < 20">
@@ -94,31 +85,16 @@
           </button>
         </div>
       </div>
-    </cdk-virtual-scroll-viewport>
-
-    <!-- Empty State -->
-    @if (filteredProducts().length === 0) {
+    } @empty {
+    @if (productService.error(); as error) {
+      <p role="alert">{{ error }}</p>
+    } @else if (!productService.loading()) {
     <div class="empty-state">
       <div class="empty-icon">🔍</div>
       <h3>No products found</h3>
       <p>Try adjusting your search or filters</p>
     </div>
     }
-  </div>
-
-  <!-- Performance Info -->
-  <div class="performance-info">
-    <div class="info-badge">
-      <span class="badge-icon">⚡</span>
-      <span class="badge-text">
-        Virtual scrolling enabled - Only ~10 DOM nodes rendered at a time
-      </span>
-    </div>
-    <div class="info-badge">
-      <span class="badge-icon">🎯</span>
-      <span class="badge-text">
-        OnPush change detection - Optimized rendering performance
-      </span>
-    </div>
+    }
   </div>
 </div>

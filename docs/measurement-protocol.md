@@ -1,0 +1,77 @@
+# Measurement protocol
+
+Use the pinned pnpm version and Node.js 24 LTS (at least 24.15). Start from a
+clean checkout of the exact source commit. Install dependencies and Chromium.
+Run each revision on the same machine and browser, with comparable load and
+power settings. The app uses locally generated fixtures and assets.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm exec playwright install chromium
+pnpm test --watch=false
+pnpm e2e
+pnpm analyze
+pnpm measure --label baseline
+pnpm summary results/<index>-<label>-<short-sha>
+```
+
+Karma uses installed Chrome by default. Set `CHROME_BIN` to a Chromium
+executable if needed. The measurement runner uses Playwright Chromium and
+accepts a full Chrome executable via `CHROME_PATH`.
+
+The runner builds with Angular's production configuration and serves the
+browser output on an ephemeral loopback port. Each Lighthouse scenario
+(`/dashboard`, `/products`, and `/analytics`) gets seven sequential runs.
+Each run launches a fresh Chrome profile and enables Lighthouse storage reset.
+The pinned Lighthouse package uses its default 412 × 823 mobile viewport
+at device scale 1.75, with simulated 150 ms RTT, 1638.4 Kbps throughput, and
+4× CPU slowdown. Each Lighthouse result records the resolved settings,
+Lighthouse version, LCP element selector when available, and the navigation audits.
+Simulated throttling is near-deterministic under comparable conditions.
+
+Playwright uses its Desktop Chrome viewport preset, a fresh context and page,
+and 4× CPU throttling via CDP in each of 15 repetitions per scenario. Every
+repetition starts on the full catalog and waits for the local images. The
+five actions are typing `1`, typing `cat` as three key presses spaced
+by at least 50 ms, selecting Books by keyboard, navigating to the Analytics
+heading, and navigating until the entire Orders table renders. Search counts
+and the Orders row count are asserted against the generated fixtures.
+
+Action-to-ready-frame starts at the first keydown or pointerdown timestamp
+and ends on the frame after the expected DOM state is detected. This interval
+includes the three-key input pacing where applicable. Chrome Event Timing
+records are collected after paint with a 16 ms reporting threshold and a
+200 ms delivery window. Each entry is retained with input delay, processing
+time, presentation delay, and total duration. Presentation delay is floored
+at zero when Chrome's duration rounding would make it negative. For each
+event name and metric, the summary takes the largest observed value within
+each repetition, then reports median, nearest-rank p75, and max across
+repetitions with entries. Missing observations are shown through the sample
+counts. For comparisons, each repetition contributes its longest observed
+event with a nonzero `interactionId`. This lab metric excludes entries that
+Chrome did not associate with an interaction. Long-task blocking time sums the portion after the first 50 ms of
+each task that overlaps the action window. Attempted repetitions, including
+failures, stay in the result.
+
+`bundle.json` includes the raw and gzip level-9 sizes of initial JS and CSS
+linked from the generated index. All raw samples record the environment and
+measured full Git SHA. Each run creates a new
+`results/<index>-<label>-<short-sha>/` directory. The index increases from
+the highest existing index, and the label can contain lowercase letters,
+numbers, and hyphens. The original Lighthouse loading results are archived
+at [00-baseline-f98e289](../results/00-baseline-f98e289/summary.md).
+
+Compare matching rows in two summaries from the same machine and browser
+settings. Check sample counts and min/max before interpreting median changes.
+Lighthouse JSON under `results/` contains trimmed audits. Complete reports
+are gzipped under the ignored `.lighthouse-reports/<run-directory>/`.
+
+These are lab measurements. Lighthouse uses simulated mobile throttling and the
+interaction benchmark slows the desktop CPU via CDP and uses the loopback
+network without simulation. Frame timing is a readiness proxy. Field INP
+needs real user data. In development, add `?vitals=1` to log
+attributed Web Vitals to the browser console.
+
+The manual GitHub workflow uploads results as a workflow artifact.
+The separate Lighthouse CI collection command is `pnpm build:prod` followed
+by `pnpm lighthouse` and stores reports locally in `.lighthouseci/`.

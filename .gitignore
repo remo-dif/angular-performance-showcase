@@ -1,6 +1,9 @@
 # Angular specific
 /.agents/
 /dist/
+/generated/
+/.lighthouseci/
+/.lighthouse-reports/
 /out-tsc/
 /tmp/
 /coverage/
