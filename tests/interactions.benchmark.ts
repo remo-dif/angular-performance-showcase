@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { devices, expect, test } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 
 const scenarios = [
@@ -12,9 +12,9 @@ for (const scenario of scenarios) {
     const repetitions = [];
     for (let run = 1; run <= 7; run++) {
       console.log(`Interaction ${scenario.name} ${run}/7`);
-      const page = await browser.newPage({ baseURL });
+      const page = await browser.newPage({ ...devices['Desktop Chrome'], baseURL });
       try {
-        await page.goto('/products', { waitUntil: 'load' });
+        await page.goto('/products', { waitUntil: 'load', timeout: 30_000 });
         await expect(page.getByTestId('product-count')).toHaveText('5000 products');
         await expect.poll(() => page.evaluate(() => {
           const images = new Map([...document.images].map(image => [image.src, image]));

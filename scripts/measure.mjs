@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { availableParallelism, cpus, platform, release, arch } from 'node:os';
 import { chromium } from '@playwright/test';
@@ -15,11 +15,17 @@ if (git('status', '--porcelain', '--', '.', ':(exclude)results')) {
 }
 
 function command(...args) {
-  if (process.platform === 'win32') {
-    execFileSync('cmd.exe', ['/d', '/c', 'pnpm.cmd', ...args], { stdio: 'inherit' });
-  } else {
-    execFileSync('pnpm', args, { stdio: 'inherit' });
-  }
+  const [file, ...parameters] = process.platform === 'win32'
+    ? ['cmd.exe', '/d', '/c', 'pnpm.cmd', ...args]
+    : ['pnpm', ...args];
+  return new Promise((resolve, reject) => {
+    const child = spawn(file, parameters, { stdio: 'inherit' });
+    child.once('error', reject);
+    child.once('exit', (code, signal) => {
+      if (code === 0) resolve();
+      else reject(new Error(`pnpm ${args.join(' ')} exited with ${signal ?? code}`));
+    });
+  });
 }
 
 const chromePath = process.env.CHROME_PATH || chromium.executablePath();
@@ -36,7 +42,7 @@ const environment = {
 };
 await browser.close();
 
-command('build:prod');
+await command('build:prod');
 const output = `results/${gitSha}`;
 for (const directory of ['lighthouse', 'interactions']) {
   await mkdir(`${output}/${directory}`, { recursive: true });
@@ -52,7 +58,7 @@ try {
     BENCHMARK_ENVIRONMENT: JSON.stringify(environment),
     CHROME_PATH: chromePath,
   });
-  command('exec', 'playwright', 'test', '--config', 'playwright.measure.config.ts');
+  await command('exec', 'playwright', 'test', '--config', 'playwright.measure.config.ts');
 
   for (const scenario of ['dashboard', 'products', 'analytics']) {
     for (let run = 1; run <= 7; run++) {
