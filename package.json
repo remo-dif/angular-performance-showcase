@@ -15,7 +15,7 @@
     "test": "ng test",
     "e2e": "playwright test",
     "analyze": "pnpm build:prod --stats-json && node scripts/analyze.mjs",
-    "lighthouse": "lhci collect",
+    "lighthouse": "node scripts/collect.mjs",
     "preview": "node scripts/serve.mjs",
     "measure": "node scripts/measure.mjs",
     "summary": "node scripts/summary.mjs"
