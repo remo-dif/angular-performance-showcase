@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page, test } from '@playwright/test';
 
 const productCategories = ['electronics', 'clothing', 'home', 'sports', 'books'];
 
@@ -39,6 +39,26 @@ async function visibleProductImages(page: Page) {
       };
     }));
   });
+}
+
+async function scrollToRenderedBoundary(
+  viewport: Locator,
+  productIndex: number,
+  boundary: 'start' | 'end',
+): Promise<void> {
+  const aligned = await viewport.evaluate(async (element: HTMLElement, target) => {
+    const itemSize = Number.parseFloat(getComputedStyle(element).getPropertyValue('--product-item-size'));
+    for (let offset = -20; offset <= 20; offset++) {
+      element.scrollTop = Math.max(0, (target.productIndex + offset) * itemSize);
+      await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+      await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+      const items = [...element.querySelectorAll<HTMLElement>('[data-product-index]')];
+      const item = target.boundary === 'start' ? items[0] : items.at(-1);
+      if (Number(item?.dataset['productIndex']) === target.productIndex) return true;
+    }
+    return false;
+  }, { productIndex, boundary });
+  expect(aligned, `product ${productIndex} reaches the rendered ${boundary} boundary`).toBe(true);
 }
 
 test('loads the dashboard and feature routes', async ({ page }) => {
@@ -185,4 +205,112 @@ test('keeps product controls inside the viewport on narrow screens', async ({ pa
   expect(bounds[0]!.x + bounds[0]!.width).toBeLessThanOrEqual(bounds[1]!.x + bounds[1]!.width);
   expect(bounds[0]!.y).toBeGreaterThanOrEqual(bounds[1]!.y);
   expect(bounds[0]!.y + bounds[0]!.height).toBeLessThanOrEqual(bounds[1]!.y + bounds[1]!.height);
+});
+
+test('skips disabled product buttons at both virtual-scroll keyboard boundaries', async ({ page }) => {
+  await page.goto('/products');
+  await expect(page.getByTestId('product-count')).toHaveText('5000 products');
+
+  const products = await page.request.get('/fixtures/products.json').then(response => response.json()) as
+    Array<{ stock: number }>;
+  const disabledIndex = products.findIndex((product, index) =>
+    index > 0 && index < products.length - 1 &&
+    product.stock === 0 && products[index - 1].stock > 0 && products[index + 1].stock > 0);
+  expect(disabledIndex).toBeGreaterThan(0);
+
+  const beforeIndex = disabledIndex - 1;
+  const afterIndex = disabledIndex + 1;
+  const viewport = page.getByRole('list', { name: 'Product results' });
+
+  await scrollToRenderedBoundary(viewport, beforeIndex, 'end');
+  await viewport.locator(`[data-product-index="${beforeIndex}"] button`).focus();
+  await page.keyboard.press('Tab');
+  await expect.poll(() => page.evaluate(() => Number(
+    document.activeElement?.closest<HTMLElement>('[data-product-index]')?.dataset['productIndex'] ?? -1,
+  ))).toBe(afterIndex);
+
+  await scrollToRenderedBoundary(viewport, afterIndex, 'start');
+  await viewport.locator(`[data-product-index="${afterIndex}"] button`).focus();
+  await page.keyboard.press('Shift+Tab');
+  await expect.poll(() => page.evaluate(() => Number(
+    document.activeElement?.closest<HTMLElement>('[data-product-index]')?.dataset['productIndex'] ?? -1,
+  ))).toBe(beforeIndex);
+});
+
+test('keeps product controls inside rows when the root text size is enlarged', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.route('**/products', async (route) => {
+    const response = await route.fetch();
+    const html = await response.text();
+    await route.fulfill({
+      response,
+      body: html.replace('<head>', '<head><style>html { font-size: 200% !important; }</style>'),
+    });
+  });
+  await page.goto('/products');
+
+  const viewport = page.getByRole('list', { name: 'Product results' });
+  const row = viewport.getByRole('listitem').first();
+  const card = row.locator('.product-card');
+  const button = card.getByRole('button');
+  await expect(button).toBeVisible();
+  const [rowBounds, cardBounds, buttonBounds] = await Promise.all([
+    row.boundingBox(),
+    card.boundingBox(),
+    button.boundingBox(),
+  ]);
+  expect(rowBounds).not.toBeNull();
+  expect(cardBounds).not.toBeNull();
+  expect(buttonBounds).not.toBeNull();
+  expect(rowBounds!.height).toBeGreaterThan(176);
+  expect(buttonBounds!.x).toBeGreaterThanOrEqual(cardBounds!.x);
+  expect(buttonBounds!.x + buttonBounds!.width).toBeLessThanOrEqual(cardBounds!.x + cardBounds!.width);
+  expect(buttonBounds!.y).toBeGreaterThanOrEqual(cardBounds!.y);
+  expect(buttonBounds!.y + buttonBounds!.height).toBeLessThanOrEqual(cardBounds!.y + cardBounds!.height);
+});
+
+test('selects and decodes responsive product image sources and keeps recycled images lazy', async ({ browser, baseURL }) => {
+  for (const deviceScaleFactor of [1, 2]) {
+    const context = await browser.newContext({ baseURL, deviceScaleFactor });
+    const page = await context.newPage();
+    try {
+      await page.goto('/products');
+      const firstImage = page.locator('.product-list-item').first().locator('img');
+      const webpSource = deviceScaleFactor === 1
+        ? /fixtures\/electronics-120\.webp$/
+        : /fixtures\/electronics-240\.webp$/;
+      const selectedWidth = deviceScaleFactor * 120;
+      await expect.poll(() => firstImage.evaluate(image => image.currentSrc)).toMatch(webpSource);
+      await expect.poll(() => firstImage.evaluate(async (image) => {
+        await image.decode();
+        return image.naturalWidth;
+      })).toBe(120);
+
+      if (deviceScaleFactor === 2) {
+        await firstImage.locator('xpath=..').locator('source').evaluate(source => source.remove());
+        await expect.poll(() => firstImage.evaluate(image => image.currentSrc))
+          .toMatch(/fixtures\/electronics-240\.jpg$/);
+        await expect.poll(() => firstImage.evaluate(async (image) => {
+          await image.decode();
+          return image.naturalWidth;
+        })).toBe(120);
+        await page.reload();
+        await expect.poll(() => firstImage.evaluate(image => image.currentSrc)).toMatch(webpSource);
+      }
+
+      const viewport = page.getByRole('list', { name: 'Product results' });
+      await viewport.evaluate((element: HTMLElement) => { element.scrollTop = 176 * 100; });
+      const recycledImage = viewport.locator('.product-list-item').first().locator('img');
+      await expect.poll(() => recycledImage.getAttribute('loading')).toBe('lazy');
+      await expect(recycledImage).not.toHaveAttribute('fetchpriority', 'high');
+      await expect.poll(async () => {
+        const images = await visibleProductImages(page);
+        return images.length > 0 && images.every(({ productNumber, currentSrc, naturalWidth }) =>
+          currentSrc.includes(`/fixtures/${productCategories[(productNumber - 1) % productCategories.length]}-`) &&
+          currentSrc.endsWith(`-${selectedWidth}.webp`) && naturalWidth === 120);
+      }).toBe(true);
+    } finally {
+      await context.close();
+    }
+  }
 });

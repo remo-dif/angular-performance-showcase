@@ -116,8 +116,8 @@
 }
 
 .product-list-item {
-  height: 176px;
-  padding: var(--space-sm) 0;
+  height: var(--product-item-size, 176px);
+  padding: 8px 0;
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
@@ -134,7 +134,7 @@
   border-radius: var(--border-radius-md);
   border: 1px solid rgba(255, 255, 255, 0.03);
   transition: all var(--transition-base);
-  height: 160px;
+  height: calc(var(--product-item-size, 176px) - 16px);
 
   &:hover {
     transform: translateX(4px);

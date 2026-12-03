@@ -130,11 +130,16 @@ under comparable conditions. This is a lab comparison, not field INP.
   across rendered-range boundaries; reset the viewport to the top when search
   or category changes; and strengthened e2e checks for decoded image identity,
   recycled-row priority, filtered position, and narrow-screen button bounds.
+  This follow-up also skips disabled product buttons when moving focus across
+  the virtual range, scales fixed row size with the root font size, and tests
+  1x/2x WebP plus decoded JPEG fallback and recycled-image loading priority.
 - **Benchmark clarification:** Renamed “Action to ready frame” to “Benchmark
-  target to ready frame” in summaries regenerated from stored samples. For
-  search/category, readiness is the product-count text followed by a frame;
-  it does not prove that visible result rows match the filter. No benchmark
-  scenario, readiness condition, or measurement was changed or rerun here.
+  target to ready frame” in summaries regenerated from stored samples. The
+  timestamp is captured inside the next animation-frame callback after the
+  readiness selector matches, before the browser paints that frame. For
+  search/category, readiness is the product-count text; it does not prove that
+  visible result rows match the filter. No benchmark scenario, readiness
+  condition, or measurement was changed or rerun here.
 - **Validation:** `pnpm test --watch=false`, `pnpm e2e`, and `pnpm build:prod`
   pass. These fixes have not been performance-measured. Previously recorded
   Step 1 and Step 2 results describe their original measured code commits only;
