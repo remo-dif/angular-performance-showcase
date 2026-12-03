@@ -1,0 +1,80 @@
+import { execFileSync } from 'node:child_process';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { availableParallelism, cpus, platform, release, arch } from 'node:os';
+import { chromium } from '@playwright/test';
+import { launch } from 'chrome-launcher';
+import lighthouse from 'lighthouse';
+import { serve } from './serve.mjs';
+import { bundleReport } from './analyze.mjs';
+import { summarize } from './summary.mjs';
+
+const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
+const gitSha = git('rev-parse', 'HEAD');
+if (git('status', '--porcelain')) throw new Error('Commit the measured source before running benchmarks.');
+
+const pnpm = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm';
+function command(...args) {
+  execFileSync(pnpm, args, { shell: process.platform === 'win32', stdio: 'inherit' });
+}
+
+const chromePath = process.env.CHROME_PATH || chromium.executablePath();
+const browser = await chromium.launch({ executablePath: chromePath });
+const environment = {
+  gitSha,
+  date: new Date().toISOString(),
+  node: process.version,
+  chrome: browser.version(),
+  os: `${platform()} ${release()} ${arch()}`,
+  cpu: cpus()[0]?.model,
+  cpuCount: cpus().length,
+  availableParallelism: availableParallelism(),
+};
+await browser.close();
+
+command('build:prod');
+const output = `results/${gitSha}`;
+for (const directory of ['lighthouse', 'interactions']) {
+  await mkdir(`${output}/${directory}`, { recursive: true });
+}
+const save = (path, data) => writeFile(`${output}/${path}`, JSON.stringify(data, null, 2) + '\n');
+await save('bundle.json', { environment, chunks: await bundleReport() });
+
+const { server, url } = await serve();
+try {
+  Object.assign(process.env, {
+    BENCHMARK_URL: url,
+    BENCHMARK_OUTPUT: output,
+    BENCHMARK_ENVIRONMENT: JSON.stringify(environment),
+    CHROME_PATH: chromePath,
+  });
+  command('exec', 'playwright', 'test', '--config', 'playwright.measure.config.ts');
+
+  for (const scenario of ['dashboard', 'products', 'analytics']) {
+    for (let run = 1; run <= 7; run++) {
+      console.log(`Lighthouse ${scenario} ${run}/7`);
+      const chrome = await launch({
+        chromePath,
+        chromeFlags: ['--headless=new', '--disable-background-networking'],
+      });
+      try {
+        const result = await lighthouse(`${url}/${scenario}`, {
+          port: chrome.port,
+          logLevel: 'error',
+          onlyCategories: ['performance'],
+          formFactor: 'mobile',
+          throttlingMethod: 'simulate',
+          disableStorageReset: false,
+        });
+        if (!result || result.lhr.runtimeError) {
+          throw new Error(result?.lhr.runtimeError?.message ?? 'Lighthouse returned no report');
+        }
+        await save(`lighthouse/${scenario}-${run}.json`, { environment, report: result.lhr });
+      } finally {
+        await chrome.kill();
+      }
+    }
+  }
+  await summarize(output);
+} finally {
+  await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+}
