@@ -1,0 +1,35 @@
+{
+  "environment": {
+    "gitSha": "99a0f8d6b617a188738f95a6292a0d395ba60a77",
+    "date": "2026-12-03T14:52:59.722Z",
+    "node": "v24.20.0",
+    "chrome": "151.0.7922.34",
+    "os": "win32 10.0.26300 x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "cpuCount": 20,
+    "availableParallelism": 20,
+    "interactionCpuThrottlingRate": 4
+  },
+  "chunks": [
+    {
+      "chunk": "chunk-2VMXMS7J.js",
+      "rawBytes": 661,
+      "gzipBytes": 370
+    },
+    {
+      "chunk": "main-GPXGSQU2.js",
+      "rawBytes": 392199,
+      "gzipBytes": 115139
+    },
+    {
+      "chunk": "polyfills-7R4CRVNH.js",
+      "rawBytes": 34585,
+      "gzipBytes": 12463
+    },
+    {
+      "chunk": "styles-YOMLMXHH.css",
+      "rawBytes": 3450,
+      "gzipBytes": 1295
+    }
+  ]
+}

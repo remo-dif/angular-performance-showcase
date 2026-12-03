@@ -1,0 +1,2774 @@
+{
+  "environment": {
+    "gitSha": "99a0f8d6b617a188738f95a6292a0d395ba60a77",
+    "date": "2026-12-03T14:52:59.722Z",
+    "node": "v24.20.0",
+    "chrome": "151.0.7922.34",
+    "os": "win32 10.0.26300 x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "cpuCount": 20,
+    "availableParallelism": 20,
+    "interactionCpuThrottlingRate": 4
+  },
+  "scenario": "orders",
+  "readiness": {
+    "rows": 20000
+  },
+  "repetitionsPerScenario": 15,
+  "repetitions": [
+    {
+      "run": 1,
+      "cpuThrottlingRate": 4,
+      "startMs": 688.7000000029802,
+      "readyFrameMs": 3456.2000000029802,
+      "durationMs": 2767.5,
+      "events": [
+        {
+          "name": "pointerdown",
+          "entryType": "event",
+          "startTime": 688.7000000029802,
+          "duration": 48,
+          "navigationId": 2882,
+          "interactionId": 6582,
+          "processingStart": 692.0999999940395,
+          "processingEnd": 694.7999999970198,
+          "cancelable": true,
+          "inputDelayMs": 3.3999999910593033,
+          "processingMs": 2.7000000029802322,
+          "presentationDelayMs": 41.900000005960464,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "mousedown",
+          "entryType": "event",
+          "startTime": 688.7000000029802,
+          "duration": 48,
+          "navigationId": 2882,
+          "interactionId": 0,
+          "processingStart": 694.7999999970198,
+          "processingEnd": 694.7999999970198,
+          "cancelable": true,
+          "inputDelayMs": 6.0999999940395355,
+          "processingMs": 0,
+          "presentationDelayMs": 41.900000005960464,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "pointerup",
+          "entryType": "event",
+          "startTime": 688.7999999970198,
+          "duration": 48,
+          "navigationId": 2882,
+          "interactionId": 6582,
+          "processingStart": 695.5999999940395,
+          "processingEnd": 695.7999999970198,
+          "cancelable": true,
+          "inputDelayMs": 6.799999997019768,
+          "processingMs": 0.20000000298023224,
+          "presentationDelayMs": 41,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "mouseup",
+          "entryType": "event",
+          "startTime": 688.7999999970198,
+          "duration": 48,
+          "navigationId": 2882,
+          "interactionId": 0,
+          "processingStart": 695.7999999970198,
+          "processingEnd": 695.7999999970198,
+          "cancelable": true,
+          "inputDelayMs": 7,
+          "processingMs": 0,
+          "presentationDelayMs": 41,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "click",
+          "entryType": "event",
+          "startTime": 688.7999999970198,
+          "duration": 48,
+          "navigationId": 2882,
+          "interactionId": 6582,
+          "processingStart": 695.7999999970198,
+          "processingEnd": 717.0999999940395,
+          "cancelable": true,
+          "inputDelayMs": 7,
+          "processingMs": 21.299999997019768,
+          "presentationDelayMs": 19.700000002980232,
+          "totalDurationMs": 48
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 734.5,
+          "duration": 522,
+          "navigationId": 2889,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 2889,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 472
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 1258,
+          "duration": 1990,
+          "navigationId": 2889,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 2889,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 1940
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 3455,
+          "duration": 63,
+          "navigationId": 2889,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 2889,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 0
+        }
+      ],
+      "longTaskCount": 3,
+      "blockingMs": 2412,
+      "supportedEntryTypes": [
+        "event",
+        "longtask"
+      ]
+    },
+    {
+      "run": 2,
+      "cpuThrottlingRate": 4,
+      "startMs": 686.2999999970198,
+      "readyFrameMs": 3609.5999999940395,
+      "durationMs": 2923.2999999970198,
+      "events": [
+        {
+          "name": "pointerdown",
+          "entryType": "event",
+          "startTime": 686.2999999970198,
+          "duration": 48,
+          "navigationId": 5042,
+          "interactionId": 6575,
+          "processingStart": 689.5,
+          "processingEnd": 691.5999999940395,
+          "cancelable": true,
+          "inputDelayMs": 3.2000000029802322,
+          "processingMs": 2.0999999940395355,
+          "presentationDelayMs": 42.70000000298023,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "mousedown",
+          "entryType": "event",
+          "startTime": 686.2999999970198,
+          "duration": 48,
+          "navigationId": 5042,
+          "interactionId": 0,
+          "processingStart": 691.8999999910593,
+          "processingEnd": 691.8999999910593,
+          "cancelable": true,
+          "inputDelayMs": 5.5999999940395355,
+          "processingMs": 0,
+          "presentationDelayMs": 42.400000005960464,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "pointerup",
+          "entryType": "event",
+          "startTime": 686.2999999970198,
+          "duration": 48,
+          "navigationId": 5042,
+          "interactionId": 6575,
+          "processingStart": 692.5,
+          "processingEnd": 692.7999999970198,
+          "cancelable": true,
+          "inputDelayMs": 6.200000002980232,
+          "processingMs": 0.29999999701976776,
+          "presentationDelayMs": 41.5,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "mouseup",
+          "entryType": "event",
+          "startTime": 686.2999999970198,
+          "duration": 48,
+          "navigationId": 5042,
+          "interactionId": 0,
+          "processingStart": 692.7999999970198,
+          "processingEnd": 692.7999999970198,
+          "cancelable": true,
+          "inputDelayMs": 6.5,
+          "processingMs": 0,
+          "presentationDelayMs": 41.5,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "click",
+          "entryType": "event",
+          "startTime": 686.2999999970198,
+          "duration": 48,
+          "navigationId": 5042,
+          "interactionId": 6575,
+          "processingStart": 692.7999999970198,
+          "processingEnd": 714.6999999880791,
+          "cancelable": true,
+          "inputDelayMs": 6.5,
+          "processingMs": 21.899999991059303,
+          "presentationDelayMs": 19.600000008940697,
+          "totalDurationMs": 48
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 729.7999999970198,
+          "duration": 612,
+          "navigationId": 5049,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 5049,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 562
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 1342.3999999910593,
+          "duration": 2053,
+          "navigationId": 5049,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 5049,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 2003
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 3607.8999999910593,
+          "duration": 64,
+          "navigationId": 5049,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 5049,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 0
+        }
+      ],
+      "longTaskCount": 3,
+      "blockingMs": 2565,
+      "supportedEntryTypes": [
+        "event",
+        "longtask"
+      ]
+    },
+    {
+      "run": 3,
+      "cpuThrottlingRate": 4,
+      "startMs": 701.3000000119209,
+      "readyFrameMs": 3310.6000000089407,
+      "durationMs": 2609.2999999970198,
+      "events": [
+        {
+          "name": "pointerover",
+          "entryType": "event",
+          "startTime": 701.3000000119209,
+          "duration": 56,
+          "navigationId": 9581,
+          "interactionId": 0,
+          "processingStart": 702.8000000119209,
+          "processingEnd": 703,
+          "cancelable": true,
+          "inputDelayMs": 1.5,
+          "processingMs": 0.19999998807907104,
+          "presentationDelayMs": 54.30000001192093,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 701.3000000119209,
+          "duration": 56,
+          "navigationId": 9581,
+          "interactionId": 0,
+          "processingStart": 703,
+          "processingEnd": 703,
+          "cancelable": false,
+          "inputDelayMs": 1.699999988079071,
+          "processingMs": 0,
+          "presentationDelayMs": 54.30000001192093,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 701.3000000119209,
+          "duration": 56,
+          "navigationId": 9581,
+          "interactionId": 0,
+          "processingStart": 703,
+          "processingEnd": 703,
+          "cancelable": false,
+          "inputDelayMs": 1.699999988079071,
+          "processingMs": 0,
+          "presentationDelayMs": 54.30000001192093,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 701.3000000119209,
+          "duration": 56,
+          "navigationId": 9581,
+          "interactionId": 0,
+          "processingStart": 703,
+          "processingEnd": 703,
+          "cancelable": false,
+          "inputDelayMs": 1.699999988079071,
+          "processingMs": 0,
+          "presentationDelayMs": 54.30000001192093,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 701.3000000119209,
+          "duration": 56,
+          "navigationId": 9581,
+          "interactionId": 0,
+          "processingStart": 703,
+          "processingEnd": 703,
+          "cancelable": false,
+          "inputDelayMs": 1.699999988079071,
+          "processingMs": 0,
+          "presentationDelayMs": 54.30000001192093,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 701.3000000119209,
+          "duration": 56,
+          "navigationId": 9581,
+          "interactionId": 0,
+          "processingStart": 703,
+          "processingEnd": 703,
+          "cancelable": false,
+          "inputDelayMs": 1.699999988079071,
+          "processingMs": 0,
+          "presentationDelayMs": 54.30000001192093,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 701.3000000119209,
+          "duration": 56,
+          "navigationId": 9581,
+          "interactionId": 0,
+          "processingStart": 703,
+          "processingEnd": 703,
+          "cancelable": false,
+          "inputDelayMs": 1.699999988079071,
+          "processingMs": 0,
+          "presentationDelayMs": 54.30000001192093,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 701.3000000119209,
+          "duration": 56,
+          "navigationId": 9581,
+          "interactionId": 0,
+          "processingStart": 703,
+          "processingEnd": 703,
+          "cancelable": false,
+          "inputDelayMs": 1.699999988079071,
+          "processingMs": 0,
+          "presentationDelayMs": 54.30000001192093,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 701.3000000119209,
+          "duration": 56,
+          "navigationId": 9581,
+          "interactionId": 0,
+          "processingStart": 703,
+          "processingEnd": 703,
+          "cancelable": false,
+          "inputDelayMs": 1.699999988079071,
+          "processingMs": 0,
+          "presentationDelayMs": 54.30000001192093,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "mouseover",
+          "entryType": "event",
+          "startTime": 701.3000000119209,
+          "duration": 56,
+          "navigationId": 9581,
+          "interactionId": 0,
+          "processingStart": 703,
+          "processingEnd": 703,
+          "cancelable": true,
+          "inputDelayMs": 1.699999988079071,
+          "processingMs": 0,
+          "presentationDelayMs": 54.30000001192093,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerdown",
+          "entryType": "event",
+          "startTime": 701.3000000119209,
+          "duration": 56,
+          "navigationId": 9581,
+          "interactionId": 1269,
+          "processingStart": 704.5,
+          "processingEnd": 707,
+          "cancelable": true,
+          "inputDelayMs": 3.199999988079071,
+          "processingMs": 2.5,
+          "presentationDelayMs": 50.30000001192093,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "mousedown",
+          "entryType": "event",
+          "startTime": 701.3000000119209,
+          "duration": 56,
+          "navigationId": 9581,
+          "interactionId": 0,
+          "processingStart": 707,
+          "processingEnd": 707.1000000089407,
+          "cancelable": true,
+          "inputDelayMs": 5.699999988079071,
+          "processingMs": 0.10000000894069672,
+          "presentationDelayMs": 50.20000000298023,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerup",
+          "entryType": "event",
+          "startTime": 701.5,
+          "duration": 56,
+          "navigationId": 9581,
+          "interactionId": 1269,
+          "processingStart": 707.9000000059605,
+          "processingEnd": 708.3000000119209,
+          "cancelable": true,
+          "inputDelayMs": 6.4000000059604645,
+          "processingMs": 0.4000000059604645,
+          "presentationDelayMs": 49.19999998807907,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "mouseup",
+          "entryType": "event",
+          "startTime": 701.5,
+          "duration": 56,
+          "navigationId": 9581,
+          "interactionId": 0,
+          "processingStart": 708.3000000119209,
+          "processingEnd": 708.3000000119209,
+          "cancelable": true,
+          "inputDelayMs": 6.800000011920929,
+          "processingMs": 0,
+          "presentationDelayMs": 49.19999998807907,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "click",
+          "entryType": "event",
+          "startTime": 701.5,
+          "duration": 56,
+          "navigationId": 9581,
+          "interactionId": 1269,
+          "processingStart": 708.3000000119209,
+          "processingEnd": 729.7000000029802,
+          "cancelable": true,
+          "inputDelayMs": 6.800000011920929,
+          "processingMs": 21.399999991059303,
+          "presentationDelayMs": 27.799999997019768,
+          "totalDurationMs": 56
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 745.9000000059605,
+          "duration": 519,
+          "navigationId": 9588,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 9588,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 469
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 1265.800000011921,
+          "duration": 2026,
+          "navigationId": 9588,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 9588,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 1976
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 3309.4000000059605,
+          "duration": 68,
+          "navigationId": 9588,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 9588,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 0
+        }
+      ],
+      "longTaskCount": 3,
+      "blockingMs": 2445,
+      "supportedEntryTypes": [
+        "event",
+        "longtask"
+      ]
+    },
+    {
+      "run": 4,
+      "cpuThrottlingRate": 4,
+      "startMs": 678.5999999940395,
+      "readyFrameMs": 3307.9000000059605,
+      "durationMs": 2629.300000011921,
+      "events": [
+        {
+          "name": "pointerdown",
+          "entryType": "event",
+          "startTime": 678.5999999940395,
+          "duration": 48,
+          "navigationId": 4800,
+          "interactionId": 1264,
+          "processingStart": 682,
+          "processingEnd": 684.5,
+          "cancelable": true,
+          "inputDelayMs": 3.4000000059604645,
+          "processingMs": 2.5,
+          "presentationDelayMs": 42.099999994039536,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "mousedown",
+          "entryType": "event",
+          "startTime": 678.5999999940395,
+          "duration": 48,
+          "navigationId": 4800,
+          "interactionId": 0,
+          "processingStart": 684.5,
+          "processingEnd": 684.7000000029802,
+          "cancelable": true,
+          "inputDelayMs": 5.9000000059604645,
+          "processingMs": 0.20000000298023224,
+          "presentationDelayMs": 41.8999999910593,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "pointerup",
+          "entryType": "event",
+          "startTime": 678.5999999940395,
+          "duration": 48,
+          "navigationId": 4800,
+          "interactionId": 1264,
+          "processingStart": 685.2999999970198,
+          "processingEnd": 685.7000000029802,
+          "cancelable": true,
+          "inputDelayMs": 6.700000002980232,
+          "processingMs": 0.4000000059604645,
+          "presentationDelayMs": 40.8999999910593,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "mouseup",
+          "entryType": "event",
+          "startTime": 678.5999999940395,
+          "duration": 48,
+          "navigationId": 4800,
+          "interactionId": 0,
+          "processingStart": 685.7000000029802,
+          "processingEnd": 685.7000000029802,
+          "cancelable": true,
+          "inputDelayMs": 7.100000008940697,
+          "processingMs": 0,
+          "presentationDelayMs": 40.8999999910593,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "click",
+          "entryType": "event",
+          "startTime": 678.5999999940395,
+          "duration": 48,
+          "navigationId": 4800,
+          "interactionId": 1264,
+          "processingStart": 685.7000000029802,
+          "processingEnd": 708.2000000029802,
+          "cancelable": true,
+          "inputDelayMs": 7.100000008940697,
+          "processingMs": 22.5,
+          "presentationDelayMs": 18.399999991059303,
+          "totalDurationMs": 48
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 723.2000000029802,
+          "duration": 517,
+          "navigationId": 4807,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 4807,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 467
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 1241.7000000029802,
+          "duration": 2050,
+          "navigationId": 4807,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 4807,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 2000
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 3306.9000000059605,
+          "duration": 64,
+          "navigationId": 4807,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 4807,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 0
+        }
+      ],
+      "longTaskCount": 3,
+      "blockingMs": 2467,
+      "supportedEntryTypes": [
+        "event",
+        "longtask"
+      ]
+    },
+    {
+      "run": 5,
+      "cpuThrottlingRate": 4,
+      "startMs": 694.6000000089407,
+      "readyFrameMs": 3298.1000000089407,
+      "durationMs": 2603.5,
+      "events": [
+        {
+          "name": "pointerdown",
+          "entryType": "event",
+          "startTime": 694.6000000089407,
+          "duration": 56,
+          "navigationId": 4235,
+          "interactionId": 9353,
+          "processingStart": 698.1000000089407,
+          "processingEnd": 701.2000000029802,
+          "cancelable": true,
+          "inputDelayMs": 3.5,
+          "processingMs": 3.0999999940395355,
+          "presentationDelayMs": 49.400000005960464,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "mousedown",
+          "entryType": "event",
+          "startTime": 694.6000000089407,
+          "duration": 56,
+          "navigationId": 4235,
+          "interactionId": 0,
+          "processingStart": 701.2000000029802,
+          "processingEnd": 701.3000000119209,
+          "cancelable": true,
+          "inputDelayMs": 6.5999999940395355,
+          "processingMs": 0.10000000894069672,
+          "presentationDelayMs": 49.29999999701977,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerup",
+          "entryType": "event",
+          "startTime": 694.7000000029802,
+          "duration": 56,
+          "navigationId": 4235,
+          "interactionId": 9353,
+          "processingStart": 702.3000000119209,
+          "processingEnd": 702.6000000089407,
+          "cancelable": true,
+          "inputDelayMs": 7.600000008940697,
+          "processingMs": 0.29999999701976776,
+          "presentationDelayMs": 48.099999994039536,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "mouseup",
+          "entryType": "event",
+          "startTime": 694.7000000029802,
+          "duration": 56,
+          "navigationId": 4235,
+          "interactionId": 0,
+          "processingStart": 702.6000000089407,
+          "processingEnd": 702.6000000089407,
+          "cancelable": true,
+          "inputDelayMs": 7.9000000059604645,
+          "processingMs": 0,
+          "presentationDelayMs": 48.099999994039536,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "click",
+          "entryType": "event",
+          "startTime": 694.7000000029802,
+          "duration": 56,
+          "navigationId": 4235,
+          "interactionId": 9353,
+          "processingStart": 702.8000000119209,
+          "processingEnd": 724.7000000029802,
+          "cancelable": true,
+          "inputDelayMs": 8.100000008940697,
+          "processingMs": 21.899999991059303,
+          "presentationDelayMs": 26,
+          "totalDurationMs": 56
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 739.2000000029802,
+          "duration": 503,
+          "navigationId": 4242,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 4242,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 453
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 1243.5,
+          "duration": 2036,
+          "navigationId": 4242,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 4242,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 1986
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 3296.9000000059605,
+          "duration": 75,
+          "navigationId": 4242,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 4242,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 0
+        }
+      ],
+      "longTaskCount": 3,
+      "blockingMs": 2439,
+      "supportedEntryTypes": [
+        "event",
+        "longtask"
+      ]
+    },
+    {
+      "run": 6,
+      "cpuThrottlingRate": 4,
+      "startMs": 745,
+      "readyFrameMs": 3361.2000000029802,
+      "durationMs": 2616.2000000029802,
+      "events": [
+        {
+          "name": "pointerdown",
+          "entryType": "event",
+          "startTime": 745,
+          "duration": 48,
+          "navigationId": 7648,
+          "interactionId": 3118,
+          "processingStart": 748.6000000089407,
+          "processingEnd": 751.2000000029802,
+          "cancelable": true,
+          "inputDelayMs": 3.6000000089406967,
+          "processingMs": 2.5999999940395355,
+          "presentationDelayMs": 41.79999999701977,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "mousedown",
+          "entryType": "event",
+          "startTime": 745,
+          "duration": 48,
+          "navigationId": 7648,
+          "interactionId": 0,
+          "processingStart": 751.2000000029802,
+          "processingEnd": 751.2000000029802,
+          "cancelable": true,
+          "inputDelayMs": 6.200000002980232,
+          "processingMs": 0,
+          "presentationDelayMs": 41.79999999701977,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "pointerup",
+          "entryType": "event",
+          "startTime": 745,
+          "duration": 48,
+          "navigationId": 7648,
+          "interactionId": 3118,
+          "processingStart": 752,
+          "processingEnd": 752.2000000029802,
+          "cancelable": true,
+          "inputDelayMs": 7,
+          "processingMs": 0.20000000298023224,
+          "presentationDelayMs": 40.79999999701977,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "mouseup",
+          "entryType": "event",
+          "startTime": 745,
+          "duration": 48,
+          "navigationId": 7648,
+          "interactionId": 0,
+          "processingStart": 752.2000000029802,
+          "processingEnd": 752.4000000059605,
+          "cancelable": true,
+          "inputDelayMs": 7.200000002980232,
+          "processingMs": 0.20000000298023224,
+          "presentationDelayMs": 40.599999994039536,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "click",
+          "entryType": "event",
+          "startTime": 745,
+          "duration": 48,
+          "navigationId": 7648,
+          "interactionId": 3118,
+          "processingStart": 752.4000000059605,
+          "processingEnd": 771.7000000029802,
+          "cancelable": true,
+          "inputDelayMs": 7.4000000059604645,
+          "processingMs": 19.299999997019768,
+          "presentationDelayMs": 21.299999997019768,
+          "totalDurationMs": 48
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 787.6000000089407,
+          "duration": 514,
+          "navigationId": 7655,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 7655,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 464
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 1302.7999999970198,
+          "duration": 2041,
+          "navigationId": 7655,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 7655,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 1991
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 3360,
+          "duration": 62,
+          "navigationId": 7655,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 7655,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 0
+        }
+      ],
+      "longTaskCount": 3,
+      "blockingMs": 2455,
+      "supportedEntryTypes": [
+        "event",
+        "longtask"
+      ]
+    },
+    {
+      "run": 7,
+      "cpuThrottlingRate": 4,
+      "startMs": 665.3999999910593,
+      "readyFrameMs": 3689,
+      "durationMs": 3023.6000000089407,
+      "events": [
+        {
+          "name": "pointerdown",
+          "entryType": "event",
+          "startTime": 665.3999999910593,
+          "duration": 56,
+          "navigationId": 8557,
+          "interactionId": 9913,
+          "processingStart": 668.7999999970198,
+          "processingEnd": 671.5,
+          "cancelable": true,
+          "inputDelayMs": 3.4000000059604645,
+          "processingMs": 2.7000000029802322,
+          "presentationDelayMs": 49.8999999910593,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "mousedown",
+          "entryType": "event",
+          "startTime": 665.3999999910593,
+          "duration": 56,
+          "navigationId": 8557,
+          "interactionId": 0,
+          "processingStart": 671.5,
+          "processingEnd": 671.5,
+          "cancelable": true,
+          "inputDelayMs": 6.100000008940697,
+          "processingMs": 0,
+          "presentationDelayMs": 49.8999999910593,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerup",
+          "entryType": "event",
+          "startTime": 665.3999999910593,
+          "duration": 56,
+          "navigationId": 8557,
+          "interactionId": 9913,
+          "processingStart": 672.2000000029802,
+          "processingEnd": 672.5,
+          "cancelable": true,
+          "inputDelayMs": 6.800000011920929,
+          "processingMs": 0.29999999701976776,
+          "presentationDelayMs": 48.8999999910593,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "mouseup",
+          "entryType": "event",
+          "startTime": 665.3999999910593,
+          "duration": 56,
+          "navigationId": 8557,
+          "interactionId": 0,
+          "processingStart": 672.5,
+          "processingEnd": 672.5,
+          "cancelable": true,
+          "inputDelayMs": 7.100000008940697,
+          "processingMs": 0,
+          "presentationDelayMs": 48.8999999910593,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "click",
+          "entryType": "event",
+          "startTime": 665.3999999910593,
+          "duration": 56,
+          "navigationId": 8557,
+          "interactionId": 9913,
+          "processingStart": 672.5,
+          "processingEnd": 693.0999999940395,
+          "cancelable": true,
+          "inputDelayMs": 7.100000008940697,
+          "processingMs": 20.599999994039536,
+          "presentationDelayMs": 28.299999997019768,
+          "totalDurationMs": 56
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 709.5,
+          "duration": 502,
+          "navigationId": 8564,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 8564,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 452
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 1212.5,
+          "duration": 2259,
+          "navigationId": 8564,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 8564,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 2209
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 3686.7999999970198,
+          "duration": 67,
+          "navigationId": 8564,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 8564,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 0
+        }
+      ],
+      "longTaskCount": 3,
+      "blockingMs": 2661,
+      "supportedEntryTypes": [
+        "event",
+        "longtask"
+      ]
+    },
+    {
+      "run": 8,
+      "cpuThrottlingRate": 4,
+      "startMs": 671.9000000059605,
+      "readyFrameMs": 3484.4000000059605,
+      "durationMs": 2812.5,
+      "events": [
+        {
+          "name": "pointerdown",
+          "entryType": "event",
+          "startTime": 671.9000000059605,
+          "duration": 56,
+          "navigationId": 9179,
+          "interactionId": 9910,
+          "processingStart": 674.9000000059605,
+          "processingEnd": 677.2999999970198,
+          "cancelable": true,
+          "inputDelayMs": 3,
+          "processingMs": 2.3999999910593033,
+          "presentationDelayMs": 50.6000000089407,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "mousedown",
+          "entryType": "event",
+          "startTime": 671.9000000059605,
+          "duration": 56,
+          "navigationId": 9179,
+          "interactionId": 0,
+          "processingStart": 677.4000000059605,
+          "processingEnd": 677.4000000059605,
+          "cancelable": true,
+          "inputDelayMs": 5.5,
+          "processingMs": 0,
+          "presentationDelayMs": 50.5,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerup",
+          "entryType": "event",
+          "startTime": 671.9000000059605,
+          "duration": 56,
+          "navigationId": 9179,
+          "interactionId": 9910,
+          "processingStart": 678.2000000029802,
+          "processingEnd": 678.4000000059605,
+          "cancelable": true,
+          "inputDelayMs": 6.299999997019768,
+          "processingMs": 0.20000000298023224,
+          "presentationDelayMs": 49.5,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "mouseup",
+          "entryType": "event",
+          "startTime": 671.9000000059605,
+          "duration": 56,
+          "navigationId": 9179,
+          "interactionId": 0,
+          "processingStart": 678.4000000059605,
+          "processingEnd": 678.4000000059605,
+          "cancelable": true,
+          "inputDelayMs": 6.5,
+          "processingMs": 0,
+          "presentationDelayMs": 49.5,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "click",
+          "entryType": "event",
+          "startTime": 671.9000000059605,
+          "duration": 56,
+          "navigationId": 9179,
+          "interactionId": 9910,
+          "processingStart": 678.6000000089407,
+          "processingEnd": 699.9000000059605,
+          "cancelable": true,
+          "inputDelayMs": 6.700000002980232,
+          "processingMs": 21.299999997019768,
+          "presentationDelayMs": 28,
+          "totalDurationMs": 56
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 716.5,
+          "duration": 511,
+          "navigationId": 9186,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 9186,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 461
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 1228.6000000089407,
+          "duration": 2036,
+          "navigationId": 9186,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 9186,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 1986
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 3483,
+          "duration": 69,
+          "navigationId": 9186,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 9186,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 0
+        }
+      ],
+      "longTaskCount": 3,
+      "blockingMs": 2447,
+      "supportedEntryTypes": [
+        "event",
+        "longtask"
+      ]
+    },
+    {
+      "run": 9,
+      "cpuThrottlingRate": 4,
+      "startMs": 666.1999999880791,
+      "readyFrameMs": 3537.199999988079,
+      "durationMs": 2871,
+      "events": [
+        {
+          "name": "pointerover",
+          "entryType": "event",
+          "startTime": 666.1999999880791,
+          "duration": 56,
+          "navigationId": 8791,
+          "interactionId": 0,
+          "processingStart": 667.5999999940395,
+          "processingEnd": 667.7999999970198,
+          "cancelable": true,
+          "inputDelayMs": 1.4000000059604645,
+          "processingMs": 0.20000000298023224,
+          "presentationDelayMs": 54.3999999910593,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 666.1999999880791,
+          "duration": 56,
+          "navigationId": 8791,
+          "interactionId": 0,
+          "processingStart": 667.7999999970198,
+          "processingEnd": 667.7999999970198,
+          "cancelable": false,
+          "inputDelayMs": 1.6000000089406967,
+          "processingMs": 0,
+          "presentationDelayMs": 54.3999999910593,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 666.1999999880791,
+          "duration": 56,
+          "navigationId": 8791,
+          "interactionId": 0,
+          "processingStart": 667.7999999970198,
+          "processingEnd": 667.7999999970198,
+          "cancelable": false,
+          "inputDelayMs": 1.6000000089406967,
+          "processingMs": 0,
+          "presentationDelayMs": 54.3999999910593,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 666.1999999880791,
+          "duration": 56,
+          "navigationId": 8791,
+          "interactionId": 0,
+          "processingStart": 667.7999999970198,
+          "processingEnd": 667.7999999970198,
+          "cancelable": false,
+          "inputDelayMs": 1.6000000089406967,
+          "processingMs": 0,
+          "presentationDelayMs": 54.3999999910593,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 666.1999999880791,
+          "duration": 56,
+          "navigationId": 8791,
+          "interactionId": 0,
+          "processingStart": 667.7999999970198,
+          "processingEnd": 667.7999999970198,
+          "cancelable": false,
+          "inputDelayMs": 1.6000000089406967,
+          "processingMs": 0,
+          "presentationDelayMs": 54.3999999910593,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 666.1999999880791,
+          "duration": 56,
+          "navigationId": 8791,
+          "interactionId": 0,
+          "processingStart": 667.7999999970198,
+          "processingEnd": 667.7999999970198,
+          "cancelable": false,
+          "inputDelayMs": 1.6000000089406967,
+          "processingMs": 0,
+          "presentationDelayMs": 54.3999999910593,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 666.1999999880791,
+          "duration": 56,
+          "navigationId": 8791,
+          "interactionId": 0,
+          "processingStart": 667.7999999970198,
+          "processingEnd": 667.7999999970198,
+          "cancelable": false,
+          "inputDelayMs": 1.6000000089406967,
+          "processingMs": 0,
+          "presentationDelayMs": 54.3999999910593,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 666.1999999880791,
+          "duration": 56,
+          "navigationId": 8791,
+          "interactionId": 0,
+          "processingStart": 667.7999999970198,
+          "processingEnd": 667.7999999970198,
+          "cancelable": false,
+          "inputDelayMs": 1.6000000089406967,
+          "processingMs": 0,
+          "presentationDelayMs": 54.3999999910593,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 666.1999999880791,
+          "duration": 56,
+          "navigationId": 8791,
+          "interactionId": 0,
+          "processingStart": 667.7999999970198,
+          "processingEnd": 667.7999999970198,
+          "cancelable": false,
+          "inputDelayMs": 1.6000000089406967,
+          "processingMs": 0,
+          "presentationDelayMs": 54.3999999910593,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "mouseover",
+          "entryType": "event",
+          "startTime": 666.1999999880791,
+          "duration": 56,
+          "navigationId": 8791,
+          "interactionId": 0,
+          "processingStart": 667.7999999970198,
+          "processingEnd": 667.7999999970198,
+          "cancelable": true,
+          "inputDelayMs": 1.6000000089406967,
+          "processingMs": 0,
+          "presentationDelayMs": 54.3999999910593,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerdown",
+          "entryType": "event",
+          "startTime": 666.1999999880791,
+          "duration": 56,
+          "navigationId": 8791,
+          "interactionId": 632,
+          "processingStart": 669.1999999880791,
+          "processingEnd": 671.8999999910593,
+          "cancelable": true,
+          "inputDelayMs": 3,
+          "processingMs": 2.7000000029802322,
+          "presentationDelayMs": 50.29999999701977,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "mousedown",
+          "entryType": "event",
+          "startTime": 666.1999999880791,
+          "duration": 56,
+          "navigationId": 8791,
+          "interactionId": 0,
+          "processingStart": 671.8999999910593,
+          "processingEnd": 671.8999999910593,
+          "cancelable": true,
+          "inputDelayMs": 5.700000002980232,
+          "processingMs": 0,
+          "presentationDelayMs": 50.29999999701977,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerup",
+          "entryType": "event",
+          "startTime": 666.1999999880791,
+          "duration": 56,
+          "navigationId": 8791,
+          "interactionId": 632,
+          "processingStart": 672.6999999880791,
+          "processingEnd": 673.0999999940395,
+          "cancelable": true,
+          "inputDelayMs": 6.5,
+          "processingMs": 0.4000000059604645,
+          "presentationDelayMs": 49.099999994039536,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "mouseup",
+          "entryType": "event",
+          "startTime": 666.1999999880791,
+          "duration": 56,
+          "navigationId": 8791,
+          "interactionId": 0,
+          "processingStart": 673.0999999940395,
+          "processingEnd": 673.0999999940395,
+          "cancelable": true,
+          "inputDelayMs": 6.9000000059604645,
+          "processingMs": 0,
+          "presentationDelayMs": 49.099999994039536,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "click",
+          "entryType": "event",
+          "startTime": 666.1999999880791,
+          "duration": 56,
+          "navigationId": 8791,
+          "interactionId": 632,
+          "processingStart": 673.0999999940395,
+          "processingEnd": 692.2999999970198,
+          "cancelable": true,
+          "inputDelayMs": 6.9000000059604645,
+          "processingMs": 19.200000002980232,
+          "presentationDelayMs": 29.899999991059303,
+          "totalDurationMs": 56
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 716.5,
+          "duration": 530,
+          "navigationId": 8798,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 8798,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 480
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 1247.199999988079,
+          "duration": 2043,
+          "navigationId": 8798,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 8798,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 1993
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 3535.8999999910593,
+          "duration": 75,
+          "navigationId": 8798,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 8798,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 0
+        }
+      ],
+      "longTaskCount": 3,
+      "blockingMs": 2473,
+      "supportedEntryTypes": [
+        "event",
+        "longtask"
+      ]
+    },
+    {
+      "run": 10,
+      "cpuThrottlingRate": 4,
+      "startMs": 668.1000000089407,
+      "readyFrameMs": 3200.4000000059605,
+      "durationMs": 2532.2999999970198,
+      "events": [
+        {
+          "name": "pointerdown",
+          "entryType": "event",
+          "startTime": 668.1000000089407,
+          "duration": 48,
+          "navigationId": 2943,
+          "interactionId": 8307,
+          "processingStart": 671.7000000029802,
+          "processingEnd": 674.1000000089407,
+          "cancelable": true,
+          "inputDelayMs": 3.5999999940395355,
+          "processingMs": 2.4000000059604645,
+          "presentationDelayMs": 42,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "mousedown",
+          "entryType": "event",
+          "startTime": 668.1000000089407,
+          "duration": 48,
+          "navigationId": 2943,
+          "interactionId": 0,
+          "processingStart": 674.1000000089407,
+          "processingEnd": 674.1000000089407,
+          "cancelable": true,
+          "inputDelayMs": 6,
+          "processingMs": 0,
+          "presentationDelayMs": 42,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "pointerup",
+          "entryType": "event",
+          "startTime": 668.1000000089407,
+          "duration": 48,
+          "navigationId": 2943,
+          "interactionId": 8307,
+          "processingStart": 674.9000000059605,
+          "processingEnd": 675.1000000089407,
+          "cancelable": true,
+          "inputDelayMs": 6.799999997019768,
+          "processingMs": 0.20000000298023224,
+          "presentationDelayMs": 41,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "mouseup",
+          "entryType": "event",
+          "startTime": 668.1000000089407,
+          "duration": 48,
+          "navigationId": 2943,
+          "interactionId": 0,
+          "processingStart": 675.1000000089407,
+          "processingEnd": 675.1000000089407,
+          "cancelable": true,
+          "inputDelayMs": 7,
+          "processingMs": 0,
+          "presentationDelayMs": 41,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "click",
+          "entryType": "event",
+          "startTime": 668.1000000089407,
+          "duration": 48,
+          "navigationId": 2943,
+          "interactionId": 8307,
+          "processingStart": 675.1000000089407,
+          "processingEnd": 695.2999999970198,
+          "cancelable": true,
+          "inputDelayMs": 7,
+          "processingMs": 20.19999998807907,
+          "presentationDelayMs": 20.80000001192093,
+          "totalDurationMs": 48
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 714.7999999970198,
+          "duration": 496,
+          "navigationId": 2950,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 2950,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 446
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 1211.9000000059605,
+          "duration": 1969,
+          "navigationId": 2950,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 2950,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 1919
+        }
+      ],
+      "longTaskCount": 2,
+      "blockingMs": 2365,
+      "supportedEntryTypes": [
+        "event",
+        "longtask"
+      ]
+    },
+    {
+      "run": 11,
+      "cpuThrottlingRate": 4,
+      "startMs": 695.7000000029802,
+      "readyFrameMs": 3447.4000000059605,
+      "durationMs": 2751.7000000029802,
+      "events": [
+        {
+          "name": "pointerdown",
+          "entryType": "event",
+          "startTime": 695.7000000029802,
+          "duration": 56,
+          "navigationId": 5850,
+          "interactionId": 2572,
+          "processingStart": 699.4000000059605,
+          "processingEnd": 702.4000000059605,
+          "cancelable": true,
+          "inputDelayMs": 3.7000000029802322,
+          "processingMs": 3,
+          "presentationDelayMs": 49.29999999701977,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "mousedown",
+          "entryType": "event",
+          "startTime": 695.7000000029802,
+          "duration": 56,
+          "navigationId": 5850,
+          "interactionId": 0,
+          "processingStart": 702.5999999940395,
+          "processingEnd": 702.5999999940395,
+          "cancelable": true,
+          "inputDelayMs": 6.899999991059303,
+          "processingMs": 0,
+          "presentationDelayMs": 49.1000000089407,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerup",
+          "entryType": "event",
+          "startTime": 695.7000000029802,
+          "duration": 56,
+          "navigationId": 5850,
+          "interactionId": 2572,
+          "processingStart": 703.5,
+          "processingEnd": 703.9000000059605,
+          "cancelable": true,
+          "inputDelayMs": 7.799999997019768,
+          "processingMs": 0.4000000059604645,
+          "presentationDelayMs": 47.79999999701977,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "mouseup",
+          "entryType": "event",
+          "startTime": 695.7000000029802,
+          "duration": 56,
+          "navigationId": 5850,
+          "interactionId": 0,
+          "processingStart": 703.9000000059605,
+          "processingEnd": 703.9000000059605,
+          "cancelable": true,
+          "inputDelayMs": 8.200000002980232,
+          "processingMs": 0,
+          "presentationDelayMs": 47.79999999701977,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "click",
+          "entryType": "event",
+          "startTime": 695.7000000029802,
+          "duration": 56,
+          "navigationId": 5850,
+          "interactionId": 2572,
+          "processingStart": 703.9000000059605,
+          "processingEnd": 726,
+          "cancelable": true,
+          "inputDelayMs": 8.200000002980232,
+          "processingMs": 22.099999994039536,
+          "presentationDelayMs": 25.700000002980232,
+          "totalDurationMs": 56
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 741.4000000059605,
+          "duration": 521,
+          "navigationId": 5857,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 5857,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 471
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 1264,
+          "duration": 1974,
+          "navigationId": 5857,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 5857,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 1924
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 3445.0999999940395,
+          "duration": 66,
+          "navigationId": 5857,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 5857,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 0
+        }
+      ],
+      "longTaskCount": 3,
+      "blockingMs": 2395,
+      "supportedEntryTypes": [
+        "event",
+        "longtask"
+      ]
+    },
+    {
+      "run": 12,
+      "cpuThrottlingRate": 4,
+      "startMs": 673.2000000029802,
+      "readyFrameMs": 3667.6000000089407,
+      "durationMs": 2994.4000000059605,
+      "events": [
+        {
+          "name": "pointerdown",
+          "entryType": "event",
+          "startTime": 673.2000000029802,
+          "duration": 48,
+          "navigationId": 9329,
+          "interactionId": 6907,
+          "processingStart": 676.9000000059605,
+          "processingEnd": 679.4000000059605,
+          "cancelable": true,
+          "inputDelayMs": 3.7000000029802322,
+          "processingMs": 2.5,
+          "presentationDelayMs": 41.79999999701977,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "mousedown",
+          "entryType": "event",
+          "startTime": 673.2000000029802,
+          "duration": 48,
+          "navigationId": 9329,
+          "interactionId": 0,
+          "processingStart": 679.4000000059605,
+          "processingEnd": 679.4000000059605,
+          "cancelable": true,
+          "inputDelayMs": 6.200000002980232,
+          "processingMs": 0,
+          "presentationDelayMs": 41.79999999701977,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "pointerup",
+          "entryType": "event",
+          "startTime": 673.3000000119209,
+          "duration": 48,
+          "navigationId": 9329,
+          "interactionId": 6907,
+          "processingStart": 680.3000000119209,
+          "processingEnd": 680.6000000089407,
+          "cancelable": true,
+          "inputDelayMs": 7,
+          "processingMs": 0.29999999701976776,
+          "presentationDelayMs": 40.70000000298023,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "mouseup",
+          "entryType": "event",
+          "startTime": 673.3000000119209,
+          "duration": 48,
+          "navigationId": 9329,
+          "interactionId": 0,
+          "processingStart": 680.6000000089407,
+          "processingEnd": 680.6000000089407,
+          "cancelable": true,
+          "inputDelayMs": 7.299999997019768,
+          "processingMs": 0,
+          "presentationDelayMs": 40.70000000298023,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "click",
+          "entryType": "event",
+          "startTime": 673.3000000119209,
+          "duration": 48,
+          "navigationId": 9329,
+          "interactionId": 6907,
+          "processingStart": 680.6000000089407,
+          "processingEnd": 702.3000000119209,
+          "cancelable": true,
+          "inputDelayMs": 7.299999997019768,
+          "processingMs": 21.700000002980232,
+          "presentationDelayMs": 19,
+          "totalDurationMs": 48
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 717.3000000119209,
+          "duration": 533,
+          "navigationId": 9336,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 9336,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 483
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 1251.300000011921,
+          "duration": 2161,
+          "navigationId": 9336,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 9336,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 2111
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 3666.2000000029802,
+          "duration": 96,
+          "navigationId": 9336,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 9336,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 0
+        }
+      ],
+      "longTaskCount": 3,
+      "blockingMs": 2594,
+      "supportedEntryTypes": [
+        "event",
+        "longtask"
+      ]
+    },
+    {
+      "run": 13,
+      "cpuThrottlingRate": 4,
+      "startMs": 707.5999999940395,
+      "readyFrameMs": 3637,
+      "durationMs": 2929.4000000059605,
+      "events": [
+        {
+          "name": "pointerover",
+          "entryType": "event",
+          "startTime": 707.5999999940395,
+          "duration": 56,
+          "navigationId": 8955,
+          "interactionId": 0,
+          "processingStart": 708.9000000059605,
+          "processingEnd": 709.2999999970198,
+          "cancelable": true,
+          "inputDelayMs": 1.300000011920929,
+          "processingMs": 0.3999999910593033,
+          "presentationDelayMs": 54.29999999701977,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 707.5999999940395,
+          "duration": 56,
+          "navigationId": 8955,
+          "interactionId": 0,
+          "processingStart": 709.2999999970198,
+          "processingEnd": 709.2999999970198,
+          "cancelable": false,
+          "inputDelayMs": 1.7000000029802322,
+          "processingMs": 0,
+          "presentationDelayMs": 54.29999999701977,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 707.5999999940395,
+          "duration": 56,
+          "navigationId": 8955,
+          "interactionId": 0,
+          "processingStart": 709.2999999970198,
+          "processingEnd": 709.2999999970198,
+          "cancelable": false,
+          "inputDelayMs": 1.7000000029802322,
+          "processingMs": 0,
+          "presentationDelayMs": 54.29999999701977,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 707.5999999940395,
+          "duration": 56,
+          "navigationId": 8955,
+          "interactionId": 0,
+          "processingStart": 709.2999999970198,
+          "processingEnd": 709.2999999970198,
+          "cancelable": false,
+          "inputDelayMs": 1.7000000029802322,
+          "processingMs": 0,
+          "presentationDelayMs": 54.29999999701977,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 707.5999999940395,
+          "duration": 56,
+          "navigationId": 8955,
+          "interactionId": 0,
+          "processingStart": 709.2999999970198,
+          "processingEnd": 709.2999999970198,
+          "cancelable": false,
+          "inputDelayMs": 1.7000000029802322,
+          "processingMs": 0,
+          "presentationDelayMs": 54.29999999701977,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 707.5999999940395,
+          "duration": 56,
+          "navigationId": 8955,
+          "interactionId": 0,
+          "processingStart": 709.2999999970198,
+          "processingEnd": 709.2999999970198,
+          "cancelable": false,
+          "inputDelayMs": 1.7000000029802322,
+          "processingMs": 0,
+          "presentationDelayMs": 54.29999999701977,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 707.5999999940395,
+          "duration": 56,
+          "navigationId": 8955,
+          "interactionId": 0,
+          "processingStart": 709.2999999970198,
+          "processingEnd": 709.2999999970198,
+          "cancelable": false,
+          "inputDelayMs": 1.7000000029802322,
+          "processingMs": 0,
+          "presentationDelayMs": 54.29999999701977,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 707.5999999940395,
+          "duration": 56,
+          "navigationId": 8955,
+          "interactionId": 0,
+          "processingStart": 709.2999999970198,
+          "processingEnd": 709.2999999970198,
+          "cancelable": false,
+          "inputDelayMs": 1.7000000029802322,
+          "processingMs": 0,
+          "presentationDelayMs": 54.29999999701977,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerenter",
+          "entryType": "event",
+          "startTime": 707.5999999940395,
+          "duration": 56,
+          "navigationId": 8955,
+          "interactionId": 0,
+          "processingStart": 709.2999999970198,
+          "processingEnd": 709.2999999970198,
+          "cancelable": false,
+          "inputDelayMs": 1.7000000029802322,
+          "processingMs": 0,
+          "presentationDelayMs": 54.29999999701977,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "mouseover",
+          "entryType": "event",
+          "startTime": 707.5999999940395,
+          "duration": 56,
+          "navigationId": 8955,
+          "interactionId": 0,
+          "processingStart": 709.2999999970198,
+          "processingEnd": 709.2999999970198,
+          "cancelable": true,
+          "inputDelayMs": 1.7000000029802322,
+          "processingMs": 0,
+          "presentationDelayMs": 54.29999999701977,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerdown",
+          "entryType": "event",
+          "startTime": 707.5999999940395,
+          "duration": 56,
+          "navigationId": 8955,
+          "interactionId": 4863,
+          "processingStart": 710.7000000029802,
+          "processingEnd": 713.5999999940395,
+          "cancelable": true,
+          "inputDelayMs": 3.1000000089406967,
+          "processingMs": 2.8999999910593033,
+          "presentationDelayMs": 50,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "mousedown",
+          "entryType": "event",
+          "startTime": 707.5999999940395,
+          "duration": 56,
+          "navigationId": 8955,
+          "interactionId": 0,
+          "processingStart": 713.5999999940395,
+          "processingEnd": 713.5999999940395,
+          "cancelable": true,
+          "inputDelayMs": 6,
+          "processingMs": 0,
+          "presentationDelayMs": 50,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerup",
+          "entryType": "event",
+          "startTime": 707.5999999940395,
+          "duration": 56,
+          "navigationId": 8955,
+          "interactionId": 4863,
+          "processingStart": 714.5,
+          "processingEnd": 714.9000000059605,
+          "cancelable": true,
+          "inputDelayMs": 6.9000000059604645,
+          "processingMs": 0.4000000059604645,
+          "presentationDelayMs": 48.69999998807907,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "mouseup",
+          "entryType": "event",
+          "startTime": 707.5999999940395,
+          "duration": 56,
+          "navigationId": 8955,
+          "interactionId": 0,
+          "processingStart": 714.9000000059605,
+          "processingEnd": 714.9000000059605,
+          "cancelable": true,
+          "inputDelayMs": 7.300000011920929,
+          "processingMs": 0,
+          "presentationDelayMs": 48.69999998807907,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "click",
+          "entryType": "event",
+          "startTime": 707.5999999940395,
+          "duration": 56,
+          "navigationId": 8955,
+          "interactionId": 4863,
+          "processingStart": 714.9000000059605,
+          "processingEnd": 737.2000000029802,
+          "cancelable": true,
+          "inputDelayMs": 7.300000011920929,
+          "processingMs": 22.299999997019768,
+          "presentationDelayMs": 26.399999991059303,
+          "totalDurationMs": 56
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 753,
+          "duration": 528,
+          "navigationId": 8962,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 8962,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 478
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 1282.0999999940395,
+          "duration": 2119,
+          "navigationId": 8962,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 8962,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 2069
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 3635.2999999970198,
+          "duration": 66,
+          "navigationId": 8962,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 8962,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 0
+        }
+      ],
+      "longTaskCount": 3,
+      "blockingMs": 2547,
+      "supportedEntryTypes": [
+        "event",
+        "longtask"
+      ]
+    },
+    {
+      "run": 14,
+      "cpuThrottlingRate": 4,
+      "startMs": 679.9000000059605,
+      "readyFrameMs": 3313,
+      "durationMs": 2633.0999999940395,
+      "events": [
+        {
+          "name": "pointerdown",
+          "entryType": "event",
+          "startTime": 679.9000000059605,
+          "duration": 56,
+          "navigationId": 7325,
+          "interactionId": 6131,
+          "processingStart": 684.4000000059605,
+          "processingEnd": 687,
+          "cancelable": true,
+          "inputDelayMs": 4.5,
+          "processingMs": 2.5999999940395355,
+          "presentationDelayMs": 48.900000005960464,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "mousedown",
+          "entryType": "event",
+          "startTime": 679.9000000059605,
+          "duration": 56,
+          "navigationId": 7325,
+          "interactionId": 0,
+          "processingStart": 687,
+          "processingEnd": 687,
+          "cancelable": true,
+          "inputDelayMs": 7.0999999940395355,
+          "processingMs": 0,
+          "presentationDelayMs": 48.900000005960464,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "pointerup",
+          "entryType": "event",
+          "startTime": 679.9000000059605,
+          "duration": 56,
+          "navigationId": 7325,
+          "interactionId": 6131,
+          "processingStart": 687.6000000089407,
+          "processingEnd": 688,
+          "cancelable": true,
+          "inputDelayMs": 7.700000002980232,
+          "processingMs": 0.3999999910593033,
+          "presentationDelayMs": 47.900000005960464,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "mouseup",
+          "entryType": "event",
+          "startTime": 679.9000000059605,
+          "duration": 56,
+          "navigationId": 7325,
+          "interactionId": 0,
+          "processingStart": 688,
+          "processingEnd": 688,
+          "cancelable": true,
+          "inputDelayMs": 8.099999994039536,
+          "processingMs": 0,
+          "presentationDelayMs": 47.900000005960464,
+          "totalDurationMs": 56
+        },
+        {
+          "name": "click",
+          "entryType": "event",
+          "startTime": 679.9000000059605,
+          "duration": 56,
+          "navigationId": 7325,
+          "interactionId": 6131,
+          "processingStart": 688,
+          "processingEnd": 708.9000000059605,
+          "cancelable": true,
+          "inputDelayMs": 8.099999994039536,
+          "processingMs": 20.900000005960464,
+          "presentationDelayMs": 27,
+          "totalDurationMs": 56
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 724,
+          "duration": 519,
+          "navigationId": 7332,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 7332,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 469
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 1244.1000000089407,
+          "duration": 2052,
+          "navigationId": 7332,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 7332,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 2002
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 3311.800000011921,
+          "duration": 61,
+          "navigationId": 7332,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 7332,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 0
+        }
+      ],
+      "longTaskCount": 3,
+      "blockingMs": 2471,
+      "supportedEntryTypes": [
+        "event",
+        "longtask"
+      ]
+    },
+    {
+      "run": 15,
+      "cpuThrottlingRate": 4,
+      "startMs": 680.6999999880791,
+      "readyFrameMs": 3741.2999999970198,
+      "durationMs": 3060.6000000089407,
+      "events": [
+        {
+          "name": "pointerdown",
+          "entryType": "event",
+          "startTime": 680.6999999880791,
+          "duration": 48,
+          "navigationId": 7188,
+          "interactionId": 7912,
+          "processingStart": 684,
+          "processingEnd": 686.3999999910593,
+          "cancelable": true,
+          "inputDelayMs": 3.300000011920929,
+          "processingMs": 2.3999999910593033,
+          "presentationDelayMs": 42.29999999701977,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "mousedown",
+          "entryType": "event",
+          "startTime": 680.6999999880791,
+          "duration": 48,
+          "navigationId": 7188,
+          "interactionId": 0,
+          "processingStart": 686.5,
+          "processingEnd": 686.5,
+          "cancelable": true,
+          "inputDelayMs": 5.800000011920929,
+          "processingMs": 0,
+          "presentationDelayMs": 42.19999998807907,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "pointerup",
+          "entryType": "event",
+          "startTime": 680.7999999970198,
+          "duration": 48,
+          "navigationId": 7188,
+          "interactionId": 7912,
+          "processingStart": 687.5999999940395,
+          "processingEnd": 687.7999999970198,
+          "cancelable": true,
+          "inputDelayMs": 6.799999997019768,
+          "processingMs": 0.20000000298023224,
+          "presentationDelayMs": 41,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "mouseup",
+          "entryType": "event",
+          "startTime": 680.7999999970198,
+          "duration": 48,
+          "navigationId": 7188,
+          "interactionId": 0,
+          "processingStart": 687.7999999970198,
+          "processingEnd": 687.7999999970198,
+          "cancelable": true,
+          "inputDelayMs": 7,
+          "processingMs": 0,
+          "presentationDelayMs": 41,
+          "totalDurationMs": 48
+        },
+        {
+          "name": "click",
+          "entryType": "event",
+          "startTime": 680.7999999970198,
+          "duration": 48,
+          "navigationId": 7188,
+          "interactionId": 7912,
+          "processingStart": 687.7999999970198,
+          "processingEnd": 708.0999999940395,
+          "cancelable": true,
+          "inputDelayMs": 7,
+          "processingMs": 20.299999997019768,
+          "presentationDelayMs": 20.700000002980232,
+          "totalDurationMs": 48
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 726.3999999910593,
+          "duration": 533,
+          "navigationId": 7195,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 7195,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 483
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 1260.699999988079,
+          "duration": 2221,
+          "navigationId": 7195,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 7195,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 2171
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 3739.2999999970198,
+          "duration": 69,
+          "navigationId": 7195,
+          "attribution": [
+            {
+              "name": "unknown",
+              "entryType": "taskattribution",
+              "startTime": 0,
+              "duration": 0,
+              "navigationId": 7195,
+              "containerType": "window",
+              "containerSrc": "",
+              "containerId": "",
+              "containerName": ""
+            }
+          ],
+          "blockingMs": 0
+        }
+      ],
+      "longTaskCount": 3,
+      "blockingMs": 2654,
+      "supportedEntryTypes": [
+        "event",
+        "longtask"
+      ]
+    }
+  ]
+}

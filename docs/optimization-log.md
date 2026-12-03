@@ -61,12 +61,31 @@ under comparable conditions. This is a lab comparison, not field INP.
 
 ## Step 2 — virtualization (`virtualization`)
 
-- **What changed:** Pending.
+- **What changed:** Added CDK fixed-size virtual scrolling (176px rows), keeping
+  the filtered total in `product-count`. The viewport is keyboard focusable;
+  list items expose their filtered position and total size to assistive
+  technology. E2E coverage verifies the bounded rendered row count, tab focus,
+  keyboard scrolling, and filtered list size.
 - **Expected metrics:** Products DOM count, main-thread work, Lighthouse TBT,
   search and category presentation delay.
-- **Measured before/after:** Pending.
-- **Verdict:** Pending.
-- **Surprises:** Pending.
+- **Measured before/after:** Compared with the committed image-step run, product
+  DOM size fell from 85,054 to 147; main-thread work from 4,859.29
+  [4,808.00–4,921.98] to 571.32 [561.96–586.47] ms; and TBT from 2,269.00
+  [2,229.00–2,353.00] to 96.00 [93.00–97.00] ms. Search input presentation
+  delay fell from 745.90 [537.40–941.30] to 15.90 [8.00–17.30] ms, and
+  category keydown presentation delay from 112.70 [97.20–144.30] to 10.70
+  [2.70–12.20] ms. These target changes are clear. However, products LCP
+  increased from 9,301.38 [9,234.53–9,314.13] to 9,449.01
+  [9,445.85–9,449.99] ms, and total byte weight from 1,616,627 to 1,660,775
+  bytes; both regressions are clear by non-overlapping ranges.
+- **Verdict:** Worse overall under the stop rule. The targeted virtualization
+  metrics improved clearly, but products LCP and byte weight worsened clearly;
+  stopped before Step 3.
+- **Surprises:** Adding CDK increased the raw main bundle from 348,051 to
+  392,199 bytes. The first e2e run caught `NgOptimizedImage` rejecting a
+  changing `priority` input when virtual-scroll views are recycled. Separate
+  static priority and non-priority image branches fixed it; the final unit,
+  e2e, and production build checks pass.
 
 ## Step 3 — computed filtering (`computed-filter`)
 
