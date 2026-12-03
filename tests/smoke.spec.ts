@@ -191,6 +191,33 @@ test('filters the product catalog', async ({ page }) => {
   expect(consoleErrors).toEqual([]);
 });
 
+test('shows no matches and restores results when the search is cleared', async ({ page }) => {
+  await page.goto('/products');
+  const search = page.getByRole('textbox', { name: 'Search products' });
+  const list = page.getByRole('list', { name: 'Product results' });
+  await expect(page.getByTestId('product-count')).toHaveText('5000 products');
+
+  await search.fill('no-matching-product');
+  await expect(page.getByTestId('product-count')).toHaveText('0 products');
+  await expect(page.getByRole('heading', { name: 'No products found' })).toBeVisible();
+  await expect(list).toHaveCount(0);
+  await expect(page.getByRole('alert')).toHaveCount(0);
+
+  await search.clear();
+  await expect(list.getByRole('heading', { name: 'Product 1', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'No products found' })).toHaveCount(0);
+});
+
+test('announces a failed catalog request instead of showing the no-match state', async ({ page }) => {
+  await page.route('**/fixtures/products.json', route => route.fulfill({ status: 503 }));
+  await page.goto('/products');
+
+  await expect(page.getByRole('alert')).toHaveText('Failed to load products');
+  await expect(page.getByText('Loading...', { exact: true })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'No products found' })).toHaveCount(0);
+  await expect(page.getByRole('list', { name: 'Product results' })).toHaveCount(0);
+});
+
 test('keeps product controls inside the viewport on narrow screens', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto('/products');
