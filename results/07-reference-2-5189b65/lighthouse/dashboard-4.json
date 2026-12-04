@@ -1,0 +1,120 @@
+{
+  "environment": {
+    "gitSha": "5189b65ca7b58cab9a97cb7d7f21c9cd44b58f88",
+    "date": "2026-12-04T10:11:20.371Z",
+    "node": "v24.20.0",
+    "chrome": "151.0.7922.34",
+    "os": "win32 10.0.26300 x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "cpuCount": 20,
+    "availableParallelism": 20,
+    "interactionCpuThrottlingRate": 4
+  },
+  "scenario": "dashboard",
+  "run": 4,
+  "lighthouseVersion": "12.8.2",
+  "fetchTime": "2026-12-04T10:13:32.300Z",
+  "configSettings": {
+    "output": "json",
+    "maxWaitForFcp": 30000,
+    "maxWaitForLoad": 45000,
+    "pauseAfterFcpMs": 1000,
+    "pauseAfterLoadMs": 1000,
+    "networkQuietThresholdMs": 1000,
+    "cpuQuietThresholdMs": 1000,
+    "formFactor": "mobile",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "throttlingMethod": "simulate",
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    },
+    "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+    "auditMode": false,
+    "gatherMode": false,
+    "clearStorageTypes": [
+      "file_systems",
+      "shader_cache",
+      "service_workers",
+      "cache_storage"
+    ],
+    "disableStorageReset": false,
+    "debugNavigation": false,
+    "channel": "node",
+    "usePassiveGathering": false,
+    "disableFullPageScreenshot": false,
+    "skipAboutBlank": false,
+    "blankPage": "about:blank",
+    "ignoreStatusCode": false,
+    "locale": "en-US",
+    "blockedUrlPatterns": null,
+    "additionalTraceCategories": null,
+    "extraHeaders": null,
+    "precomputedLanternData": null,
+    "onlyAudits": null,
+    "onlyCategories": [
+      "performance"
+    ],
+    "skipAudits": null
+  },
+  "performanceScore": 0.84,
+  "lcpElementSelector": "app-dashboard > div.dashboard > div.welcome-section > h1.welcome-title",
+  "runWarnings": [],
+  "audits": {
+    "first-contentful-paint": {
+      "numericValue": 3154.0815000000002,
+      "numericUnit": "millisecond",
+      "score": 0.45
+    },
+    "largest-contentful-paint": {
+      "numericValue": 3562.1222500000003,
+      "numericUnit": "millisecond",
+      "score": 0.62
+    },
+    "speed-index": {
+      "numericValue": 3154.0815000000002,
+      "numericUnit": "millisecond",
+      "score": 0.92
+    },
+    "total-blocking-time": {
+      "numericValue": 56,
+      "numericUnit": "millisecond",
+      "score": 1
+    },
+    "cumulative-layout-shift": {
+      "numericValue": 0,
+      "numericUnit": "unitless",
+      "score": 1
+    },
+    "total-byte-weight": {
+      "numericValue": 460117,
+      "numericUnit": "byte",
+      "score": 1
+    },
+    "dom-size": {
+      "numericValue": 68,
+      "numericUnit": "element",
+      "score": 1
+    },
+    "mainthread-work-breakdown": {
+      "numericValue": 363.6279999999983,
+      "numericUnit": "millisecond",
+      "score": 1
+    },
+    "interactive": {
+      "numericValue": 3562.1222500000003,
+      "numericUnit": "millisecond",
+      "score": 0.92
+    }
+  }
+}
