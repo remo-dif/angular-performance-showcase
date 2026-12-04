@@ -181,6 +181,19 @@ Measure `loadComponent` for secondary routes as a separate intervention
 after Steps 4–6. Compare initial JS bytes and the first visit to each deferred
 route, including the first-page Orders and Analytics navigation scenarios.
 
+## Follow-up — zoneless change detection
+
+Measure zoneless change detection as a separate intervention after the catalog
+steps. Compare consecutive commits that differ only in Angular's change
+detection configuration and the Zone.js runtime polyfill. Use the same
+fixtures, browser, throttling, and scenarios for both runs. Keep Reference
+point 2 as the cumulative comparison.
+
+Verify that catalog loading, filtering, virtual-scroll recycling and keyboard
+focus, order pagination, and Dashboard loading states still update correctly.
+Compare initial JavaScript bytes, Lighthouse LCP and TBT, and Playwright's
+interaction processing, presentation delay, ready-frame time, and blocking.
+
 ## Follow-up — HTTP API and browser network throttling
 
 Establish a separate reference with a controlled HTTP API, the same seeded
