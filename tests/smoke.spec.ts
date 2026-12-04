@@ -344,19 +344,27 @@ test('filters the product catalog', async ({ page }) => {
   expect(consoleErrors).toEqual([]);
 });
 
-test('shows no matches and restores results when the search is cleared', async ({ page }) => {
+test('clears both filters and returns focus to search after no matches', async ({ page }) => {
   await page.goto('/products');
   const search = page.getByRole('textbox', { name: 'Search products' });
+  const category = page.getByRole('combobox', { name: /category/i });
   const list = page.getByRole('list', { name: 'Product results' });
   await expect(page.getByTestId('product-count')).toHaveText('5000 products');
 
+  await category.selectOption('Books');
   await search.fill('no-matching-product');
   await expect(page.getByTestId('product-count')).toHaveText('0 products');
   await expect(page.getByRole('heading', { name: 'No products found' })).toBeVisible();
   await expect(list).toHaveCount(0);
   await expect(page.getByRole('alert')).toHaveCount(0);
 
-  await search.clear();
+  await expect(search).toHaveValue('no-matching-product');
+  await expect(category).toHaveValue('Books');
+  await page.getByRole('button', { name: 'Clear filters' }).press('Enter');
+  await expect(search).toBeFocused();
+  await expect(search).toHaveValue('');
+  await expect(category).toHaveValue('all');
+  await expect(page.getByTestId('product-count')).toHaveText('5000 products');
   await expect(list.getByRole('heading', { name: 'Product 1', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'No products found' })).toHaveCount(0);
 });

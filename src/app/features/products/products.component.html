@@ -13,6 +13,7 @@
     <div class="search-box">
       <span class="search-icon" aria-hidden="true">🔍</span>
       <input
+        #searchField
         id="search-products"
         type="text"
         enterkeyhint="search"
@@ -136,7 +137,11 @@
       <div class="empty-state">
         <div class="empty-icon">🔍</div>
         <h3>No products found</h3>
-        <p>Try adjusting your search or filters</p>
+        @if (isFiltering()) {
+          <button type="button" class="catalog-more" (click)="clearFilters(); searchField.focus()">
+            Clear filters
+          </button>
+        }
       </div>
     }
     @if (!isFiltering() && products.length > 0 && products.length < resultCount && !productService.error()) {

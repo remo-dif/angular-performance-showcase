@@ -70,6 +70,11 @@ export class ProductsComponent {
     this.viewport?.scrollToIndex(0);
   }
 
+  protected clearFilters(): void {
+    this.selectedCategory.set("all");
+    this.updateSearchQuery("");
+  }
+
   protected loadMoreOnScroll(index: number, loadedCount: number): void {
     if (!this.isFiltering() && !this.productService.fullCatalogReady() &&
         !this.productService.error() && index >= Math.max(1, loadedCount - 10)) {
