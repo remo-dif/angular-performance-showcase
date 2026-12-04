@@ -178,6 +178,22 @@ test('shows a navigation status while a lazy route is pending', async ({ page })
   await expect(page.getByText('Opening page...', { exact: true })).toHaveCount(0);
 });
 
+test('focuses the destination heading after keyboard navigation', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/dashboard');
+  const dashboard = page.getByRole('heading', { name: /welcome to performance dashboard/i });
+  await expect(dashboard).toBeVisible();
+  await expect(dashboard).not.toBeFocused();
+  await page.getByRole('link', { name: 'Analytics' }).press('Enter');
+  const analytics = page.getByRole('heading', { name: 'Analytics Dashboard' });
+  await expect(analytics).toBeFocused();
+  await expect(page).toHaveTitle('Analytics | Performance Showcase');
+  await page.goBack();
+  await expect(dashboard).toBeVisible();
+  await page.goForward();
+  await expect(analytics).toBeVisible();
+});
+
 test('collapses and expands the desktop sidebar with mouse and keyboard', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/dashboard');

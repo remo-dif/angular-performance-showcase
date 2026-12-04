@@ -47,8 +47,8 @@
     </header>
 
     <!-- Router Outlet -->
-    <div class="content-wrapper">
-      <router-outlet />
+    <div #routeContent class="content-wrapper">
+      <router-outlet (activate)="focusRouteHeading()" />
     </div>
   </main>
   <div class="route-status" role="status">{{ navigation() ? "Opening page..." : "" }}</div>
