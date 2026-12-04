@@ -14,7 +14,7 @@ import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { CdkVirtualScrollViewport, ScrollingModule } from "@angular/cdk/scrolling";
 import { FormsModule } from "@angular/forms";
 import { animationFrameScheduler, filter, observeOn, Subscription, take } from "rxjs";
-import { Product, ProductService } from "../../core/services/product.service";
+import { ProductService } from "../../core/services/product.service";
 
 @Component({
   selector: "app-products",
@@ -33,6 +33,9 @@ export class ProductsComponent {
   readonly selectedCategory = signal("all");
   protected readonly isFiltering = computed(() => Boolean(this.searchQuery().trim()) ||
     this.selectedCategory() !== "all");
+  protected readonly filteredProducts = computed(() =>
+    this.productService.getFilteredProducts(this.searchQuery(), this.selectedCategory()),
+  );
 
   readonly categories = this.productService.categories;
   readonly productItemSize = signal(this.getProductItemSize());
@@ -47,10 +50,6 @@ export class ProductsComponent {
 
   constructor() {
     afterNextRender(() => this.observeRootFontSize());
-  }
-
-  filteredProducts(): Product[] {
-    return this.productService.getFilteredProducts(this.searchQuery(), this.selectedCategory());
   }
 
   updateSearchQuery(query: string): void {
