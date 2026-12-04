@@ -159,11 +159,34 @@ for the first measurements of this version.
 
 ## Step 5 — OnPush (`onpush`)
 
-- **What changed:** Pending.
+- **What changed:** At `64daa06`, Products opted into `OnPush`. Zone.js
+  remains active, and catalog data, filters, and virtual row size are
+  still driven by the existing signals.
 - **Expected metrics:** Processing time and action-window blocking.
-- **Measured before/after:** Pending.
-- **Verdict:** Pending.
-- **Surprises:** Pending.
+- **Measured before/after:** The [step 5 run](../results/13-onpush-64daa06/summary.md)
+  is compared with [reference-2](../results/07-reference-2-5189b65/summary.md) and
+  the preceding [step 4 run](../results/12-track-by-id-63b93bb/summary.md).
+
+  | Metric | Reference 2 median (min–max) | Step 4 median (min–max) | Step 5 median (min–max) |
+  | --- | ---: | ---: | ---: |
+  | Search input processing (ms) | 14.50 (13.80–17.00) | 13.40 (12.10–16.20) | 13.30 (12.30–15.00) |
+  | Books category keydown processing (ms) | 18.60 (17.80–21.00) | 19.40 (18.00–22.10) | 19.50 (17.70–20.80) |
+  | Three-key search input processing (ms) | 5.10 (3.70–5.90) | 4.90 (4.30–7.30) | 5.30 (4.20–6.40) |
+  | Products Lighthouse LCP (ms) | 3726.83 (3723.20–3739.63) | 3728.37 (3723.61–3778.43) | 3728.91 (3725.01–3730.25) |
+  | Products Lighthouse TBT (ms) | 73.00 (70.00–86.00) | 75.00 (70.00–125.00) | 75.00 (72.00–77.00) |
+
+  Action-window blocking was 0 ms in every repetition of the three filtering
+  scenarios in all three runs. Main bundle size was 416,110 bytes raw and
+  123,057 bytes gzip, 18 raw and 1 gzip bytes below Step 4, and 86 raw and
+  31 gzip bytes above Reference point 2.
+- **Verdict:** No clear timing change in the measured workflows. The timings
+  overlap the preceding step and Reference point 2. The main bundle became
+  slightly smaller relative to Step 4.
+- **Surprises:** The measured filtering actions are handled inside Products,
+  so these results do not isolate skipped checks on unrelated app activity.
+  Typechecks, 9 unit tests, 12 Playwright tests, and the production build
+  passed. The existing Products stylesheet budget warning remains. All 21
+  Lighthouse acquisitions and 75 interaction repetitions completed.
 
 ## Step 6 — search debounce (`debounce`)
 
@@ -240,7 +263,7 @@ that isolate front-end work.
 
 Both runs measured `undefined`. Use `reference-2` as the common reference
 for future optimization steps and retain `reference-2-repeat` as a
-repeatability check. Steps 3–4 are measured. Steps 5–6 remain pending.
+repeatability check. Steps 3–5 are measured. Step 6 remains pending.
 
 ### Commits included since virtualization
 
