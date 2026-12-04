@@ -251,6 +251,17 @@ test('collapses and expands the desktop sidebar with mouse and keyboard', async 
   await expect(sidebar.getByRole('link', { name: 'Orders' })).toBeVisible();
 });
 
+test('shows an empty state for a successful empty Orders response', async ({ page }) => {
+  await page.route('**/fixtures/orders-pages/1.json', route =>
+    route.fulfill({ json: { total: 0, pageCount: 0, orders: [] } }));
+  await page.goto('/orders');
+  await expect(page.getByText('No orders to display.', { exact: true })).toBeVisible();
+  await expect(page.getByText('0 orders', { exact: true })).toBeVisible();
+  await expect(page.getByRole('table', { name: 'Orders', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: 'Orders pagination' })).toHaveCount(0);
+  await expect(page.getByRole('alert')).toHaveCount(0);
+});
+
 test('loads orders one page at a time on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   const fixtureRequests: string[] = [];
