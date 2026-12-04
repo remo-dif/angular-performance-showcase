@@ -19,7 +19,7 @@ import { type Product, ProductService } from "../../core/services/product.servic
 @Component({
   selector: "app-products",
   imports: [FormsModule, NgOptimizedImage, ScrollingModule],
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: "./products.component.html",
   styleUrl: "./products.component.scss",
 })
