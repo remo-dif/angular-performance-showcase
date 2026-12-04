@@ -13,7 +13,7 @@ import {
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { CdkVirtualScrollViewport, ScrollingModule } from "@angular/cdk/scrolling";
 import { FormsModule } from "@angular/forms";
-import { animationFrameScheduler, filter, observeOn, Subscription, take } from "rxjs";
+import { animationFrameScheduler, debounceTime, filter, observeOn, Subject, Subscription, take } from "rxjs";
 import { type Product, ProductService } from "../../core/services/product.service";
 
 @Component({
@@ -27,8 +27,10 @@ export class ProductsComponent {
   readonly productService = inject(ProductService);
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly searchChanges = new Subject<string>();
 
   // State management with signals
+  protected readonly searchInput = signal("");
   readonly searchQuery = signal("");
   readonly selectedCategory = signal("all");
   protected readonly isFiltering = computed(() => Boolean(this.searchQuery().trim()) ||
@@ -49,6 +51,10 @@ export class ProductsComponent {
   private pendingFocus?: Subscription;
 
   constructor() {
+    this.searchChanges.pipe(
+      debounceTime(150),
+      takeUntilDestroyed(this.destroyRef),
+    ).subscribe(query => this.applySearchQuery(query));
     afterNextRender(() => this.observeRootFontSize());
   }
 
@@ -57,10 +63,8 @@ export class ProductsComponent {
   }
 
   updateSearchQuery(query: string): void {
-    this.pendingFocus?.unsubscribe();
-    this.searchQuery.set(query);
-    if (this.isFiltering()) this.productService.loadFullCatalog();
-    this.viewport?.scrollToIndex(0);
+    this.searchInput.set(query);
+    this.searchChanges.next(query);
   }
 
   updateCategory(category: string): void {
@@ -108,6 +112,13 @@ export class ProductsComponent {
         ?.focus();
     });
     viewport.scrollToIndex(nextIndex);
+  }
+
+  private applySearchQuery(query: string): void {
+    this.pendingFocus?.unsubscribe();
+    this.searchQuery.set(query);
+    if (this.isFiltering()) this.productService.loadFullCatalog();
+    this.viewport?.scrollToIndex(0);
   }
 
   private getProductItemSize(): number {
