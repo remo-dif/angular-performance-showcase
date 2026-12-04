@@ -128,12 +128,34 @@ for the first measurements of this version.
 
 ## Step 4 — track by ID (`track-by-id`)
 
-- **What changed:** Pending.
+- **What changed:** At `63b93bb`, `cdkVirtualFor` uses each product's stable
+  ID as its tracking key. The key stays the same when the API service replaces
+  preview objects with their counterparts from the full fixture.
 - **Expected metrics:** Search and category processing and presentation time
   when the visible rows change identity.
-- **Measured before/after:** Pending.
-- **Verdict:** Pending.
-- **Surprises:** Pending.
+- **Measured before/after:** The [step 4 run](../results/12-track-by-id-63b93bb/summary.md)
+  is compared with [reference-2](../results/07-reference-2-5189b65/summary.md) and
+  the preceding [step 3 run](../results/11-computed-filter-8ba9775/summary.md).
+
+  | Metric | Reference 2 median (min–max) | Step 3 median (min–max) | Step 4 median (min–max) |
+  | --- | ---: | ---: | ---: |
+  | Search input processing (ms) | 14.50 (13.80–17.00) | 12.60 (11.90–17.90) | 13.40 (12.10–16.20) |
+  | Search input presentation delay (ms) | 16.80 (15.30–25.20) | 18.20 (10.40–29.10) | 17.50 (16.30–23.70) |
+  | Books category keydown processing (ms) | 18.60 (17.80–21.00) | 18.00 (16.20–24.60) | 19.40 (18.00–22.10) |
+  | Books category keydown presentation delay (ms) | 11.10 (4.40–20.20) | 11.80 (5.90–19.60) | 11.30 (5.00–19.10) |
+  | Products Lighthouse LCP (ms) | 3726.83 (3723.20–3739.63) | 3734.36 (3728.30–3742.32) | 3728.37 (3723.61–3778.43) |
+  | Products Lighthouse TBT (ms) | 73.00 (70.00–86.00) | 78.00 (73.00–86.00) | 75.00 (70.00–125.00) |
+
+  Main bundle size was 416,128 bytes raw and 123,058 bytes gzip. This is
+  100 raw and 31 gzip bytes above Step 3, and 104 raw and 32 gzip bytes above
+  Reference point 2.
+- **Verdict:** Processing, presentation, LCP, and TBT ranges overlap both
+  references. The only clear change among these guardrails is the increase in
+  byte weight. Paused before Step 5.
+- **Surprises:** The benchmark loads the full catalog before timing each
+  interaction, so these results do not cover the preview-to-full replacement.
+  Products TBT reached 125 ms in one acquisition. Its cause is unverified.
+  All 21 Lighthouse acquisitions and 75 interaction repetitions completed.
 
 ## Step 5 — OnPush (`onpush`)
 
@@ -158,6 +180,14 @@ for the first measurements of this version.
 Measure `loadComponent` for secondary routes as a separate intervention
 after Steps 4–6. Compare initial JS bytes and the first visit to each deferred
 route, including the first-page Orders and Analytics navigation scenarios.
+
+## Follow-up — HTTP API and browser network throttling
+
+Establish a separate reference with a controlled HTTP API, the same seeded
+dataset, and a fixed browser network profile. Record API response latency and
+payload alongside browser rendering and interaction metrics. Capture CPU and
+network settings with each run. Keep the fixture reference for comparisons
+that isolate front-end work.
 
 ## Post-measurement review fixes
 
@@ -197,7 +227,7 @@ route, including the first-page Orders and Analytics navigation scenarios.
 
 Both runs measured `undefined`. Use `reference-2` as the common reference
 for future optimization steps and retain `reference-2-repeat` as a
-repeatability check. Step 3 is measured. Steps 4–6 remain pending.
+repeatability check. Steps 3–4 are measured. Steps 5–6 remain pending.
 
 ### Commits included since virtualization
 
