@@ -314,7 +314,7 @@ that isolate front-end work.
 
 ## Reference point 2
 
-Both runs measured `undefined`. Use `reference-2` as the common reference
+Both runs measured `5189b65ca7b58cab9a97cb7d7f21c9cd44b58f88`. Use `reference-2` as the common reference
 for future optimization steps and retain `reference-2-repeat` as a
 repeatability check. Steps 3–6 are measured. Step 6 uses a dedicated paired
 baseline for the changed search readiness rule.
@@ -440,8 +440,8 @@ have identical chunk hashes and sizes. Actual network transfer depends on server
 
 ### Environment and repeatability
 
-- Windows `undefined`, undefined, undefined logical CPUs (undefined available), Node `undefined`, Chromium `undefined`.
-- The first run started at `undefined` and the repeat at `2026-12-04T10:15:58.891Z`.
+- Windows `win32 10.0.26300 x64`, 13th Gen Intel(R) Core(TM) i7-13650HX, 20 logical CPUs (20 available), Node `v24.20.0`, Chromium `151.0.7922.34`.
+- The first run started at `2026-12-04T10:11:20.371Z` and the repeat at `2026-12-04T10:15:58.891Z`.
 - Before each run the computer was on AC power, browsers were closed, and no
   build or active Windows Update worker was found. The five one-second Windows
   CPU samples were 0.00–14.47% before the first run (median 1.93%, one 14.47%
