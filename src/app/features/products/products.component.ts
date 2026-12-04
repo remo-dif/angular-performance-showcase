@@ -14,7 +14,7 @@ import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { CdkVirtualScrollViewport, ScrollingModule } from "@angular/cdk/scrolling";
 import { FormsModule } from "@angular/forms";
 import { animationFrameScheduler, filter, observeOn, Subscription, take } from "rxjs";
-import { ProductService } from "../../core/services/product.service";
+import { type Product, ProductService } from "../../core/services/product.service";
 
 @Component({
   selector: "app-products",
@@ -50,6 +50,10 @@ export class ProductsComponent {
 
   constructor() {
     afterNextRender(() => this.observeRootFontSize());
+  }
+
+  protected trackProductById(_index: number, product: Product): string {
+    return product.id;
   }
 
   updateSearchQuery(query: string): void {

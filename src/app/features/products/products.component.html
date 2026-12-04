@@ -59,7 +59,7 @@
       >
         <div
           class="product-list-item"
-          *cdkVirtualFor="let product of products; let index = index"
+          *cdkVirtualFor="let product of products; trackBy: trackProductById; let index = index"
           [style.--product-item-size]="productItemSize() + 'px'"
           [attr.data-product-index]="index"
           role="listitem"
