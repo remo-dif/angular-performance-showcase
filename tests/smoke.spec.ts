@@ -155,6 +155,36 @@ test('loads the dashboard and feature routes', async ({ page }) => {
   expect(consoleErrors).toEqual([]);
 });
 
+test('shows loading during a dashboard retry and recovers after failure', async ({ page }) => {
+  let releaseRetry!: () => void;
+  const held = new Promise<void>(resolve => { releaseRetry = resolve; });
+  let requests = 0;
+  await page.route('**/fixtures/dashboard-summary.json', async route => {
+    requests++;
+    if (requests === 2) await held;
+    if (requests < 3) await route.fulfill({ status: 503 });
+    else await route.continue();
+  });
+  try {
+    await page.goto('/dashboard');
+    const alert = page.getByRole('alert');
+    const retry = page.getByRole('button', { name: 'Retry' });
+    await expect(alert).toHaveText('Could not load the dashboard summary.');
+    await retry.click();
+    await expect(page.getByText('Loading dashboard summary...', { exact: true })).toBeVisible();
+    await expect(alert).toHaveCount(0);
+    await expect(retry).toHaveCount(0);
+    releaseRetry();
+    await expect(alert).toHaveText('Could not load the dashboard summary.');
+    await retry.click();
+    await expect(page.getByText('20,000', { exact: true })).toBeVisible();
+    await expect(alert).toHaveCount(0);
+    expect(requests).toBe(3);
+  } finally {
+    releaseRetry();
+  }
+});
+
 test('shows a navigation status while a lazy route is pending', async ({ page }) => {
   await page.goto('/dashboard');
   await expect(page.getByText('20,000', { exact: true })).toBeVisible();
