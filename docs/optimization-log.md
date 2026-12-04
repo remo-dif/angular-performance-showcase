@@ -97,12 +97,34 @@ for the first measurements of this version.
 
 ## Step 3 — computed filtering (`computed-filter`)
 
-- **What changed:** Pending.
+- **What changed:** At `8ba9775`, Products computes and caches the filtered
+  list from the query, category, and catalog signals. The template and
+  keyboard navigation read the same result.
 - **Expected metrics:** Search and category processing time and long-task
   blocking.
-- **Measured before/after:** Pending.
-- **Verdict:** Pending.
-- **Surprises:** Pending.
+- **Measured before/after:** Compared the [step 3 run](../results/11-computed-filter-8ba9775/summary.md)
+  with [reference-2](../results/07-reference-2-5189b65/summary.md).
+
+  | Metric | Reference 2 median (min–max) | Step 3 median (min–max) |
+  | --- | ---: | ---: |
+  | Search input processing (ms) | 14.50 (13.80–17.00) | 12.60 (11.90–17.90) |
+  | Books category keydown processing (ms) | 18.60 (17.80–21.00) | 18.00 (16.20–24.60) |
+  | Three-key search input processing (ms) | 5.10 (3.70–5.90) | 5.20 (4.50–6.40) |
+  | Products Lighthouse LCP (ms) | 3726.83 (3723.20–3739.63) | 3734.36 (3728.30–3742.32) |
+  | Products Lighthouse TBT (ms) | 73.00 (70.00–86.00) | 78.00 (73.00–86.00) |
+
+  Action-window blocking was 0 ms in every repetition of the three filtering
+  scenarios in both runs. The main bundle grew from 416,024 to 416,028 raw
+  bytes and from 123,026 to 123,027 gzip bytes.
+- **Verdict:** The processing and Products loading ranges overlap. The run
+  did not demonstrate a performance gain. Paused before Step 4 because the
+  bundle grew and the Analytics timing shift was not reproduced against both
+  references.
+- **Surprises:** Analytics LCP reached 9569.12 (9567.29–9582.58) ms. Its range
+  is above the first reference's 9560.77 (9558.70–9565.44) ms but overlaps
+  the [repeat](../results/08-reference-2-repeat-5189b65/summary.md) at
+  9561.05 (9557.77–9570.59) ms. The cause was not verified. All 21 Lighthouse
+  acquisitions and 75 interaction repetitions completed without failures.
 
 ## Step 4 — track by ID (`track-by-id`)
 
@@ -130,6 +152,12 @@ for the first measurements of this version.
 - **Measured before/after:** Pending.
 - **Verdict:** Pending.
 - **Surprises:** Pending.
+
+## Follow-up — route lazy loading
+
+Measure `loadComponent` for secondary routes as a separate intervention
+after Steps 4–6. Compare initial JS bytes and the first visit to each deferred
+route, including the first-page Orders and Analytics navigation scenarios.
 
 ## Post-measurement review fixes
 
@@ -169,7 +197,7 @@ for the first measurements of this version.
 
 Both runs measured `undefined`. Use `reference-2` as the common reference
 for future optimization steps and retain `reference-2-repeat` as a
-repeatability check. Steps 3–6 remain pending.
+repeatability check. Step 3 is measured. Steps 4–6 remain pending.
 
 ### Commits included since virtualization
 
