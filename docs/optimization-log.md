@@ -190,13 +190,39 @@ for the first measurements of this version.
 
 ## Step 6 — search debounce (`debounce`)
 
-- **What changed:** Pending.
+- **What changed:** At `4520ecb` the benchmark began waiting for the applied
+  search query as well as the input value and result count. The query `cat`
+  matches all 5,000 products, so the count can stay unchanged. At `a8af5df`
+  the search input stayed immediate and the query was applied after 150 ms
+  without typing. Category changes remained immediate.
 - **Expected metrics:** Three-key processing and blocking; debounce may add
   time to final readiness. The single-key ready-frame may get longer because of
   the debounce delay; this is not tuned away.
-- **Measured before/after:** Pending.
-- **Verdict:** Pending.
-- **Surprises:** Pending.
+- **Measured before/after:** The [instrumented baseline](../results/14-debounce-baseline-4520ecb/summary.md)
+  and the [debounce experiment](../results/15-debounce-a8af5df/summary.md)
+  use the same readiness rule. Earlier references use a different end
+  condition for search, so the paired runs below isolate this change.
+
+  | Metric | Baseline median (min–max) | Debounce median (min–max) |
+  | --- | ---: | ---: |
+  | Search ready frame (ms) | 35.00 (30.60–37.00) | 190.90 (185.80–200.00) |
+  | Three-key search ready frame (ms) | 141.30 (136.20–149.50) | 288.60 (279.10–292.40) |
+  | Search input processing (ms) | 13.80 (11.40–15.40) | 2.40 (2.10–2.80) |
+  | Three-key search input processing (ms) | 5.10 (4.30–6.50) | 1.70 (1.20–2.80) |
+  | Products Lighthouse LCP (ms) | 3725.85 (3722.21–3728.40) | 3727.37 (3722.23–3730.64) |
+  | Products Lighthouse TBT (ms) | 72.00 (69.00–75.00) | 74.00 (69.00–78.00) |
+
+  Search and three-key action-window blocking stayed at 0 ms in every
+  repetition. Main bundle weight increased by 541 raw bytes and 145 gzip bytes.
+- **Verdict:** The event handler finished sooner and the results appeared later.
+  The ready-frame medians increased by 155.90 ms for one key and 147.30 ms
+  for three keys, with disjoint ranges. Commit `0fce391` restored immediate
+  search and retained the improved readiness check.
+- **Surprises:** The single-key `input` processing statistic uses 7 Event Timing
+  observations with debounce and 15 in the baseline. The threshold excludes
+  short events. Both runs completed all 21 Lighthouse acquisitions and 75
+  interaction repetitions. Typechecks, 9 unit tests, 12 Playwright tests,
+  and the production build passed for the experiment.
 
 ## Follow-up — route lazy loading
 
@@ -263,7 +289,8 @@ that isolate front-end work.
 
 Both runs measured `undefined`. Use `reference-2` as the common reference
 for future optimization steps and retain `reference-2-repeat` as a
-repeatability check. Steps 3–5 are measured. Step 6 remains pending.
+repeatability check. Steps 3–6 are measured. Step 6 uses a dedicated paired
+baseline for the changed search readiness rule.
 
 ### Commits included since virtualization
 

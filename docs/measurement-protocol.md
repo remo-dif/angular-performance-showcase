@@ -37,6 +37,10 @@ five actions are typing `1`, typing `cat` as three key presses spaced
 by at least 50 ms, selecting Books by keyboard, navigating to the Analytics
 heading, and navigating until the first Orders page renders. Search counts
 and the first-page row count are asserted against the generated fixtures.
+Starting with the debounce baseline, search readiness also checks the applied
+query via `data-applied-query` on the count element. The input value can update
+before the filter runs, and the expected count can match the pre-search count.
+Use runs with the same readiness rule to compare search ready-frame timing.
 The `orders-first-page` scenario has a different endpoint from the historical
 `orders` scenario, which waited for the full table. Treat them as separate metrics.
 
