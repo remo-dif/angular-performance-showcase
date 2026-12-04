@@ -8,11 +8,10 @@ under comparable conditions. This is a lab comparison, not field INP.
 ## Dashboard measurement boundary
 
 The earlier Dashboard Lighthouse runs measured a lightweight shell control.
-The new Dashboard fetches a generated summary with catalog and order totals,
-top categories by product count, synthetic order statuses, and revenue for
-delivered orders. The page now has a different request and render path, so its
-Lighthouse results need a new baseline. No performance measurement has been
-recorded for the new Dashboard.
+The current Dashboard fetches a generated summary with product and order
+counts, top categories by product count, and total and average order value.
+Its request and render path changed. See [Reference point 2](#reference-point-2)
+for the first measurements of this version.
 
 ## Step 0 — measurement tooling
 
@@ -152,9 +151,8 @@ recorded for the new Dashboard.
   visible result rows match the filter. No benchmark scenario, readiness
   condition, or measurement was changed or rerun here.
 - **Validation:** `pnpm test --watch=false`, `pnpm e2e`, and `pnpm build:prod`
-  pass. These fixes have not been performance-measured. Previously recorded
-  Step 1 and Step 2 results describe their original measured code commits only;
-  do not treat them as measurements of the review-fixed worktree.
+  pass. The fixes were measured cumulatively at Reference point 2. The recorded
+  Step 1 and Step 2 results describe their original measured code commits.
 
 ## Changes after the recorded runs
 
@@ -163,7 +161,179 @@ recorded for the new Dashboard.
   `orders` scenario waited for the full table. Report them as separate
   scenarios with different readiness conditions.
 - **Products (`f7e796a`):** The route starts with a 50-product preview and loads
-  the full catalog when needed. A new measurement is needed for this loading
-  path.
+  the full catalog when needed. Reference point 2 measures this loading path.
 - **Dashboard:** The lightweight dashboard was a shell control. The 42 DOM
   elements in the virtualization run describe that control page.
+
+## Reference point 2
+
+Both runs measured `undefined`. Use `reference-2` as the common reference
+for future optimization steps and retain `reference-2-repeat` as a
+repeatability check. Steps 3–6 remain pending.
+
+### Commits included since virtualization
+
+- `4759061` — Archived the virtualization measurement.
+- `9af92b4` — Fixed product row sizing, keyboard focus, and image review findings.
+- `866b603` — Improved accessible row sizing, focus, and image checks.
+- `aca5a43` — Fixed virtual-scroll keyboard behavior and row sizing.
+- `0d02b3b` — Adjusted row sizing when the root font size changes.
+- `bd2fcbd` — Added catalog search and error-handling tests.
+- `e3e246e` — Changed Orders to load 50 rows per request and updated benchmark readiness.
+- `f7e796a` — Changed Products to start with a 50-product preview and load the full catalog on demand.
+- `dd27aea` — Added fixture-derived Dashboard content.
+- `b80c83f` — Improved accessibility and responsive layouts across the app, Products, and Orders.
+- `6b8e110` — Updated the responsive sidebar and its accessible expansion control.
+- `5189b65` — Replaced assumed order statuses and delivered revenue with fixture-derived total and average order value.
+
+These are cumulative measurements. The effects of individual commits require
+isolated runs. The cause of the earlier LCP increase after virtualization
+remains unverified.
+
+### Sources and comparability
+
+Each cell is the median (observed min–max), transcribed from the committed
+summaries. Lighthouse timings are in milliseconds, byte weight is in bytes,
+DOM size is an element count, and CLS is unitless. The sources are
+[idle baseline](../results/04-baseline-rebench-idle-4c9c7bc/summary.md),
+[virtualization](../results/06-virtualization-99a0f8d/summary.md),
+[reference-2](../results/07-reference-2-5189b65/summary.md), and
+[reference-2-repeat](../results/08-reference-2-repeat-5189b65/summary.md).
+The idle rebench provides the historical reference with the visible-image
+readiness adjustment.
+
+- **NOT COMPARABLE · Dashboard Lighthouse.** The current page requests and renders
+  catalog and order metrics. The historical route rendered a shell control.
+- **NOT COMPARABLE · Products Lighthouse.** The current cold load fetches a
+  50-product preview. The historical cold load fetched the full catalog.
+- **NOT COMPARABLE · Historical Playwright comparisons.** Every current scenario
+  opens the preview and explicitly loads the full catalog before timing. The
+  historical scenarios started with the full catalog already requested. Search,
+  three-key search, category, and navigation retain their action endpoints; their
+  pre-action preparation differs. The current Orders scenario also waits for
+  50 rows instead of the full table. Its historical columns show `orders`.
+- **Analytics Lighthouse.** The route and its data flow are comparable as an
+  aggregate snapshot. Shared code and shell rendering changed between revisions.
+
+### Lighthouse
+
+| Scenario | Metric | Idle baseline | Virtualization | Reference 2 | Repeat |
+| --- | --- | ---: | ---: | ---: | ---: |
+| dashboard | Lighthouse performance (0-100) | 90.00 (90.00–90.00) | 87.00 (87.00–87.00) | 84.00 (84.00–84.00) | 84.00 (84.00–84.00) |
+| dashboard | first-contentful-paint | 2852.57 (2851.97–2853.06) | 3152.11 (3152.03–3153.20) | 3152.87 (3152.31–3162.14) | 3152.17 (3151.96–3152.97) |
+| dashboard | largest-contentful-paint | 3002.57 (3001.97–3003.06) | 3152.11 (3152.03–3153.20) | 3561.47 (3558.33–3578.20) | 3560.44 (3557.26–3564.13) |
+| dashboard | speed-index | 2852.57 (2851.97–2853.06) | 3152.11 (3152.03–3153.20) | 3152.87 (3152.31–3162.14) | 3152.17 (3151.96–3152.97) |
+| dashboard | total-blocking-time | 22.50 (22.50–26.50) | 53.00 (46.00–60.00) | 57.00 (54.00–60.00) | 56.00 (54.00–61.00) |
+| dashboard | cumulative-layout-shift | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+| dashboard | total-byte-weight | 385708.00 (385708.00–385708.00) | 435724.00 (435724.00–435724.00) | 460117.00 (460117.00–460117.00) | 460117.00 (460117.00–460117.00) |
+| dashboard | dom-size | 42.00 (42.00–42.00) | 42.00 (42.00–42.00) | 68.00 (68.00–68.00) | 68.00 (68.00–68.00) |
+| dashboard | mainthread-work-breakdown | 365.97 (350.40–369.80) | 366.94 (354.38–378.25) | 364.69 (362.12–366.57) | 360.15 (358.93–372.64) |
+| dashboard | interactive | 3055.23 (3054.67–3059.22) | 3255.08 (3249.05–3262.11) | 3561.47 (3558.33–3578.20) | 3560.44 (3557.26–3564.13) |
+| products | Lighthouse performance (0-100) | 60.00 (59.00–61.00) | 68.00 (68.00–68.00) | 83.00 (82.00–83.00) | 83.00 (83.00–83.00) |
+| products | first-contentful-paint | 2852.73 (2852.33–2853.57) | 3152.07 (3151.94–3297.09) | 3152.42 (3151.95–3283.73) | 3152.13 (3151.74–3152.65) |
+| products | largest-contentful-paint | 23327.31 (23324.28–23333.76) | 9449.01 (9445.85–9449.99) | 3726.83 (3723.20–3739.63) | 3726.73 (3722.61–3730.97) |
+| products | speed-index | 3369.85 (3336.07–3448.25) | 3152.07 (3151.94–3297.09) | 3152.42 (3151.95–3283.73) | 3152.13 (3151.74–3152.65) |
+| products | total-blocking-time | 392.00 (380.00–428.50) | 96.00 (93.00–97.00) | 73.00 (70.00–86.00) | 73.00 (70.00–77.00) |
+| products | cumulative-layout-shift | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+| products | total-byte-weight | 12966564.00 (12966564.00–12966564.00) | 1660775.00 (1660775.00–1660775.00) | 485814.00 (485814.00–485814.00) | 485814.00 (485814.00–485814.00) |
+| products | dom-size | 75054.00 (75054.00–75054.00) | 147.00 (147.00–147.00) | 152.00 (152.00–152.00) | 152.00 (152.00–152.00) |
+| products | mainthread-work-breakdown | 2779.29 (2761.90–3059.00) | 571.32 (561.96–586.47) | 495.51 (485.86–518.24) | 497.81 (483.29–526.81) |
+| products | interactive | 24955.18 (24952.40–24961.26) | 9449.01 (9445.85–9449.99) | 3726.83 (3723.20–3739.63) | 3726.73 (3722.61–3730.97) |
+| analytics | Lighthouse performance (0-100) | 70.00 (70.00–70.00) | 69.00 (68.00–69.00) | 69.00 (69.00–69.00) | 69.00 (68.00–69.00) |
+| analytics | first-contentful-paint | 2852.47 (2851.89–2853.02) | 3152.01 (3151.59–3152.64) | 3152.23 (3151.63–3152.72) | 3152.70 (3151.77–3153.73) |
+| analytics | largest-contentful-paint | 9265.11 (9260.71–9268.80) | 9411.43 (9409.22–9418.67) | 9560.77 (9558.70–9565.44) | 9561.05 (9557.77–9570.59) |
+| analytics | speed-index | 2852.47 (2851.89–2853.02) | 3152.01 (3151.59–3152.64) | 3152.23 (3151.63–3152.72) | 3152.70 (3151.77–3153.73) |
+| analytics | total-blocking-time | 62.00 (57.00–65.00) | 59.00 (56.00–66.00) | 57.00 (55.00–63.00) | 57.00 (55.00–65.00) |
+| analytics | cumulative-layout-shift | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+| analytics | total-byte-weight | 1640573.00 (1640573.00–1640573.00) | 1690589.00 (1690589.00–1690589.00) | 1714480.00 (1714480.00–1714480.00) | 1714480.00 (1714480.00–1714480.00) |
+| analytics | dom-size | 41.00 (41.00–41.00) | 41.00 (41.00–41.00) | 38.00 (38.00–38.00) | 38.00 (38.00–38.00) |
+| analytics | mainthread-work-breakdown | 430.65 (425.26–440.75) | 427.00 (422.46–436.88) | 394.60 (385.61–398.97) | 396.56 (382.42–402.70) |
+| analytics | interactive | 9265.11 (9260.71–9268.80) | 9411.43 (9409.22–9418.67) | 9560.77 (9558.70–9565.44) | 9561.05 (9557.77–9570.59) |
+
+### Playwright interactions
+
+| Scenario | Metric | Idle baseline | Virtualization | Reference 2 | Repeat |
+| --- | --- | ---: | ---: | ---: | ---: |
+| search | Benchmark target to ready frame (ms) | 985.40 (699.10–1747.70) | 34.00 (28.10–39.80) | 35.30 (29.10–38.90) | 35.20 (29.90–42.10) |
+| search | Slowest observed interaction (ms) | 944.00 (688.00–1720.00) | 32.00 (32.00–40.00) | 40.00 (32.00–40.00) | 40.00 (32.00–40.00) |
+| search | Action-window blocking (ms) | 853.00 (596.00–1624.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+| search | Long task count | 2.00 (2.00–2.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+| search-three-keys | Benchmark target to ready frame (ms) | 190.70 (174.70–299.50) | 138.40 (131.60–143.70) | 137.20 (131.30–144.80) | 138.70 (128.90–148.10) |
+| search-three-keys | Slowest observed interaction (ms) | 48.00 (40.00–64.00) | 16.00 (16.00–16.00) | 16.00 (16.00–24.00) | 16.00 (16.00–24.00) |
+| search-three-keys | Action-window blocking (ms) | 0.00 (0.00–65.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+| search-three-keys | Long task count | 0.00 (0.00–1.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+| category | Benchmark target to ready frame (ms) | 532.20 (441.50–648.60) | 29.70 (24.20–34.40) | 25.90 (24.30–30.80) | 26.60 (24.60–30.60) |
+| category | Slowest observed interaction (ms) | 528.00 (448.00–616.00) | 32.00 (24.00–32.00) | 32.00 (24.00–40.00) | 32.00 (24.00–40.00) |
+| category | Action-window blocking (ms) | 426.00 (339.00–527.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+| category | Long task count | 2.00 (2.00–2.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+| navigation | Benchmark target to ready frame (ms) | 330.90 (292.40–438.40) | 41.70 (39.30–89.90) | 38.10 (36.20–39.20) | 38.90 (37.00–43.70) |
+| navigation | Slowest observed interaction (ms) | 336.00 (296.00–448.00) | 48.00 (40.00–96.00) | 48.00 (48.00–48.00) | 48.00 (48.00–56.00) |
+| navigation | Action-window blocking (ms) | 261.00 (217.00–337.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+| navigation | Long task count | 1.00 (1.00–1.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+| orders-first-page | Benchmark target to ready frame (ms) | 4333.60 (2824.90–5451.80) | 2767.50 (2532.30–3060.60) | 84.50 (80.70–93.60) | 86.50 (82.90–90.70) |
+| orders-first-page | Slowest observed interaction (ms) | 408.00 (264.00–608.00) | 56.00 (48.00–56.00) | 56.00 (48.00–56.00) | 56.00 (48.00–56.00) |
+| orders-first-page | Action-window blocking (ms) | 4085.00 (2655.00–4884.00) | 2467.00 (2365.00–2661.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+| orders-first-page | Long task count | 4.00 (4.00–5.00) | 3.00 (2.00–3.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+
+### Initial bundle
+
+| Chunk | Raw bytes | Transfer proxy (gzip, bytes) |
+| --- | ---: | ---: |
+| chunk-2VMXMS7J.js | 661 | 370 |
+| main-QIFVSPOQ.js | 416024 | 123026 |
+| polyfills-7R4CRVNH.js | 34585 | 12463 |
+| styles-N6NY6IZS.css | 3516 | 1331 |
+| **Total** | 454786 | 137190 |
+
+Transfer is represented by gzip level-9 bytes, calculated from the initial
+JS/CSS linked by the built index. The [first bundle file](../results/07-reference-2-5189b65/bundle.json)
+and [repeat bundle file](../results/08-reference-2-repeat-5189b65/bundle.json)
+have identical chunk hashes and sizes. Actual network transfer depends on server encoding.
+
+### Environment and repeatability
+
+- Windows `undefined`, undefined, undefined logical CPUs (undefined available), Node `undefined`, Chromium `undefined`.
+- The first run started at `undefined` and the repeat at `2026-12-04T10:15:58.891Z`.
+- Before each run the computer was on AC power, browsers were closed, and no
+  build or active Windows Update worker was found. The five one-second Windows
+  CPU samples were 0.00–14.47% before the first run (median 1.93%, one 14.47%
+  sample) and 0.00–5.26% before the repeat (median 2.29%).
+- Each run completed all 7 Lighthouse acquisitions per route and all 15
+  Playwright repetitions per scenario. Playwright used 4× CDP CPU throttling
+  over loopback. The archived Lighthouse results record these settings.
+
+```json
+{
+  "lighthouseVersion": "12.8.2",
+  "formFactor": "mobile",
+  "screenEmulation": {
+    "mobile": true,
+    "width": 412,
+    "height": 823,
+    "deviceScaleFactor": 1.75,
+    "disabled": false
+  },
+  "throttlingMethod": "simulate",
+  "throttling": {
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "requestLatencyMs": 562.5,
+    "downloadThroughputKbps": 1474.5600000000002,
+    "uploadThroughputKbps": 675,
+    "cpuSlowdownMultiplier": 4
+  },
+  "disableStorageReset": false
+}
+```
+
+All ranges overlap between the two runs for the metrics above. The following
+Dashboard medians fall outside the other run's range in one direction, even
+though the ranges overlap.
+
+- dashboard `first-contentful-paint` (ms): 3152.87 (3152.31–3162.14) vs 3152.17 (3151.96–3152.97).
+- dashboard `speed-index` (ms): 3152.87 (3152.31–3162.14) vs 3152.17 (3151.96–3152.97).
+- dashboard `mainthread-work-breakdown` (ms): 364.69 (362.12–366.57) vs 360.15 (358.93–372.64).
+
+Both runs are retained. The differences are consistent with run-to-run
+variation on the same build. The samples do not establish a specific cause
+or an isolated outlier.
