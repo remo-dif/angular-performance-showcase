@@ -271,6 +271,18 @@
   padding: var(--space-xl);
 }
 
+.route-status:not(:empty) {
+  position: fixed;
+  inset-inline-end: var(--space-md);
+  inset-block-end: var(--space-md);
+  z-index: 120;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-bg-elevated);
+  border-radius: var(--border-radius-md);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
 // Responsive Design
 @media (max-width: 1024px) {
   .sidebar {

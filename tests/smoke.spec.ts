@@ -155,6 +155,29 @@ test('loads the dashboard and feature routes', async ({ page }) => {
   expect(consoleErrors).toEqual([]);
 });
 
+test('shows a navigation status while a lazy route is pending', async ({ page }) => {
+  await page.goto('/dashboard');
+  await expect(page.getByText('20,000', { exact: true })).toBeVisible();
+  const heading = page.getByRole('heading', { name: /welcome to performance dashboard/i });
+  const position = await heading.boundingBox();
+  let releaseScript!: () => void;
+  const held = new Promise<void>(resolve => { releaseScript = resolve; });
+  await page.route('**/*', async route => {
+    if (route.request().resourceType() === 'script') await held;
+    await route.continue();
+  });
+  try {
+    await page.getByRole('link', { name: 'Analytics' }).click();
+    const status = page.getByRole('status').filter({ hasText: 'Opening page...' });
+    await expect(status).toBeVisible();
+    expect(await heading.boundingBox()).toEqual(position);
+  } finally {
+    releaseScript();
+  }
+  await expect(page.getByRole('heading', { name: 'Analytics Dashboard' })).toBeVisible();
+  await expect(page.getByText('Opening page...', { exact: true })).toHaveCount(0);
+});
+
 test('collapses and expands the desktop sidebar with mouse and keyboard', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/dashboard');

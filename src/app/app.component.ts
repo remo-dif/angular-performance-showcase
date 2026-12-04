@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, signal } from "@angular/core";
-import { RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
+import { ChangeDetectionStrategy, Component, inject, signal } from "@angular/core";
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
 
 interface NavItem {
   path: string;
@@ -15,6 +15,7 @@ interface NavItem {
   styleUrl: "./app.component.scss",
 })
 export class AppComponent {
+  protected readonly navigation = inject(Router).currentNavigation;
   readonly sidebarCollapsed = signal(false);
 
   readonly navItems: readonly NavItem[] = [
