@@ -31,6 +31,7 @@ async function observeAction(page: Page, scenario: Scenario, readiness: Readines
         const element = document.querySelector(ready);
         if (rows !== undefined) return (element as HTMLTableSectionElement | null)?.rows.length === rows;
         if (query !== undefined && (document.querySelector(target) as HTMLInputElement).value !== query) return false;
+        if (query !== undefined && element?.getAttribute('data-applied-query') !== query) return false;
         return element?.textContent?.trim() === text;
       };
       const checkFrame = () => {

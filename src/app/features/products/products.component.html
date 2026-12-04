@@ -40,7 +40,9 @@
     </div>
 
     <div class="stats">
-      <span class="stat-badge" data-testid="product-count">{{ resultCount }} products</span>
+      <span class="stat-badge" data-testid="product-count" [attr.data-applied-query]="searchQuery()">
+        {{ resultCount }} products
+      </span>
       @if (productService.loading()) {
         <span class="stat-badge" role="status">Loading...</span>
       }
