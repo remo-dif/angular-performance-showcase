@@ -79,7 +79,8 @@ test('loads the dashboard and feature routes', async ({ page }) => {
   await expect(page.getByText('5,000', { exact: true })).toBeVisible();
   await expect(page.getByText('20,000', { exact: true })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Top product categories' })).toContainText('Books');
-  await expect(page.getByRole('region', { name: 'Order statuses' })).toContainText('14,000 orders');
+  await expect(page.getByText('$30,007,715', { exact: true })).toBeVisible();
+  await expect(page.getByText('$1,500.39', { exact: true })).toBeVisible();
 
   await page.getByRole('link', { name: /products/i }).click();
   await expect(page.getByRole('heading', { name: /product catalog/i })).toBeVisible();

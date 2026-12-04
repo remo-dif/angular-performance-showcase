@@ -10,9 +10,9 @@ interface CountByName {
 interface DashboardSummary {
   productCount: number;
   orderCount: number;
-  deliveredRevenue: number;
+  totalOrderValue: number;
+  averageOrderValue: number;
   topCategories: CountByName[];
-  orderStatuses: CountByName[];
 }
 
 @Component({

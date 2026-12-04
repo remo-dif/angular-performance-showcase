@@ -16,8 +16,12 @@
         <dd>{{ data.orderCount | number }}</dd>
       </div>
       <div class="panel">
-        <dt>Delivered revenue (USD)</dt>
-        <dd>{{ data.deliveredRevenue | currency:'USD':'symbol':'1.0-0' }}</dd>
+        <dt>Total order value (USD)</dt>
+        <dd>{{ data.totalOrderValue | currency:'USD':'symbol':'1.0-0' }}</dd>
+      </div>
+      <div class="panel">
+        <dt>Average order value (USD)</dt>
+        <dd>{{ data.averageOrderValue | currency:'USD' }}</dd>
       </div>
     </dl>
 
@@ -29,18 +33,6 @@
             <div>
               <dt>{{ category.name }}</dt>
               <dd>{{ category.count | number }} products</dd>
-            </div>
-          }
-        </dl>
-      </section>
-
-      <section class="panel" aria-labelledby="order-statuses-title">
-        <h2 id="order-statuses-title">Order statuses</h2>
-        <dl class="breakdown-list">
-          @for (status of data.orderStatuses; track status.name) {
-            <div>
-              <dt>{{ status.name }}</dt>
-              <dd>{{ status.count | number }} orders</dd>
             </div>
           }
         </dl>

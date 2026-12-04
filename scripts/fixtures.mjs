@@ -43,26 +43,13 @@ const topCategories = [...productCountByCategory.entries()]
   .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'en'))
   .slice(0, 5);
 
-// Assign reproducible demo statuses for the dashboard without changing order payloads.
-const statusCycle = [
-  ...Array(7).fill('Delivered'),
-  'Shipped',
-  'Pending',
-  'Cancelled',
-];
-const orderCountByStatus = new Map([...new Set(statusCycle)].map(status => [status, 0]));
-let deliveredRevenue = 0;
-for (const order of orders) {
-  const status = statusCycle[(order.id - 1) % statusCycle.length];
-  orderCountByStatus.set(status, orderCountByStatus.get(status) + 1);
-  if (status === 'Delivered') deliveredRevenue += order.total;
-}
+const totalOrderValue = orders.reduce((total, order) => total + order.total, 0);
 const dashboardSummary = {
   productCount: products.length,
   orderCount: orders.length,
-  deliveredRevenue,
+  totalOrderValue,
+  averageOrderValue: orders.length ? totalOrderValue / orders.length : 0,
   topCategories,
-  orderStatuses: [...orderCountByStatus.entries()].map(([name, count]) => ({ name, count })),
 };
 
 const ordersPerPage = 50;
