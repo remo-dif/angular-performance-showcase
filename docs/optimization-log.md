@@ -224,11 +224,38 @@ for the first measurements of this version.
   interaction repetitions. Typechecks, 9 unit tests, 12 Playwright tests,
   and the production build passed for the experiment.
 
-## Follow-up — route lazy loading
+## Step 7 — route lazy loading (`lazy-routes`)
 
-Measure `loadComponent` for secondary routes as a separate intervention
-after Steps 4–6. Compare initial JS bytes and the first visit to each deferred
-route, including the first-page Orders and Analytics navigation scenarios.
+- **What changed:** At `71b3e4d`, Products, Analytics, and Orders use
+  `loadComponent`. The Dashboard remains the eager entry route.
+- **Measured before/after:** The [immediate-search baseline](../results/14-debounce-baseline-4520ecb/summary.md)
+  and the [lazy routes run](../results/16-lazy-routes-71b3e4d/summary.md) share the
+  search readiness rule. Initial JS and CSS fell from 454,920 to 371,155 raw
+  bytes and from 137,229 to 116,354 gzip bytes.
+
+  | Metric | Baseline median (min–max) | Lazy routes median (min–max) |
+  | --- | ---: | ---: |
+  | Dashboard Lighthouse LCP (ms) | 3560.02 (3557.95–3566.60) | 3107.49 (3104.40–3111.39) |
+  | Products Lighthouse LCP (ms) | 3725.85 (3722.21–3728.40) | 3713.67 (3708.37–3743.23) |
+  | Products Lighthouse TBT (ms) | 72.00 (69.00–75.00) | 24.50 (20.50–42.50) |
+  | Products main-thread work (ms) | 494.46 (479.57–505.21) | 530.90 (527.00–623.22) |
+  | Analytics Lighthouse LCP (ms) | 9559.23 (9558.14–9565.74) | 9420.80 (9417.94–9431.84) |
+  | First Analytics navigation to heading (ms) | 37.30 (36.10–40.80) | 123.60 (84.40–151.10) |
+  | First Orders navigation to initial table (ms) | 84.90 (82.00–93.50) | 105.40 (98.40–123.40) |
+
+  Lighthouse opens each route directly. Playwright starts the two navigation
+  scenarios from Products. The Analytics endpoint is its heading. Chart
+  readiness and Dashboard-to-Products navigation latency have not been
+  benchmarked. All 21 Lighthouse acquisitions and 75 interactions completed.
+- **Verdict:** Kept the route split for the smaller initial bundle and faster
+  Dashboard and Analytics LCP. The first client-side visit to Analytics and
+  Orders takes longer. Products has lower TBT and higher total main-thread work.
+- **Workflow verification:** A production Playwright check confirmed separate
+  requests for the three feature chunks when first visited. At 390 and 1440 px,
+  keyboard navigation, active-route indication, direct links, and Back/Forward
+  worked. A deliberately held Analytics chunk left the previous page visible
+  without a pending-navigation cue. If this wait is noticeable under the
+  planned browser network profile, measure route-level feedback separately.
 
 ## Follow-up — zoneless change detection
 
