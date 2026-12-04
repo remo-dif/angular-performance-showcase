@@ -1,8 +1,5 @@
 import { Routes } from '@angular/router';
 import { DashboardComponent } from './features/dashboard/dashboard.component';
-import { ProductsComponent } from './features/products/products.component';
-import { AnalyticsComponent } from './features/analytics/analytics.component';
-import { OrdersComponent } from './features/orders/orders.component';
 import { SettingsComponent } from './features/settings/settings.component';
 import { NotFoundComponent } from './features/not-found/not-found.component';
 
@@ -19,17 +16,17 @@ export const routes: Routes = [
   },
   {
     path: 'products',
-    component: ProductsComponent,
+    loadComponent: () => import('./features/products/products.component').then(module => module.ProductsComponent),
     title: 'Products | Performance Showcase'
   },
   {
     path: 'analytics',
-    component: AnalyticsComponent,
+    loadComponent: () => import('./features/analytics/analytics.component').then(module => module.AnalyticsComponent),
     title: 'Analytics | Performance Showcase'
   },
   {
     path: 'orders',
-    component: OrdersComponent,
+    loadComponent: () => import('./features/orders/orders.component').then(module => module.OrdersComponent),
     title: 'Orders | Performance Showcase'
   },
   {
