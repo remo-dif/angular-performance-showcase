@@ -1,5 +1,8 @@
 import { provideHttpClient } from "@angular/common/http";
-import { HttpTestingController, provideHttpClientTesting } from "@angular/common/http/testing";
+import {
+  HttpTestingController,
+  provideHttpClientTesting,
+} from "@angular/common/http/testing";
 import { ApplicationRef } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { Product, ProductService } from "./product.service";
@@ -12,7 +15,10 @@ describe("ProductService", () => {
     description: "Adjustable",
     price: 20,
     stock: 3,
-    image: { src: "fixtures/home-120.jpg", webpSrcset: "fixtures/home-120.webp 1x" },
+    image: {
+      src: "fixtures/home-120.jpg",
+      webpSrcset: "fixtures/home-120.webp 1x",
+    },
   };
   const notebook: Product = {
     ...lamp,
@@ -37,7 +43,8 @@ describe("ProductService", () => {
   afterEach(() => http.verify());
 
   function expectCatalogRequest() {
-    http.expectOne({ method: "GET", url: "/fixtures/products-preview.json" })
+    http
+      .expectOne({ method: "GET", url: "/fixtures/products-preview.json" })
       .flush({ total: 0, categories: [], products: [] });
     service.loadFullCatalog();
     TestBed.tick();
@@ -45,7 +52,8 @@ describe("ProductService", () => {
   }
 
   it("loads the preview and leaves the full catalog unfetched until needed", async () => {
-    http.expectOne({ method: "GET", url: "/fixtures/products-preview.json" })
+    http
+      .expectOne({ method: "GET", url: "/fixtures/products-preview.json" })
       .flush({ total: 5000, categories: ["Books", "Home"], products: [lamp] });
     await TestBed.inject(ApplicationRef).whenStable();
 
@@ -82,7 +90,10 @@ describe("ProductService", () => {
     expectCatalogRequest().flush([lamp, notebook]);
     await TestBed.inject(ApplicationRef).whenStable();
 
-    expect(service.getFilteredProducts(" DESK ", "all")).toEqual([lamp, notebook]);
+    expect(service.getFilteredProducts(" DESK ", "all")).toEqual([
+      lamp,
+      notebook,
+    ]);
     expect(service.getFilteredProducts(" DESK ", "Books")).toEqual([notebook]);
     expect(service.getFilteredProducts("lamp", "Books")).toEqual([]);
   });
@@ -98,7 +109,10 @@ describe("ProductService", () => {
   });
 
   it("exposes the failure and keeps catalog queries safe after an HTTP error", async () => {
-    expectCatalogRequest().flush(null, { status: 503, statusText: "Service Unavailable" });
+    expectCatalogRequest().flush(null, {
+      status: 503,
+      statusText: "Service Unavailable",
+    });
     await TestBed.inject(ApplicationRef).whenStable();
 
     expect(service.error()).toBe("Failed to load products");

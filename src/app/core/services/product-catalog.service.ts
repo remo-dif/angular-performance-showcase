@@ -27,10 +27,15 @@ export class ProductCatalogService {
   }
 
   getCategories(products: readonly Product[]): string[] {
-    return Array.from(new Set(products.map((product) => product.category))).sort();
+    return Array.from(
+      new Set(products.map((product) => product.category)),
+    ).sort();
   }
 
-  getProductById(products: readonly Product[], id: string): Product | undefined {
+  getProductById(
+    products: readonly Product[],
+    id: string,
+  ): Product | undefined {
     return products.find((product) => product.id === id);
   }
 }

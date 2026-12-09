@@ -1,4 +1,4 @@
-import { httpResource } from '@angular/common/http';
+import { httpResource } from "@angular/common/http";
 
 export interface Order {
   id: number;
@@ -18,5 +18,7 @@ export function loadOrderPage(page: () => number) {
 }
 
 export function loadOrders() {
-  return httpResource<Order[]>(() => '/fixtures/orders.json', { defaultValue: [] });
+  return httpResource<Order[]>(() => "/fixtures/orders.json", {
+    defaultValue: [],
+  });
 }

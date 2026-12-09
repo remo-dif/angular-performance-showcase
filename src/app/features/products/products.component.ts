@@ -10,9 +10,21 @@ import {
   ViewChild,
 } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
-import { CdkVirtualScrollViewport, ScrollingModule } from "@angular/cdk/scrolling";
-import { animationFrameScheduler, filter, observeOn, Subscription, take } from "rxjs";
-import { type Product, ProductService } from "../../core/services/product.service";
+import {
+  CdkVirtualScrollViewport,
+  ScrollingModule,
+} from "@angular/cdk/scrolling";
+import {
+  animationFrameScheduler,
+  filter,
+  observeOn,
+  Subscription,
+  take,
+} from "rxjs";
+import {
+  type Product,
+  ProductService,
+} from "../../core/services/product.service";
 
 @Component({
   selector: "app-products",
@@ -28,10 +40,15 @@ export class ProductsComponent {
   // State management with signals
   readonly searchQuery = signal("");
   readonly selectedCategory = signal("all");
-  protected readonly isFiltering = computed(() => Boolean(this.searchQuery().trim()) ||
-    this.selectedCategory() !== "all");
+  protected readonly isFiltering = computed(
+    () =>
+      Boolean(this.searchQuery().trim()) || this.selectedCategory() !== "all",
+  );
   protected readonly filteredProducts = computed(() =>
-    this.productService.getFilteredProducts(this.searchQuery(), this.selectedCategory()),
+    this.productService.getFilteredProducts(
+      this.searchQuery(),
+      this.selectedCategory(),
+    ),
   );
 
   readonly categories = this.productService.categories;
@@ -73,8 +90,12 @@ export class ProductsComponent {
   }
 
   protected loadMoreOnScroll(index: number, loadedCount: number): void {
-    if (!this.isFiltering() && !this.productService.fullCatalogReady() &&
-        !this.productService.error() && index >= Math.max(1, loadedCount - 10)) {
+    if (
+      !this.isFiltering() &&
+      !this.productService.fullCatalogReady() &&
+      !this.productService.error() &&
+      index >= Math.max(1, loadedCount - 10)
+    ) {
       this.productService.loadFullCatalog();
     }
   }
@@ -86,35 +107,53 @@ export class ProductsComponent {
     const direction = event.shiftKey ? -1 : 1;
     const products = this.filteredProducts();
     let nextIndex = index + direction;
-    while (nextIndex >= 0 && nextIndex < products.length && products[nextIndex].stock === 0) {
+    while (
+      nextIndex >= 0 &&
+      nextIndex < products.length &&
+      products[nextIndex].stock === 0
+    ) {
       nextIndex += direction;
     }
-    const nextIndexOutsideRenderedRange = nextIndex < range.start || nextIndex >= range.end;
+    const nextIndexOutsideRenderedRange =
+      nextIndex < range.start || nextIndex >= range.end;
 
-    if (!nextIndexOutsideRenderedRange || nextIndex < 0 || nextIndex >= products.length) return;
+    if (
+      !nextIndexOutsideRenderedRange ||
+      nextIndex < 0 ||
+      nextIndex >= products.length
+    )
+      return;
 
     event.preventDefault();
     const viewport = this.viewport;
     const source = this.document.activeElement;
     this.pendingFocus?.unsubscribe();
-    this.pendingFocus = viewport.renderedRangeStream.pipe(
-      filter(nextRange => nextIndex >= nextRange.start && nextIndex < nextRange.end),
-      take(1),
-      observeOn(animationFrameScheduler),
-      takeUntilDestroyed(this.destroyRef),
-    ).subscribe(() => {
-      const active = this.document.activeElement;
-      if (active !== source && active !== this.document.body) return;
-      viewport.elementRef.nativeElement
-        .querySelector<HTMLButtonElement>(`[data-product-index="${nextIndex}"] button:not(:disabled)`)
-        ?.focus();
-    });
+    this.pendingFocus = viewport.renderedRangeStream
+      .pipe(
+        filter(
+          (nextRange) =>
+            nextIndex >= nextRange.start && nextIndex < nextRange.end,
+        ),
+        take(1),
+        observeOn(animationFrameScheduler),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe(() => {
+        const active = this.document.activeElement;
+        if (active !== source && active !== this.document.body) return;
+        viewport.elementRef.nativeElement
+          .querySelector<HTMLButtonElement>(
+            `[data-product-index="${nextIndex}"] button:not(:disabled)`,
+          )
+          ?.focus();
+      });
     viewport.scrollToIndex(nextIndex);
   }
 
   private getProductItemSize(): number {
     const rootFontSize = Number.parseFloat(
-      this.document.defaultView?.getComputedStyle(this.document.documentElement).fontSize ?? "16px",
+      this.document.defaultView?.getComputedStyle(this.document.documentElement)
+        .fontSize ?? "16px",
     );
     const textScale = rootFontSize / 16;
     return Math.max(176, Math.round(176 * textScale + 16 * (textScale - 1)));

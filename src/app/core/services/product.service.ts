@@ -19,28 +19,44 @@ export class ProductService {
       return this.productsResource.value();
     }
 
-    return this.previewResource.hasValue() ? this.previewResource.value().products : [];
+    return this.previewResource.hasValue()
+      ? this.previewResource.value().products
+      : [];
   });
 
-  readonly total = computed(() => !this.fullCatalogReady() && this.previewResource.hasValue()
-    ? this.previewResource.value().total : this.products().length);
+  readonly total = computed(() =>
+    !this.fullCatalogReady() && this.previewResource.hasValue()
+      ? this.previewResource.value().total
+      : this.products().length,
+  );
 
-  readonly loading = computed(() => this.previewResource.isLoading() || this.productsResource.isLoading());
+  readonly loading = computed(
+    () => this.previewResource.isLoading() || this.productsResource.isLoading(),
+  );
 
   readonly error = computed(() => {
     if (this.fullCatalogReady()) return null;
-    return this.previewResource.error() || this.productsResource.error() ? "Failed to load products" : null;
+    return this.previewResource.error() || this.productsResource.error()
+      ? "Failed to load products"
+      : null;
   });
 
-  readonly categories = computed(() => !this.fullCatalogReady() && this.previewResource.hasValue()
-    ? this.previewResource.value().categories : this.catalog.getCategories(this.products()));
+  readonly categories = computed(() =>
+    !this.fullCatalogReady() && this.previewResource.hasValue()
+      ? this.previewResource.value().categories
+      : this.catalog.getCategories(this.products()),
+  );
 
   loadFullCatalog(): void {
     this.productApi.loadFullCatalog();
   }
 
-  getFilteredProducts(searchQuery: string, selectedCategory: string): Product[] {
-    if (!searchQuery.trim() && selectedCategory === "all") return this.products();
+  getFilteredProducts(
+    searchQuery: string,
+    selectedCategory: string,
+  ): Product[] {
+    if (!searchQuery.trim() && selectedCategory === "all")
+      return this.products();
     if (!this.fullCatalogReady()) return [];
     const categoryProducts = this.catalog.filterByCategory(
       this.products(),
@@ -53,5 +69,4 @@ export class ProductService {
   getProductById(id: string): Product | undefined {
     return this.catalog.getProductById(this.products(), id);
   }
-
 }

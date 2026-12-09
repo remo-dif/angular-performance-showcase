@@ -1,9 +1,15 @@
-import { expect, type Locator, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page, test } from "@playwright/test";
 
-const productCategories = ['electronics', 'clothing', 'home', 'sports', 'books'];
+const productCategories = [
+  "electronics",
+  "clothing",
+  "home",
+  "sports",
+  "books",
+];
 
 async function loadRemainingProducts(page: Page) {
-  const load = page.getByRole('button', { name: 'Load remaining products' });
+  const load = page.getByRole("button", { name: "Load remaining products" });
   await load.click();
   await expect(load).toHaveCount(0);
 }
@@ -11,173 +17,261 @@ async function loadRemainingProducts(page: Page) {
 async function openApp(page: Page): Promise<string[]> {
   const consoleErrors: string[] = [];
 
-  page.on('console', (message) => {
-    if (message.type() === 'error') {
+  page.on("console", (message) => {
+    if (message.type() === "error") {
       consoleErrors.push(message.text());
     }
   });
 
-  page.on('pageerror', (error) => {
+  page.on("pageerror", (error) => {
     consoleErrors.push(error.message);
   });
 
-  await page.goto('/');
+  await page.goto("/");
   return consoleErrors;
 }
 
 async function visibleProductImages(page: Page) {
-  return page.locator('.product-list-item').evaluateAll(async (items) => {
-    const viewport = document.querySelector('cdk-virtual-scroll-viewport')!;
+  return page.locator(".product-list-item").evaluateAll(async (items) => {
+    const viewport = document.querySelector("cdk-virtual-scroll-viewport")!;
     const viewportRect = viewport.getBoundingClientRect();
     const visibleItems = items.filter((item) => {
       const rect = item.getBoundingClientRect();
       return rect.bottom > viewportRect.top && rect.top < viewportRect.bottom;
     });
 
-    return Promise.all(visibleItems.map(async (item) => {
-      const match = item.querySelector('.product-name')!.textContent!.match(/Product (\d+)/)!;
-      const image = item.querySelector('img')!;
-      await image.decode();
-      return {
-        productNumber: Number(match[1]),
-        currentSrc: image.currentSrc,
-        naturalWidth: image.naturalWidth,
-      };
-    }));
+    return Promise.all(
+      visibleItems.map(async (item) => {
+        const match = item
+          .querySelector(".product-name")!
+          .textContent!.match(/Product (\d+)/)!;
+        const image = item.querySelector("img")!;
+        await image.decode();
+        return {
+          productNumber: Number(match[1]),
+          currentSrc: image.currentSrc,
+          naturalWidth: image.naturalWidth,
+        };
+      }),
+    );
   });
 }
 
 async function findDisabledRenderedBoundary(
   viewport: Locator,
   stocks: number[],
-  boundary: 'start' | 'end',
+  boundary: "start" | "end",
 ): Promise<number> {
-  return viewport.evaluate(async (element: HTMLElement, target) => {
-    const itemSize = Number.parseFloat(
-      getComputedStyle(element.querySelector<HTMLElement>('[data-product-index]')!)
-        .getPropertyValue('--product-item-size'),
-    );
-    for (let scrollIndex = 0; scrollIndex < 250; scrollIndex++) {
-      element.scrollTop = scrollIndex * itemSize;
-      await new Promise<void>(resolve => requestAnimationFrame(() =>
-        requestAnimationFrame(() => resolve())));
-      const items = [...element.querySelectorAll<HTMLElement>('[data-product-index]')];
-      const item = target.boundary === 'start' ? items[0] : items.at(-1);
-      const index = Number(item?.dataset['productIndex']);
-      if (target.stocks[index] === 0 && target.stocks[index - 1] > 0 && target.stocks[index + 1] > 0) {
-        return index;
+  return viewport.evaluate(
+    async (element: HTMLElement, target) => {
+      const itemSize = Number.parseFloat(
+        getComputedStyle(
+          element.querySelector<HTMLElement>("[data-product-index]")!,
+        ).getPropertyValue("--product-item-size"),
+      );
+      for (let scrollIndex = 0; scrollIndex < 250; scrollIndex++) {
+        element.scrollTop = scrollIndex * itemSize;
+        await new Promise<void>((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        );
+        const items = [
+          ...element.querySelectorAll<HTMLElement>("[data-product-index]"),
+        ];
+        const item = target.boundary === "start" ? items[0] : items.at(-1);
+        const index = Number(item?.dataset["productIndex"]);
+        if (
+          target.stocks[index] === 0 &&
+          target.stocks[index - 1] > 0 &&
+          target.stocks[index + 1] > 0
+        ) {
+          return index;
+        }
       }
-    }
-    return -1;
-  }, { stocks, boundary });
+      return -1;
+    },
+    { stocks, boundary },
+  );
 }
 
-test('loads the dashboard and feature routes', async ({ page }) => {
+test("loads the dashboard and feature routes", async ({ page }) => {
   const consoleErrors = await openApp(page);
 
-  await expect(page.getByRole('heading', { name: /welcome to performance dashboard/i })).toBeVisible();
-  await expect(page.getByText('5,000', { exact: true })).toBeVisible();
-  await expect(page.getByText('20,000', { exact: true })).toBeVisible();
-  await expect(page.getByRole('region', { name: 'Top product categories' })).toContainText('Books');
-  await expect(page.getByText('$30,007,715', { exact: true })).toBeVisible();
-  await expect(page.getByText('$1,500.39', { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /welcome to performance dashboard/i }),
+  ).toBeVisible();
+  await expect(page.getByText("5,000", { exact: true })).toBeVisible();
+  await expect(page.getByText("20,000", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("region", { name: "Top product categories" }),
+  ).toContainText("Books");
+  await expect(page.getByText("$30,007,715", { exact: true })).toBeVisible();
+  await expect(page.getByText("$1,500.39", { exact: true })).toBeVisible();
 
-  await page.getByRole('link', { name: /products/i }).click();
-  await expect(page.getByRole('heading', { name: /product catalog/i })).toBeVisible();
-  await expect(page.getByTestId('product-count')).toHaveText('5000 products');
-  const viewport = page.getByRole('list', { name: 'Product results' });
-  await expect(viewport).toHaveAttribute('tabindex', '0');
-  const firstProduct = viewport.getByRole('listitem').first();
-  await expect(firstProduct).toHaveAttribute('aria-posinset', '1');
-  await expect(firstProduct).toHaveAttribute('aria-setsize', '5000');
-  expect(await page.locator('.product-card').count()).toBeLessThan(50);
-  const firstProductImage = page.locator('.product-card img').first();
-  await expect(firstProductImage).toHaveAttribute('fetchpriority', 'high');
-  await expect(firstProductImage).toHaveAttribute('width', '120');
-  await expect(firstProductImage).toHaveAttribute('height', '120');
-  await expect(page.locator('.product-card picture source').first()).toHaveAttribute('type', 'image/webp');
-  await expect(firstProductImage).toHaveAttribute('srcset', /electronics-120\.jpg 1x, fixtures\/electronics-240\.jpg 2x/);
-  await expect(page.locator('.product-card img').nth(3)).toHaveAttribute('loading', 'lazy');
-  await expect.poll(async () => visibleProductImages(page)).toEqual(expect.arrayContaining([
-    expect.objectContaining({
-      productNumber: 1,
-      currentSrc: expect.stringMatching(/fixtures\/electronics-(120|240)\.webp$/),
-      naturalWidth: expect.any(Number),
-    }),
-  ]));
+  await page.getByRole("link", { name: /products/i }).click();
+  await expect(
+    page.getByRole("heading", { name: /product catalog/i }),
+  ).toBeVisible();
+  await expect(page.getByTestId("product-count")).toHaveText("5000 products");
+  const viewport = page.getByRole("list", { name: "Product results" });
+  await expect(viewport).toHaveAttribute("tabindex", "0");
+  const firstProduct = viewport.getByRole("listitem").first();
+  await expect(firstProduct).toHaveAttribute("aria-posinset", "1");
+  await expect(firstProduct).toHaveAttribute("aria-setsize", "5000");
+  expect(await page.locator(".product-card").count()).toBeLessThan(50);
+  const firstProductImage = page.locator(".product-card img").first();
+  await expect(firstProductImage).toHaveAttribute("fetchpriority", "high");
+  await expect(firstProductImage).toHaveAttribute("width", "120");
+  await expect(firstProductImage).toHaveAttribute("height", "120");
+  await expect(
+    page.locator(".product-card picture source").first(),
+  ).toHaveAttribute("type", "image/webp");
+  await expect(firstProductImage).toHaveAttribute(
+    "srcset",
+    /electronics-120\.jpg 1x, fixtures\/electronics-240\.jpg 2x/,
+  );
+  await expect(page.locator(".product-card img").nth(3)).toHaveAttribute(
+    "loading",
+    "lazy",
+  );
+  await expect
+    .poll(async () => visibleProductImages(page))
+    .toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          productNumber: 1,
+          currentSrc: expect.stringMatching(
+            /fixtures\/electronics-(120|240)\.webp$/,
+          ),
+          naturalWidth: expect.any(Number),
+        }),
+      ]),
+    );
 
   await viewport.focus();
-  await page.keyboard.press('Tab');
-  await expect(page.locator('.product-card').first().getByRole('button')).toBeFocused();
-  const initialLastIndex = await viewport.locator('[data-product-index]').last()
-    .getAttribute('data-product-index');
+  await page.keyboard.press("Tab");
+  await expect(
+    page.locator(".product-card").first().getByRole("button"),
+  ).toBeFocused();
+  const initialLastIndex = await viewport
+    .locator("[data-product-index]")
+    .last()
+    .getAttribute("data-product-index");
   for (let index = 0; index <= Number(initialLastIndex); index++) {
-    await page.keyboard.press('Tab');
+    await page.keyboard.press("Tab");
   }
-  await expect.poll(() => page.evaluate(() => {
-    const focusedItem = document.activeElement?.closest<HTMLElement>('[data-product-index]');
-    return Number(focusedItem?.dataset['productIndex'] ?? -1);
-  })).toBeGreaterThan(Number(initialLastIndex));
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const focusedItem = document.activeElement?.closest<HTMLElement>(
+          "[data-product-index]",
+        );
+        return Number(focusedItem?.dataset["productIndex"] ?? -1);
+      }),
+    )
+    .toBeGreaterThan(Number(initialLastIndex));
 
   await loadRemainingProducts(page);
-  await viewport.evaluate((element: HTMLElement) => { element.scrollTop = 176 * 100; });
-  await expect.poll(() => viewport.locator('[data-product-index]').first()
-    .getAttribute('data-product-index').then(Number)).toBeGreaterThan(50);
-  const firstVisibleIndex = Number(await viewport.locator('[data-product-index]').first()
-    .getAttribute('data-product-index'));
-  await viewport.locator('.product-card button').first().focus();
-  await page.keyboard.press('Shift+Tab');
-  await expect.poll(() => page.evaluate(() => {
-    const focusedItem = document.activeElement?.closest<HTMLElement>('[data-product-index]');
-    return Number(focusedItem?.dataset['productIndex'] ?? -1);
-  })).toBe(firstVisibleIndex - 1);
+  await viewport.evaluate((element: HTMLElement) => {
+    element.scrollTop = 176 * 100;
+  });
+  await expect
+    .poll(() =>
+      viewport
+        .locator("[data-product-index]")
+        .first()
+        .getAttribute("data-product-index")
+        .then(Number),
+    )
+    .toBeGreaterThan(50);
+  const firstVisibleIndex = Number(
+    await viewport
+      .locator("[data-product-index]")
+      .first()
+      .getAttribute("data-product-index"),
+  );
+  await viewport.locator(".product-card button").first().focus();
+  await page.keyboard.press("Shift+Tab");
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const focusedItem = document.activeElement?.closest<HTMLElement>(
+          "[data-product-index]",
+        );
+        return Number(focusedItem?.dataset["productIndex"] ?? -1);
+      }),
+    )
+    .toBe(firstVisibleIndex - 1);
 
   await viewport.focus();
-  await page.keyboard.press('PageDown');
-  await expect.poll(() => viewport.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
-  await expect.poll(async () => {
-    const images = await visibleProductImages(page);
-    return images.length > 0 && images.every(({ productNumber, currentSrc, naturalWidth }) =>
-      currentSrc.includes(`/fixtures/${productCategories[(productNumber - 1) % productCategories.length]}-`) &&
-      /-(120|240)\.webp$/.test(currentSrc) && naturalWidth > 0);
-  }).toBe(true);
+  await page.keyboard.press("PageDown");
+  await expect
+    .poll(() => viewport.evaluate((element) => element.scrollTop))
+    .toBeGreaterThan(0);
+  await expect
+    .poll(async () => {
+      const images = await visibleProductImages(page);
+      return (
+        images.length > 0 &&
+        images.every(
+          ({ productNumber, currentSrc, naturalWidth }) =>
+            currentSrc.includes(
+              `/fixtures/${productCategories[(productNumber - 1) % productCategories.length]}-`,
+            ) &&
+            /-(120|240)\.webp$/.test(currentSrc) &&
+            naturalWidth > 0,
+        )
+      );
+    })
+    .toBe(true);
 
-  await page.getByRole('link', { name: /analytics/i }).click();
-  await expect(page.getByRole('heading', { name: /analytics dashboard/i })).toBeVisible();
-  await expect(page.getByTestId('order-chart')).toHaveAttribute('points', / /);
+  await page.getByRole("link", { name: /analytics/i }).click();
+  await expect(
+    page.getByRole("heading", { name: /analytics dashboard/i }),
+  ).toBeVisible();
+  await expect(page.getByTestId("order-chart")).toHaveAttribute("points", / /);
 
-  await page.getByRole('link', { name: /orders/i }).click();
-  await expect(page.getByRole('heading', { name: /orders management/i })).toBeVisible();
-  await expect(page.getByText('20000 orders', { exact: true })).toBeVisible();
+  await page.getByRole("link", { name: /orders/i }).click();
+  await expect(
+    page.getByRole("heading", { name: /orders management/i }),
+  ).toBeVisible();
+  await expect(page.getByText("20000 orders", { exact: true })).toBeVisible();
 
-  await expect(page.getByRole('link', { name: 'Settings', exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: "Settings", exact: true }),
+  ).toHaveCount(0);
 
   expect(consoleErrors).toEqual([]);
 });
 
-test('shows loading during a dashboard retry and recovers after failure', async ({ page }) => {
+test("shows loading during a dashboard retry and recovers after failure", async ({
+  page,
+}) => {
   let releaseRetry!: () => void;
-  const held = new Promise<void>(resolve => { releaseRetry = resolve; });
+  const held = new Promise<void>((resolve) => {
+    releaseRetry = resolve;
+  });
   let requests = 0;
-  await page.route('**/fixtures/dashboard-summary.json', async route => {
+  await page.route("**/fixtures/dashboard-summary.json", async (route) => {
     requests++;
     if (requests === 2) await held;
     if (requests < 3) await route.fulfill({ status: 503 });
     else await route.continue();
   });
   try {
-    await page.goto('/dashboard');
-    const alert = page.getByRole('alert');
-    const retry = page.getByRole('button', { name: 'Retry' });
-    await expect(alert).toHaveText('Could not load the dashboard summary.');
+    await page.goto("/dashboard");
+    const alert = page.getByRole("alert");
+    const retry = page.getByRole("button", { name: "Retry" });
+    await expect(alert).toHaveText("Could not load the dashboard summary.");
     await retry.click();
-    await expect(page.getByText('Loading dashboard summary...', { exact: true })).toBeVisible();
+    await expect(
+      page.getByText("Loading dashboard summary...", { exact: true }),
+    ).toBeVisible();
     await expect(alert).toHaveCount(0);
     await expect(retry).toHaveCount(0);
     releaseRetry();
-    await expect(alert).toHaveText('Could not load the dashboard summary.');
+    await expect(alert).toHaveText("Could not load the dashboard summary.");
     await retry.click();
-    await expect(page.getByText('20,000', { exact: true })).toBeVisible();
+    await expect(page.getByText("20,000", { exact: true })).toBeVisible();
     await expect(alert).toHaveCount(0);
     expect(requests).toBe(3);
   } finally {
@@ -185,339 +279,539 @@ test('shows loading during a dashboard retry and recovers after failure', async 
   }
 });
 
-test('shows a navigation status while a lazy route is pending', async ({ page }) => {
-  await page.goto('/dashboard');
-  await expect(page.getByText('20,000', { exact: true })).toBeVisible();
-  const heading = page.getByRole('heading', { name: /welcome to performance dashboard/i });
+test("shows a navigation status while a lazy route is pending", async ({
+  page,
+}) => {
+  await page.goto("/dashboard");
+  await expect(page.getByText("20,000", { exact: true })).toBeVisible();
+  const heading = page.getByRole("heading", {
+    name: /welcome to performance dashboard/i,
+  });
   const position = await heading.boundingBox();
   let releaseScript!: () => void;
-  const held = new Promise<void>(resolve => { releaseScript = resolve; });
-  await page.route('**/*', async route => {
-    if (route.request().resourceType() === 'script') await held;
+  const held = new Promise<void>((resolve) => {
+    releaseScript = resolve;
+  });
+  await page.route("**/*", async (route) => {
+    if (route.request().resourceType() === "script") await held;
     await route.continue();
   });
   try {
-    await page.getByRole('link', { name: 'Analytics' }).click();
-    const status = page.getByRole('status').filter({ hasText: 'Opening page...' });
+    await page.getByRole("link", { name: "Analytics" }).click();
+    const status = page
+      .getByRole("status")
+      .filter({ hasText: "Opening page..." });
     await expect(status).toBeVisible();
     expect(await heading.boundingBox()).toEqual(position);
   } finally {
     releaseScript();
   }
-  await expect(page.getByRole('heading', { name: 'Analytics Dashboard' })).toBeVisible();
-  await expect(page.getByText('Opening page...', { exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "Analytics Dashboard" }),
+  ).toBeVisible();
+  await expect(page.getByText("Opening page...", { exact: true })).toHaveCount(
+    0,
+  );
 });
 
-test('focuses the destination heading after keyboard navigation', async ({ page }) => {
+test("focuses the destination heading after keyboard navigation", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/dashboard');
-  const dashboard = page.getByRole('heading', { name: /welcome to performance dashboard/i });
+  await page.goto("/dashboard");
+  const dashboard = page.getByRole("heading", {
+    name: /welcome to performance dashboard/i,
+  });
   await expect(dashboard).toBeVisible();
   await expect(dashboard).not.toBeFocused();
-  await page.getByRole('link', { name: 'Analytics' }).press('Enter');
-  const analytics = page.getByRole('heading', { name: 'Analytics Dashboard' });
+  await page.getByRole("link", { name: "Analytics" }).press("Enter");
+  const analytics = page.getByRole("heading", { name: "Analytics Dashboard" });
   await expect(analytics).toBeFocused();
-  await expect(page).toHaveTitle('Analytics | Performance Showcase');
+  await expect(page).toHaveTitle("Analytics | Performance Showcase");
   await page.goBack();
   await expect(dashboard).toBeVisible();
   await page.goForward();
   await expect(analytics).toBeVisible();
 });
 
-test('collapses and expands the desktop sidebar with mouse and keyboard', async ({ page }) => {
+test("collapses and expands the desktop sidebar with mouse and keyboard", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/dashboard');
+  await page.goto("/dashboard");
 
-  const sidebar = page.locator('#sidebar');
-  const collapse = page.getByRole('button', { name: 'Collapse sidebar' });
-  const expand = page.getByRole('button', { name: 'Expand sidebar' });
-  await expect(collapse).toHaveAttribute('aria-expanded', 'true');
-  await expect(collapse).toHaveAttribute('aria-controls', 'sidebar');
-  await expect(sidebar).toHaveCSS('width', '280px');
+  const sidebar = page.locator("#sidebar");
+  const collapse = page.getByRole("button", { name: "Collapse sidebar" });
+  const expand = page.getByRole("button", { name: "Expand sidebar" });
+  await expect(collapse).toHaveAttribute("aria-expanded", "true");
+  await expect(collapse).toHaveAttribute("aria-controls", "sidebar");
+  await expect(sidebar).toHaveCSS("width", "280px");
 
   await collapse.click();
-  await expect(expand).toHaveAttribute('aria-expanded', 'false');
+  await expect(expand).toHaveAttribute("aria-expanded", "false");
   await expect(expand).toBeFocused();
-  await expect(sidebar).toHaveCSS('width', '80px');
-  await expect(sidebar.getByRole('link', { name: 'Orders' })).toBeVisible();
+  await expect(sidebar).toHaveCSS("width", "80px");
+  await expect(sidebar.getByRole("link", { name: "Orders" })).toBeVisible();
 
-  await page.keyboard.press('Space');
-  await expect(collapse).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press("Space");
+  await expect(collapse).toHaveAttribute("aria-expanded", "true");
   await expect(collapse).toBeFocused();
-  await expect(sidebar).toHaveCSS('width', '280px');
+  await expect(sidebar).toHaveCSS("width", "280px");
 
   await page.setViewportSize({ width: 768, height: 900 });
   await expect(collapse).toHaveCount(0);
-  await expect(sidebar.getByRole('link', { name: 'Orders' })).toBeVisible();
+  await expect(sidebar.getByRole("link", { name: "Orders" })).toBeVisible();
 });
 
-test('shows an empty state for a successful empty Orders response', async ({ page }) => {
-  await page.route('**/fixtures/orders-pages/1.json', route =>
-    route.fulfill({ json: { total: 0, pageCount: 0, orders: [] } }));
-  await page.goto('/orders');
-  await expect(page.getByText('No orders to display.', { exact: true })).toBeVisible();
-  await expect(page.getByText('0 orders', { exact: true })).toBeVisible();
-  await expect(page.getByRole('table', { name: 'Orders', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('navigation', { name: 'Orders pagination' })).toHaveCount(0);
-  await expect(page.getByRole('alert')).toHaveCount(0);
+test("shows an empty state for a successful empty Orders response", async ({
+  page,
+}) => {
+  await page.route("**/fixtures/orders-pages/1.json", (route) =>
+    route.fulfill({ json: { total: 0, pageCount: 0, orders: [] } }),
+  );
+  await page.goto("/orders");
+  await expect(
+    page.getByText("No orders to display.", { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("0 orders", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("table", { name: "Orders", exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("navigation", { name: "Orders pagination" }),
+  ).toHaveCount(0);
+  await expect(page.getByRole("alert")).toHaveCount(0);
 });
 
-test('loads orders one page at a time on mobile', async ({ page }) => {
+test("loads orders one page at a time on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   const fixtureRequests: string[] = [];
-  page.on('request', request => {
+  page.on("request", (request) => {
     const path = new URL(request.url()).pathname;
-    if (path.startsWith('/fixtures/orders')) fixtureRequests.push(path);
+    if (path.startsWith("/fixtures/orders")) fixtureRequests.push(path);
   });
 
-  await page.goto('/orders');
-  const table = page.getByRole('table', { name: 'Orders', exact: true });
-  const rows = table.locator('tbody tr');
-  const pagination = page.getByRole('navigation', { name: 'Orders pagination' });
-  const previous = pagination.getByRole('button', { name: 'Previous' });
-  const next = pagination.getByRole('button', { name: 'Next' });
+  await page.goto("/orders");
+  const table = page.getByRole("table", { name: "Orders", exact: true });
+  const rows = table.locator("tbody tr");
+  const pagination = page.getByRole("navigation", {
+    name: "Orders pagination",
+  });
+  const previous = pagination.getByRole("button", { name: "Previous" });
+  const next = pagination.getByRole("button", { name: "Next" });
   await expect(rows).toHaveCount(50);
-  await expect(rows.first().getByRole('cell', { name: '1', exact: true })).toBeVisible();
-  await expect(rows.first().getByRole('cell')).toHaveCount(4);
-  await expect(table.getByRole('columnheader', { name: 'Total (USD)' })).toBeAttached();
-  await expect(rows.first().getByText('Total (USD)', { exact: true })).toBeVisible();
+  await expect(
+    rows.first().getByRole("cell", { name: "1", exact: true }),
+  ).toBeVisible();
+  await expect(rows.first().getByRole("cell")).toHaveCount(4);
+  await expect(
+    table.getByRole("columnheader", { name: "Total (USD)" }),
+  ).toBeAttached();
+  await expect(
+    rows.first().getByText("Total (USD)", { exact: true }),
+  ).toBeVisible();
   expect((await rows.first().boundingBox())?.y).toBeLessThan(260);
   const tableBounds = (await table.boundingBox())!;
-  expect((await pagination.boundingBox())?.y).toBeGreaterThan(tableBounds.y + tableBounds.height);
+  expect((await pagination.boundingBox())?.y).toBeGreaterThan(
+    tableBounds.y + tableBounds.height,
+  );
   expect((await next.boundingBox())?.height).toBeGreaterThanOrEqual(44);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
   await expect(previous).toBeDisabled();
-  expect(fixtureRequests).toEqual(['/fixtures/orders-pages/1.json']);
+  expect(fixtureRequests).toEqual(["/fixtures/orders-pages/1.json"]);
 
   await next.click();
   await expect(next).toBeFocused();
-  await expect(page.getByText('Page 2 of 400', { exact: true })).toBeVisible();
-  await expect(rows.first().getByRole('cell', { name: '51', exact: true })).toBeVisible();
+  await expect(page.getByText("Page 2 of 400", { exact: true })).toBeVisible();
+  await expect(
+    rows.first().getByRole("cell", { name: "51", exact: true }),
+  ).toBeVisible();
   await expect(rows).toHaveCount(50);
-  expect(fixtureRequests).toEqual(['/fixtures/orders-pages/1.json', '/fixtures/orders-pages/2.json']);
+  expect(fixtureRequests).toEqual([
+    "/fixtures/orders-pages/1.json",
+    "/fixtures/orders-pages/2.json",
+  ]);
 
   await previous.click();
-  await expect(rows.first().getByRole('cell', { name: '1', exact: true })).toBeVisible();
+  await expect(
+    rows.first().getByRole("cell", { name: "1", exact: true }),
+  ).toBeVisible();
   await expect(previous).toBeDisabled();
-  expect(fixtureRequests).not.toContain('/fixtures/orders.json');
+  expect(fixtureRequests).not.toContain("/fixtures/orders.json");
 
-  await page.addStyleTag({ content: 'html { font-size: 200%; }' });
-  const widths = await rows.first().evaluate(row => [row.clientWidth, row.scrollWidth]);
+  await page.addStyleTag({ content: "html { font-size: 200%; }" });
+  const widths = await rows
+    .first()
+    .evaluate((row) => [row.clientWidth, row.scrollWidth]);
   expect(widths[1]).toBe(widths[0]);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
 });
 
-test('opens a lightweight catalog on mobile and searches beyond the preview', async ({ page }) => {
+test("opens a lightweight catalog on mobile and searches beyond the preview", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const requests: string[] = [];
-  page.on('request', request => {
+  page.on("request", (request) => {
     const path = new URL(request.url()).pathname;
-    if (path.startsWith('/fixtures/products')) requests.push(path);
+    if (path.startsWith("/fixtures/products")) requests.push(path);
   });
-  await page.goto('/products');
-  await expect(page.getByTestId('product-count')).toHaveText('5000 products');
-  await expect(page.getByRole('button', { name: 'Load remaining products' })).toBeEnabled();
-  expect(requests).toEqual(['/fixtures/products-preview.json']);
+  await page.goto("/products");
+  await expect(page.getByTestId("product-count")).toHaveText("5000 products");
+  await expect(
+    page.getByRole("button", { name: "Load remaining products" }),
+  ).toBeEnabled();
+  expect(requests).toEqual(["/fixtures/products-preview.json"]);
 
-  await page.getByRole('textbox', { name: 'Search products' }).fill('Product 4999');
-  await expect(page.getByRole('heading', { name: 'Product 4999', exact: true })).toBeVisible();
-  await expect(page.getByTestId('product-count')).toHaveText('1 products');
-  expect(requests).toEqual(['/fixtures/products-preview.json', '/fixtures/products.json']);
+  await page
+    .getByRole("textbox", { name: "Search products" })
+    .fill("Product 4999");
+  await expect(
+    page.getByRole("heading", { name: "Product 4999", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByTestId("product-count")).toHaveText("1 products");
+  expect(requests).toEqual([
+    "/fixtures/products-preview.json",
+    "/fixtures/products.json",
+  ]);
 });
 
-test('loads the full catalog when scrolling nears the end of the preview', async ({ page }) => {
-  await page.goto('/products');
-  const viewport = page.getByRole('list', { name: 'Product results' });
-  const load = page.getByRole('button', { name: 'Load remaining products' });
+test("loads the full catalog when scrolling nears the end of the preview", async ({
+  page,
+}) => {
+  await page.goto("/products");
+  const viewport = page.getByRole("list", { name: "Product results" });
+  const load = page.getByRole("button", { name: "Load remaining products" });
   await expect(load).toBeEnabled();
-  const response = page.waitForResponse('**/fixtures/products.json');
-  await viewport.evaluate(element => { element.scrollTop = element.scrollHeight; });
+  const response = page.waitForResponse("**/fixtures/products.json");
+  await viewport.evaluate((element) => {
+    element.scrollTop = element.scrollHeight;
+  });
   expect((await response).ok()).toBe(true);
   await expect(load).toHaveCount(0);
-  await viewport.evaluate(element => { element.scrollTop = 176 * 100; });
-  await expect.poll(() => viewport.getByRole('listitem').first()
-    .getAttribute('aria-posinset').then(Number)).toBeGreaterThan(50);
+  await viewport.evaluate((element) => {
+    element.scrollTop = 176 * 100;
+  });
+  await expect
+    .poll(() =>
+      viewport
+        .getByRole("listitem")
+        .first()
+        .getAttribute("aria-posinset")
+        .then(Number),
+    )
+    .toBeGreaterThan(50);
 });
 
-test('filters the product catalog', async ({ page }) => {
+test("filters the product catalog", async ({ page }) => {
   const consoleErrors = await openApp(page);
 
-  await page.getByRole('link', { name: /products/i }).click();
-  await expect(page.getByTestId('product-count')).toHaveText('5000 products');
+  await page.getByRole("link", { name: /products/i }).click();
+  await expect(page.getByTestId("product-count")).toHaveText("5000 products");
 
-  await page.getByRole('textbox', { name: 'Search products' }).fill('Product 4999');
-  await expect(page.getByTestId('product-count')).toHaveText('1 products');
-  await expect(page.getByRole('listitem').first()).toHaveAttribute('aria-setsize', '1');
-  await expect(page.getByRole('heading', { name: 'Product 4999', exact: true })).toBeVisible();
-  await expect(page.locator('.product-list-item img')).toHaveAttribute('fetchpriority', 'high');
-  await expect.poll(async () => visibleProductImages(page)).toEqual(expect.arrayContaining([
-    expect.objectContaining({
-      productNumber: 4999,
-      currentSrc: expect.stringMatching(/fixtures\/sports-(120|240)\.webp$/),
-      naturalWidth: expect.any(Number),
-    }),
-  ]));
+  await page
+    .getByRole("textbox", { name: "Search products" })
+    .fill("Product 4999");
+  await expect(page.getByTestId("product-count")).toHaveText("1 products");
+  await expect(page.getByRole("listitem").first()).toHaveAttribute(
+    "aria-setsize",
+    "1",
+  );
+  await expect(
+    page.getByRole("heading", { name: "Product 4999", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".product-list-item img")).toHaveAttribute(
+    "fetchpriority",
+    "high",
+  );
+  await expect
+    .poll(async () => visibleProductImages(page))
+    .toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          productNumber: 4999,
+          currentSrc: expect.stringMatching(
+            /fixtures\/sports-(120|240)\.webp$/,
+          ),
+          naturalWidth: expect.any(Number),
+        }),
+      ]),
+    );
 
-  const viewport = page.getByRole('list', { name: 'Product results' });
-  await page.getByPlaceholder('Search products...').fill('');
-  await expect(page.getByTestId('product-count')).toHaveText('5000 products');
-  await viewport.evaluate((element: HTMLElement) => { element.scrollTop = 176 * 3000; });
-  await expect.poll(() => viewport.locator('[data-product-index]').first()
-    .getAttribute('aria-posinset').then(Number)).toBeGreaterThan(2900);
-  await page.locator('.category-select').selectOption('Books');
-  await expect(page.getByTestId('product-count')).toHaveText('1000 products');
-  await expect.poll(() => viewport.evaluate((element: HTMLElement) => element.scrollTop)).toBeLessThan(176);
-  await expect(viewport.getByRole('listitem').first()).toHaveAttribute('aria-posinset', '1');
-  await expect(viewport.getByRole('heading', { name: 'Product 5', exact: true })).toBeVisible();
-  await expect(page.locator('.product-card').first()).toBeVisible();
-  await expect(page.locator('.product-category').first()).toHaveText('Books');
+  const viewport = page.getByRole("list", { name: "Product results" });
+  await page.getByPlaceholder("Search products...").fill("");
+  await expect(page.getByTestId("product-count")).toHaveText("5000 products");
+  await viewport.evaluate((element: HTMLElement) => {
+    element.scrollTop = 176 * 3000;
+  });
+  await expect
+    .poll(() =>
+      viewport
+        .locator("[data-product-index]")
+        .first()
+        .getAttribute("aria-posinset")
+        .then(Number),
+    )
+    .toBeGreaterThan(2900);
+  await page.locator(".category-select").selectOption("Books");
+  await expect(page.getByTestId("product-count")).toHaveText("1000 products");
+  await expect
+    .poll(() => viewport.evaluate((element: HTMLElement) => element.scrollTop))
+    .toBeLessThan(176);
+  await expect(viewport.getByRole("listitem").first()).toHaveAttribute(
+    "aria-posinset",
+    "1",
+  );
+  await expect(
+    viewport.getByRole("heading", { name: "Product 5", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".product-card").first()).toBeVisible();
+  await expect(page.locator(".product-category").first()).toHaveText("Books");
 
-  await page.locator('.category-select').selectOption('all');
-  await expect(page.getByTestId('product-count')).toHaveText('5000 products');
-  await viewport.evaluate((element: HTMLElement) => { element.scrollTop = 176 * 3000; });
-  await expect.poll(() => viewport.locator('[data-product-index]').first()
-    .getAttribute('aria-posinset').then(Number)).toBeGreaterThan(2900);
-  await page.getByPlaceholder('Search products...').fill('Product 4999');
-  await expect(page.getByTestId('product-count')).toHaveText('1 products');
-  await expect.poll(() => viewport.evaluate((element: HTMLElement) => element.scrollTop)).toBeLessThan(176);
-  await expect(viewport.getByRole('heading', { name: 'Product 4999', exact: true })).toBeVisible();
+  await page.locator(".category-select").selectOption("all");
+  await expect(page.getByTestId("product-count")).toHaveText("5000 products");
+  await viewport.evaluate((element: HTMLElement) => {
+    element.scrollTop = 176 * 3000;
+  });
+  await expect
+    .poll(() =>
+      viewport
+        .locator("[data-product-index]")
+        .first()
+        .getAttribute("aria-posinset")
+        .then(Number),
+    )
+    .toBeGreaterThan(2900);
+  await page.getByPlaceholder("Search products...").fill("Product 4999");
+  await expect(page.getByTestId("product-count")).toHaveText("1 products");
+  await expect
+    .poll(() => viewport.evaluate((element: HTMLElement) => element.scrollTop))
+    .toBeLessThan(176);
+  await expect(
+    viewport.getByRole("heading", { name: "Product 4999", exact: true }),
+  ).toBeVisible();
 
   expect(consoleErrors).toEqual([]);
 });
 
-test('clears both filters and returns focus to search after no matches', async ({ page }) => {
-  await page.goto('/products');
-  const search = page.getByRole('textbox', { name: 'Search products' });
-  const category = page.getByRole('combobox', { name: /category/i });
-  const list = page.getByRole('list', { name: 'Product results' });
-  await expect(page.getByTestId('product-count')).toHaveText('5000 products');
+test("clears both filters and returns focus to search after no matches", async ({
+  page,
+}) => {
+  await page.goto("/products");
+  const search = page.getByRole("textbox", { name: "Search products" });
+  const category = page.getByRole("combobox", { name: /category/i });
+  const list = page.getByRole("list", { name: "Product results" });
+  await expect(page.getByTestId("product-count")).toHaveText("5000 products");
 
-  await category.selectOption('Books');
-  await search.fill('no-matching-product');
-  await expect(page.getByTestId('product-count')).toHaveText('0 products');
-  await expect(page.getByRole('heading', { name: 'No products found' })).toBeVisible();
+  await category.selectOption("Books");
+  await search.fill("no-matching-product");
+  await expect(page.getByTestId("product-count")).toHaveText("0 products");
+  await expect(
+    page.getByRole("heading", { name: "No products found" }),
+  ).toBeVisible();
   await expect(list).toHaveCount(0);
-  await expect(page.getByRole('alert')).toHaveCount(0);
+  await expect(page.getByRole("alert")).toHaveCount(0);
 
-  await expect(search).toHaveValue('no-matching-product');
-  await expect(category).toHaveValue('Books');
-  await page.getByRole('button', { name: 'Clear filters' }).press('Enter');
+  await expect(search).toHaveValue("no-matching-product");
+  await expect(category).toHaveValue("Books");
+  await page.getByRole("button", { name: "Clear filters" }).press("Enter");
   await expect(search).toBeFocused();
-  await expect(search).toHaveValue('');
-  await expect(category).toHaveValue('all');
-  await expect(page.getByTestId('product-count')).toHaveText('5000 products');
-  await expect(list.getByRole('heading', { name: 'Product 1', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'No products found' })).toHaveCount(0);
+  await expect(search).toHaveValue("");
+  await expect(category).toHaveValue("all");
+  await expect(page.getByTestId("product-count")).toHaveText("5000 products");
+  await expect(
+    list.getByRole("heading", { name: "Product 1", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "No products found" }),
+  ).toHaveCount(0);
 });
 
-test('announces a failed catalog request instead of showing the no-match state', async ({ page }) => {
-  await page.route('**/fixtures/products-preview.json', route => route.fulfill({ status: 503 }));
-  await page.goto('/products');
+test("announces a failed catalog request instead of showing the no-match state", async ({
+  page,
+}) => {
+  await page.route("**/fixtures/products-preview.json", (route) =>
+    route.fulfill({ status: 503 }),
+  );
+  await page.goto("/products");
 
-  await expect(page.getByRole('alert')).toHaveText('Failed to load products');
-  await expect(page.getByText('Loading...', { exact: true })).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'No products found' })).toHaveCount(0);
-  await expect(page.getByRole('list', { name: 'Product results' })).toHaveCount(0);
+  await expect(page.getByRole("alert")).toHaveText("Failed to load products");
+  await expect(page.getByText("Loading...", { exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "No products found" }),
+  ).toHaveCount(0);
+  await expect(page.getByRole("list", { name: "Product results" })).toHaveCount(
+    0,
+  );
 });
 
-test('keeps product controls inside the viewport on narrow screens', async ({ page }) => {
+test("keeps product controls inside the viewport on narrow screens", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 320, height: 720 });
-  await page.goto('/products');
+  await page.goto("/products");
 
-  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
-  const productsLink = navigation.getByRole('link', { name: 'Products' });
-  const search = page.getByRole('textbox', { name: 'Search products' });
-  const category = page.getByRole('combobox', { name: /category/i });
-  const viewport = page.getByRole('list', { name: 'Product results' });
-  const addToCart = viewport.getByRole('button', { name: 'Add to Cart' }).first();
+  const navigation = page.getByRole("navigation", { name: "Main navigation" });
+  const productsLink = navigation.getByRole("link", { name: "Products" });
+  const search = page.getByRole("textbox", { name: "Search products" });
+  const category = page.getByRole("combobox", { name: /category/i });
+  const viewport = page.getByRole("list", { name: "Product results" });
+  const addToCart = viewport
+    .getByRole("button", { name: "Add to Cart" })
+    .first();
   await expect(addToCart).toBeVisible();
-  await expect(productsLink).toHaveAttribute('aria-current', 'page');
+  await expect(productsLink).toHaveAttribute("aria-current", "page");
   for (const control of [productsLink, search, category, addToCart]) {
     expect((await control.boundingBox())?.height).toBeGreaterThanOrEqual(44);
   }
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
   const bounds = await Promise.all([
     addToCart.boundingBox(),
     viewport.boundingBox(),
-    viewport.getByRole('listitem').first().boundingBox(),
+    viewport.getByRole("listitem").first().boundingBox(),
   ]);
   expect(bounds[0]).not.toBeNull();
   expect(bounds[1]).not.toBeNull();
   expect(bounds[1]!.y).toBeLessThan(260);
   expect(bounds[2]?.height).toBe(176);
   expect(bounds[0]!.x).toBeGreaterThanOrEqual(bounds[1]!.x);
-  expect(bounds[0]!.x + bounds[0]!.width).toBeLessThanOrEqual(bounds[1]!.x + bounds[1]!.width);
+  expect(bounds[0]!.x + bounds[0]!.width).toBeLessThanOrEqual(
+    bounds[1]!.x + bounds[1]!.width,
+  );
   expect(bounds[0]!.y).toBeGreaterThanOrEqual(bounds[1]!.y);
-  expect(bounds[0]!.y + bounds[0]!.height).toBeLessThanOrEqual(bounds[1]!.y + bounds[1]!.height);
+  expect(bounds[0]!.y + bounds[0]!.height).toBeLessThanOrEqual(
+    bounds[1]!.y + bounds[1]!.height,
+  );
 });
 
-test('skips disabled product buttons at both virtual-scroll keyboard boundaries', async ({ page }) => {
+test("skips disabled product buttons at both virtual-scroll keyboard boundaries", async ({
+  page,
+}) => {
   test.setTimeout(60_000);
-  await page.goto('/products');
-  await expect(page.getByTestId('product-count')).toHaveText('5000 products');
+  await page.goto("/products");
+  await expect(page.getByTestId("product-count")).toHaveText("5000 products");
 
-  const products = await page.request.get('/fixtures/products.json').then(response => response.json()) as
-    Array<{ stock: number }>;
-  const stocks = products.map(product => product.stock);
-  const viewport = page.getByRole('list', { name: 'Product results' });
+  const products = (await page.request
+    .get("/fixtures/products.json")
+    .then((response) => response.json())) as Array<{ stock: number }>;
+  const stocks = products.map((product) => product.stock);
+  const viewport = page.getByRole("list", { name: "Product results" });
   await loadRemainingProducts(page);
 
-  const endDisabledIndex = await findDisabledRenderedBoundary(viewport, stocks, 'end');
+  const endDisabledIndex = await findDisabledRenderedBoundary(
+    viewport,
+    stocks,
+    "end",
+  );
   expect(endDisabledIndex).toBeGreaterThan(0);
-  await expect(viewport.locator('[data-product-index]').last())
-    .toHaveAttribute('data-product-index', String(endDisabledIndex));
-  await viewport.locator(`[data-product-index="${endDisabledIndex - 1}"] button`).focus();
-  await page.keyboard.press('Tab');
-  await expect.poll(() => page.evaluate(() => Number(
-    document.activeElement?.closest<HTMLElement>('[data-product-index]')?.dataset['productIndex'] ?? -1,
-  ))).toBe(endDisabledIndex + 1);
+  await expect(viewport.locator("[data-product-index]").last()).toHaveAttribute(
+    "data-product-index",
+    String(endDisabledIndex),
+  );
+  await viewport
+    .locator(`[data-product-index="${endDisabledIndex - 1}"] button`)
+    .focus();
+  await page.keyboard.press("Tab");
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        Number(
+          document.activeElement?.closest<HTMLElement>("[data-product-index]")
+            ?.dataset["productIndex"] ?? -1,
+        ),
+      ),
+    )
+    .toBe(endDisabledIndex + 1);
 
-  const startDisabledIndex = await findDisabledRenderedBoundary(viewport, stocks, 'start');
+  const startDisabledIndex = await findDisabledRenderedBoundary(
+    viewport,
+    stocks,
+    "start",
+  );
   expect(startDisabledIndex).toBeGreaterThan(0);
-  await expect(viewport.locator('[data-product-index]').first())
-    .toHaveAttribute('data-product-index', String(startDisabledIndex));
-  await viewport.locator(`[data-product-index="${startDisabledIndex + 1}"] button`).focus();
-  await page.keyboard.press('Shift+Tab');
-  await expect.poll(() => page.evaluate(() => Number(
-    document.activeElement?.closest<HTMLElement>('[data-product-index]')?.dataset['productIndex'] ?? -1,
-  ))).toBe(startDisabledIndex - 1);
+  await expect(
+    viewport.locator("[data-product-index]").first(),
+  ).toHaveAttribute("data-product-index", String(startDisabledIndex));
+  await viewport
+    .locator(`[data-product-index="${startDisabledIndex + 1}"] button`)
+    .focus();
+  await page.keyboard.press("Shift+Tab");
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        Number(
+          document.activeElement?.closest<HTMLElement>("[data-product-index]")
+            ?.dataset["productIndex"] ?? -1,
+        ),
+      ),
+    )
+    .toBe(startDisabledIndex - 1);
 
-  expect(await findDisabledRenderedBoundary(viewport, stocks, 'end')).toBeGreaterThan(0);
-  const pendingTarget = await viewport.evaluate(element => {
-    const lastRow = [...element.querySelectorAll<HTMLElement>('[data-product-index]')].at(-1)!;
-    const source = lastRow.previousElementSibling!.querySelector('button')!;
+  expect(
+    await findDisabledRenderedBoundary(viewport, stocks, "end"),
+  ).toBeGreaterThan(0);
+  const pendingTarget = await viewport.evaluate((element) => {
+    const lastRow = [
+      ...element.querySelectorAll<HTMLElement>("[data-product-index]"),
+    ].at(-1)!;
+    const source = lastRow.previousElementSibling!.querySelector("button")!;
     source.focus({ preventScroll: true });
-    const handled = !source.dispatchEvent(new KeyboardEvent('keydown', {
-      key: 'Tab', bubbles: true, cancelable: true,
-    }));
-    document.querySelector<HTMLInputElement>('#search-products')!.focus();
-    return { handled, index: Number(lastRow.dataset['productIndex']) + 1 };
+    const handled = !source.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Tab",
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    document.querySelector<HTMLInputElement>("#search-products")!.focus();
+    return { handled, index: Number(lastRow.dataset["productIndex"]) + 1 };
   });
   expect(pendingTarget.handled).toBe(true);
-  await expect(viewport.locator(`[data-product-index="${pendingTarget.index}"]`)).toBeAttached();
-  await page.evaluate(() => new Promise<void>(resolve =>
-    requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
-  await expect(page.getByRole('textbox', { name: 'Search products' })).toBeFocused();
+  await expect(
+    viewport.locator(`[data-product-index="${pendingTarget.index}"]`),
+  ).toBeAttached();
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
+  await expect(
+    page.getByRole("textbox", { name: "Search products" }),
+  ).toBeFocused();
 });
 
-test('keeps product controls inside rows when the root text size is enlarged', async ({ page }) => {
+test("keeps product controls inside rows when the root text size is enlarged", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 320, height: 720 });
-  await page.goto('/products');
+  await page.goto("/products");
 
-  const viewport = page.getByRole('list', { name: 'Product results' });
-  const row = viewport.getByRole('listitem').first();
-  const card = row.locator('.product-card');
-  const button = card.getByRole('button');
+  const viewport = page.getByRole("list", { name: "Product results" });
+  const row = viewport.getByRole("listitem").first();
+  const card = row.locator(".product-card");
+  const button = card.getByRole("button");
   await expect(row).toBeVisible();
   expect((await row.boundingBox())?.height).toBe(176);
-  const stylesheet = await page.addStyleTag({ content: 'html { height: 100%; }' });
-  await stylesheet.evaluate(async style => {
-    await new Promise<void>(resolve =>
-      requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
-    (style as HTMLStyleElement).sheet!.insertRule('html { font-size: 200%; }');
+  const stylesheet = await page.addStyleTag({
+    content: "html { height: 100%; }",
+  });
+  await stylesheet.evaluate(async (style) => {
+    await new Promise<void>((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+    );
+    (style as HTMLStyleElement).sheet!.insertRule("html { font-size: 200%; }");
   });
   await expect(button).toBeVisible();
-  await expect.poll(() => row.boundingBox().then(bounds => bounds?.height)).toBeGreaterThan(176);
+  await expect
+    .poll(() => row.boundingBox().then((bounds) => bounds?.height))
+    .toBeGreaterThan(176);
   const [rowBounds, cardBounds, buttonBounds] = await Promise.all([
     row.boundingBox(),
     card.boundingBox(),
@@ -528,58 +822,107 @@ test('keeps product controls inside rows when the root text size is enlarged', a
   expect(buttonBounds).not.toBeNull();
   expect(rowBounds!.height).toBeGreaterThan(176);
   expect(buttonBounds!.x).toBeGreaterThanOrEqual(cardBounds!.x);
-  expect(buttonBounds!.x + buttonBounds!.width).toBeLessThanOrEqual(cardBounds!.x + cardBounds!.width);
+  expect(buttonBounds!.x + buttonBounds!.width).toBeLessThanOrEqual(
+    cardBounds!.x + cardBounds!.width,
+  );
   expect(buttonBounds!.y).toBeGreaterThanOrEqual(cardBounds!.y);
-  expect(buttonBounds!.y + buttonBounds!.height).toBeLessThanOrEqual(cardBounds!.y + cardBounds!.height);
+  expect(buttonBounds!.y + buttonBounds!.height).toBeLessThanOrEqual(
+    cardBounds!.y + cardBounds!.height,
+  );
 
   await page.setViewportSize({ width: 500, height: 720 });
-  await expect.poll(() => button.evaluate(element =>
-    element.getBoundingClientRect().right -
-    element.closest('.product-card')!.getBoundingClientRect().right,
-  )).toBeLessThanOrEqual(0);
+  await expect
+    .poll(() =>
+      button.evaluate(
+        (element) =>
+          element.getBoundingClientRect().right -
+          element.closest(".product-card")!.getBoundingClientRect().right,
+      ),
+    )
+    .toBeLessThanOrEqual(0);
 });
 
-test('selects and decodes responsive product image sources and keeps recycled images lazy', async ({ browser, baseURL }) => {
+test("selects and decodes responsive product image sources and keeps recycled images lazy", async ({
+  browser,
+  baseURL,
+}) => {
   for (const deviceScaleFactor of [1, 2]) {
     const context = await browser.newContext({ baseURL, deviceScaleFactor });
     const page = await context.newPage();
     try {
-      await page.goto('/products');
-      const firstImage = page.locator('.product-list-item').first().locator('img');
-      const webpSource = deviceScaleFactor === 1
-        ? /fixtures\/electronics-120\.webp$/
-        : /fixtures\/electronics-240\.webp$/;
+      await page.goto("/products");
+      const firstImage = page
+        .locator(".product-list-item")
+        .first()
+        .locator("img");
+      const webpSource =
+        deviceScaleFactor === 1
+          ? /fixtures\/electronics-120\.webp$/
+          : /fixtures\/electronics-240\.webp$/;
       const selectedWidth = deviceScaleFactor * 120;
-      await expect.poll(() => firstImage.evaluate(image => image.currentSrc)).toMatch(webpSource);
-      await expect.poll(() => firstImage.evaluate(async (image) => {
-        await image.decode();
-        return image.naturalWidth;
-      })).toBe(120);
+      await expect
+        .poll(() => firstImage.evaluate((image) => image.currentSrc))
+        .toMatch(webpSource);
+      await expect
+        .poll(() =>
+          firstImage.evaluate(async (image) => {
+            await image.decode();
+            return image.naturalWidth;
+          }),
+        )
+        .toBe(120);
 
       if (deviceScaleFactor === 2) {
-        await firstImage.locator('xpath=..').locator('source').evaluate(source => source.remove());
-        await expect.poll(() => firstImage.evaluate(image => image.currentSrc))
+        await firstImage
+          .locator("xpath=..")
+          .locator("source")
+          .evaluate((source) => source.remove());
+        await expect
+          .poll(() => firstImage.evaluate((image) => image.currentSrc))
           .toMatch(/fixtures\/electronics-240\.jpg$/);
-        await expect.poll(() => firstImage.evaluate(async (image) => {
-          await image.decode();
-          return image.naturalWidth;
-        })).toBe(120);
+        await expect
+          .poll(() =>
+            firstImage.evaluate(async (image) => {
+              await image.decode();
+              return image.naturalWidth;
+            }),
+          )
+          .toBe(120);
         await page.reload();
-        await expect.poll(() => firstImage.evaluate(image => image.currentSrc)).toMatch(webpSource);
+        await expect
+          .poll(() => firstImage.evaluate((image) => image.currentSrc))
+          .toMatch(webpSource);
       }
 
-      const viewport = page.getByRole('list', { name: 'Product results' });
+      const viewport = page.getByRole("list", { name: "Product results" });
       await loadRemainingProducts(page);
-      await viewport.evaluate((element: HTMLElement) => { element.scrollTop = 176 * 100; });
-      const recycledImage = viewport.locator('.product-list-item').first().locator('img');
-      await expect.poll(() => recycledImage.getAttribute('loading')).toBe('lazy');
-      await expect(recycledImage).not.toHaveAttribute('fetchpriority', 'high');
-      await expect.poll(async () => {
-        const images = await visibleProductImages(page);
-        return images.length > 0 && images.every(({ productNumber, currentSrc, naturalWidth }) =>
-          currentSrc.includes(`/fixtures/${productCategories[(productNumber - 1) % productCategories.length]}-`) &&
-          currentSrc.endsWith(`-${selectedWidth}.webp`) && naturalWidth === 120);
-      }).toBe(true);
+      await viewport.evaluate((element: HTMLElement) => {
+        element.scrollTop = 176 * 100;
+      });
+      const recycledImage = viewport
+        .locator(".product-list-item")
+        .first()
+        .locator("img");
+      await expect
+        .poll(() => recycledImage.getAttribute("loading"))
+        .toBe("lazy");
+      await expect(recycledImage).not.toHaveAttribute("fetchpriority", "high");
+      await expect
+        .poll(async () => {
+          const images = await visibleProductImages(page);
+          return (
+            images.length > 0 &&
+            images.every(
+              ({ productNumber, currentSrc, naturalWidth }) =>
+                currentSrc.includes(
+                  `/fixtures/${productCategories[(productNumber - 1) % productCategories.length]}-`,
+                ) &&
+                currentSrc.endsWith(`-${selectedWidth}.webp`) &&
+                naturalWidth === 120,
+            )
+          );
+        })
+        .toBe(true);
     } finally {
       await context.close();
     }

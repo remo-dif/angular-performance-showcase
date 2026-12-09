@@ -7,7 +7,12 @@ import {
   signal,
   viewChild,
 } from "@angular/core";
-import { Router, RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
+import {
+  Router,
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet,
+} from "@angular/router";
 
 interface NavItem {
   path: string;
@@ -24,7 +29,8 @@ interface NavItem {
 export class AppComponent {
   private readonly router = inject(Router);
   private readonly injector = inject(Injector);
-  private readonly routeContent = viewChild.required<ElementRef<HTMLElement>>("routeContent");
+  private readonly routeContent =
+    viewChild.required<ElementRef<HTMLElement>>("routeContent");
   protected readonly navigation = this.router.currentNavigation;
   readonly sidebarCollapsed = signal(false);
 
@@ -40,13 +46,20 @@ export class AppComponent {
   }
 
   protected focusRouteHeading(): void {
-    if (!this.router.lastSuccessfulNavigation() || this.navigation()?.trigger !== "imperative") return;
+    if (
+      !this.router.lastSuccessfulNavigation() ||
+      this.navigation()?.trigger !== "imperative"
+    )
+      return;
 
-    afterNextRender(() => {
-      const heading = this.routeContent().nativeElement.querySelector("h1");
-      if (!heading) return;
-      heading.tabIndex = -1;
-      heading.focus({ preventScroll: true });
-    }, { injector: this.injector });
+    afterNextRender(
+      () => {
+        const heading = this.routeContent().nativeElement.querySelector("h1");
+        if (!heading) return;
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      },
+      { injector: this.injector },
+    );
   }
 }

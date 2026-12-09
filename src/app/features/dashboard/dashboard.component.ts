@@ -1,6 +1,6 @@
-import { CurrencyPipe, DecimalPipe } from '@angular/common';
-import { httpResource } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { CurrencyPipe, DecimalPipe } from "@angular/common";
+import { httpResource } from "@angular/common/http";
+import { Component } from "@angular/core";
 
 interface CountByName {
   name: string;
@@ -16,11 +16,13 @@ interface DashboardSummary {
 }
 
 @Component({
-  selector: 'app-dashboard',
+  selector: "app-dashboard",
   imports: [CurrencyPipe, DecimalPipe],
-  templateUrl: './dashboard.component.html',
-  styleUrl: './dashboard.component.scss',
+  templateUrl: "./dashboard.component.html",
+  styleUrl: "./dashboard.component.scss",
 })
 export class DashboardComponent {
-  protected readonly summary = httpResource<DashboardSummary>(() => '/fixtures/dashboard-summary.json');
+  protected readonly summary = httpResource<DashboardSummary>(
+    () => "/fixtures/dashboard-summary.json",
+  );
 }

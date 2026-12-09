@@ -13,10 +13,15 @@ export class ProductApiService {
   private readonly apiUrl = "/fixtures/products.json";
   private readonly fullCatalogRequested = signal(false);
 
-  readonly previewResource = httpResource<CatalogPreview>(() => "/fixtures/products-preview.json");
-  readonly productsResource = httpResource<Product[]>(() => this.fullCatalogRequested() ? this.apiUrl : undefined, {
-    debugName: "ProductApiService.products",
-  });
+  readonly previewResource = httpResource<CatalogPreview>(
+    () => "/fixtures/products-preview.json",
+  );
+  readonly productsResource = httpResource<Product[]>(
+    () => (this.fullCatalogRequested() ? this.apiUrl : undefined),
+    {
+      debugName: "ProductApiService.products",
+    },
+  );
 
   loadFullCatalog(): void {
     if (this.productsResource.error()) {
