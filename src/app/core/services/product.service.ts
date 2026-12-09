@@ -1,13 +1,11 @@
-import { computed, inject, Injectable } from "@angular/core";
+import { computed, inject, Service } from "@angular/core";
 import { ProductApiService } from "../../data/products/product-api.service";
 import { Product } from "../../domain/products/product.model";
 import { ProductCatalogService } from "./product-catalog.service";
 
 export type { Product } from "../../domain/products/product.model";
 
-@Injectable({
-  providedIn: "root",
-})
+@Service()
 export class ProductService {
   private readonly productApi = inject(ProductApiService);
   private readonly catalog = inject(ProductCatalogService);

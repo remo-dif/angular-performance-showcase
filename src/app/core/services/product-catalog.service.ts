@@ -1,9 +1,7 @@
-import { Injectable } from "@angular/core";
+import { Service } from "@angular/core";
 import { Product } from "../../domain/products/product.model";
 
-@Injectable({
-  providedIn: "root",
-})
+@Service()
 export class ProductCatalogService {
   searchProducts(products: readonly Product[], query: string): Product[] {
     const normalizedQuery = query.trim().toLowerCase();

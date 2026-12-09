@@ -1,6 +1,6 @@
 import { CurrencyPipe, DecimalPipe } from '@angular/common';
 import { httpResource } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 
 interface CountByName {
   name: string;
@@ -18,7 +18,6 @@ interface DashboardSummary {
 @Component({
   selector: 'app-dashboard',
   imports: [CurrencyPipe, DecimalPipe],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
 })

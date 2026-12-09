@@ -1,5 +1,5 @@
 import { httpResource } from "@angular/common/http";
-import { Injectable, signal } from "@angular/core";
+import { Service, signal } from "@angular/core";
 import { Product } from "../../domain/products/product.model";
 
 interface CatalogPreview {
@@ -8,9 +8,7 @@ interface CatalogPreview {
   products: Product[];
 }
 
-@Injectable({
-  providedIn: "root",
-})
+@Service()
 export class ProductApiService {
   private readonly apiUrl = "/fixtures/products.json";
   private readonly fullCatalogRequested = signal(false);

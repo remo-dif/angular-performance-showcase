@@ -19,8 +19,8 @@
         enterkeyhint="search"
         aria-label="Search products"
         placeholder="Search products..."
-        [ngModel]="searchQuery()"
-        (ngModelChange)="updateSearchQuery($event)"
+        [value]="searchQuery()"
+        (input)="updateSearchQuery(searchField.value)"
         class="search-input"
       />
     </div>
@@ -29,8 +29,9 @@
       <label for="category">Category:</label>
       <select
         id="category"
-        [ngModel]="selectedCategory()"
-        (ngModelChange)="updateCategory($event)"
+        #categorySelect
+        [value]="selectedCategory()"
+        (change)="updateCategory(categorySelect.value)"
         class="category-select"
       >
         <option value="all">All Categories</option>

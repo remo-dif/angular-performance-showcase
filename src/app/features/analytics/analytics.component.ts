@@ -1,10 +1,9 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { loadOrders } from '../../data/orders';
 
 @Component({
   selector: 'app-analytics',
   imports: [],
-  changeDetection: ChangeDetectionStrategy.Default,
   templateUrl: './analytics.component.html',
   styleUrl: './analytics.component.scss',
 })

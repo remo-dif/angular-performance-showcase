@@ -1,6 +1,5 @@
 import {
   afterNextRender,
-  ChangeDetectionStrategy,
   Component,
   ElementRef,
   inject,
@@ -19,7 +18,6 @@ interface NavItem {
 @Component({
   selector: "app-root",
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
-  changeDetection: ChangeDetectionStrategy.OnPush, // Performance optimization
   templateUrl: "./app.component.html",
   styleUrl: "./app.component.scss",
 })

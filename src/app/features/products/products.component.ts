@@ -1,7 +1,6 @@
 import { DOCUMENT, NgOptimizedImage } from "@angular/common";
 import {
   afterNextRender,
-  ChangeDetectionStrategy,
   Component,
   computed,
   DestroyRef,
@@ -12,14 +11,12 @@ import {
 } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { CdkVirtualScrollViewport, ScrollingModule } from "@angular/cdk/scrolling";
-import { FormsModule } from "@angular/forms";
 import { animationFrameScheduler, filter, observeOn, Subscription, take } from "rxjs";
 import { type Product, ProductService } from "../../core/services/product.service";
 
 @Component({
   selector: "app-products",
-  imports: [FormsModule, NgOptimizedImage, ScrollingModule],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [NgOptimizedImage, ScrollingModule],
   templateUrl: "./products.component.html",
   styleUrl: "./products.component.scss",
 })

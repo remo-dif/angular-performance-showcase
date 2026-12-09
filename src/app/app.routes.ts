@@ -1,7 +1,4 @@
 import { Routes } from '@angular/router';
-import { DashboardComponent } from './features/dashboard/dashboard.component';
-import { SettingsComponent } from './features/settings/settings.component';
-import { NotFoundComponent } from './features/not-found/not-found.component';
 
 export const routes: Routes = [
   {
@@ -11,7 +8,7 @@ export const routes: Routes = [
   },
   {
     path: 'dashboard',
-    component: DashboardComponent,
+    loadComponent: () => import('./features/dashboard/dashboard.component').then(module => module.DashboardComponent),
     title: 'Dashboard | Performance Showcase'
   },
   {
@@ -31,12 +28,12 @@ export const routes: Routes = [
   },
   {
     path: 'settings',
-    component: SettingsComponent,
+    loadComponent: () => import('./features/settings/settings.component').then(module => module.SettingsComponent),
     title: 'Settings | Performance Showcase'
   },
   {
     path: '**',
-    component: NotFoundComponent,
+    loadComponent: () => import('./features/not-found/not-found.component').then(module => module.NotFoundComponent),
     title: '404 | Performance Showcase'
   }
 ];

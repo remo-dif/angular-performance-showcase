@@ -1,10 +1,9 @@
-import { ChangeDetectionStrategy, Component, linkedSignal, signal } from "@angular/core";
+import { Component, linkedSignal, signal } from "@angular/core";
 import { loadOrderPage } from "../../data/orders";
 
 @Component({
   selector: "app-orders",
   imports: [],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: "./orders.component.html",
   styleUrl: "./orders.component.scss",
 })
