@@ -13,6 +13,16 @@ pnpm start
 ```
 
 Open [localhost:4200](http://localhost:4200). The demo uses synthetic data.
+This is the development server; do not use it for Lighthouse measurements.
+
+For a production performance audit, build and serve the optimized output instead:
+
+```sh
+pnpm build:prod
+pnpm preview
+```
+
+Open [localhost:4300/dashboard](http://localhost:4300/dashboard) for the audit.
 
 ## Verify and measure
 
