@@ -481,6 +481,79 @@ throttling and the same applied network and cache settings.
   The production build and all 15 chart validations succeeded.
   No application behavior was changed during this assessment.
 
+## Step 10 — HTTP cache (`http-cache`)
+
+- **What changed:** At `159dded`, the production preview server serves Angular
+  hashed JS/CSS with `public, max-age=31536000, immutable`, unversioned
+  fixtures with `public, no-cache` and a content-derived SHA-256 ETag, and
+  the HTML shell with its existing `no-store` policy. A matching conditional
+  fixture request returns an empty 304 response with its validator and cache
+  policy. Validators are reused while file metadata is unchanged; changed
+  fixture contents generate a different ETag. The app code, payloads and
+  bundle hashes are unchanged. This policy applies to the local production
+  preview server, not the Angular development server or an external host.
+- **Method:** [Baseline](../results/24-http-cache-baseline-5d742b6/summary.md)
+  measured tooling-only commit `5d742b67459cae6bd7083f29f39db575052ae277`;
+  [candidate](../results/25-http-cache-159dded/summary.md) measures
+  `159dded97444469cffcf277257298435b00682f6`. Both ran
+  `pnpm measure --label <label> --cache`, seven cold/warm pairs per route.
+  Fresh browser context per pair, new document per visit, cache enabled,
+  service workers blocked, desktop viewport, CPU 4×, 150 ms latency,
+  204,800 bytes/s download and 84,375 bytes/s upload. The catalog expansion
+  metric begins at the load-more pointer event; the other metrics begin at
+  document navigation. Readiness asserts the expected fixture content.
+  The run reports Resource Timing transfer bytes through the ready frame
+  and CDP-reported HTTP 304 status. These byte values are the browser's
+  reported sizes, including its response-header accounting.
+
+### Time to ready frame (ms)
+
+| Scenario | Baseline cold median (min–max) | Baseline warm median (min–max) | Optimized cold median (min–max) | Optimized warm median (min–max) |
+| --- | ---: | ---: | ---: | ---: |
+| Dashboard | 2,301.60 (2,290.30–2,329.40) | 2,313.70 (2,288.60–2,330.90) | 2,311.80 (2,298.70–2,449.00) | 567.70 (558.10–594.50) |
+| Products preview | 2,962.30 (2,953.70–2,969.80) | 2,956.30 (2,938.00–2,997.00) | 2,945.70 (2,938.50–2,988.80) | 920.60 (912.80–969.30) |
+| Analytics | 2,840.20 (2,821.00–2,856.00) | 2,834.70 (2,823.70–2,857.10) | 2,838.70 (2,821.30–2,856.10) | 727.60 (704.50–1,154.90) |
+| Orders | 2,672.00 (2,649.40–2,689.30) | 2,668.90 (2,652.70–2,698.10) | 2,667.30 (2,659.00–2,691.70) | 737.20 (729.70–745.00) |
+| Products full catalog | 6,117.10 (6,109.10–6,127.50) | 6,119.20 (6,108.50–6,130.90) | 6,120.80 (6,112.10–6,133.80) | 219.70 (213.70–224.30) |
+
+### Transferred bytes and cache reuse
+
+| Scenario | Baseline cold bytes | Baseline warm bytes | Optimized cold bytes | Optimized warm bytes | Optimized warm zero-transfer hits | Optimized warm 304s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Dashboard | 332,671 | 332,671 | 332,671 | 4,399 | 5 | 1 |
+| Products preview | 394,936 | 394,936 | 394,936 | 5,599 | 5 | 5 |
+| Analytics | 377,974 | 377,974 | 377,974 | 4,699 | 6 | 2 |
+| Orders | 338,046 | 338,046 | 338,046 | 4,699 | 6 | 2 |
+| Products full catalog | 1,211,056 | 1,211,056 | 1,211,056 | 300 | 0 | 1 |
+
+All values are medians. Products preview transferred sizes vary with image
+loading by the readiness frame; the raw results and summaries preserve
+ranges. All four warm route visits transferred zero JS/CSS bytes on every
+candidate repetition. All baseline visits had zero cache hits and zero
+304 responses. Every candidate visit still checked the original fixture data.
+
+- **Verdict:** Keep. All five cold timing ranges overlap, so the benchmark
+  shows no clear change to cold loading. Every warm timing and transfer
+  weight improved with non-overlapping ranges. The full catalog is
+  revalidated instead of retransmitted. Analytics warm had one 1,154.90 ms
+  observation; it is retained and its cause is unknown. The results describe
+  the controlled browser navigation profile, not field Core Web Vitals.
+- **Verification:** The production HTTP regression test passed, including
+  immutable headers, fresh HTML, 304 headers and empty body, HEAD, same-size
+  fixture replacement returning a new ETag and 200, and missing resource
+  returning 404. Ten Angular unit tests, all 18 e2e tests and production build
+  passed. The first e2e attempt had a Products virtual focus timeout
+  (17/18 passed); the complete retry succeeded. The Products stylesheet
+  still exceeds its warning budget, and the Analytics zoneless unit test
+  emits the existing Zone.js test-polyfill warning.
+- **Environment:** Node 24.20.0, Chromium 151.0.7922.34, same Windows machine
+  on AC power (100% battery); no interactive browser or Windows Update worker
+  observed, six Node processes. Five precheck CPU samples: 3%, 2%, 3%, 20%,
+  10% before baseline and 2%, 1%, 2%, 4%, 5% before candidate. All 56 pairs
+  (112 visits) across baseline and candidate completed, plus the 28 catalog
+  expansion actions. No Lighthouse runs were included in this targeted cache
+  experiment.
+
 ## Follow-up — zoneless change detection
 
 Zoneless change detection is active at Reference point 3. To isolate its effect,

@@ -57,6 +57,41 @@ with the original loopback profile. To add or rerun only a specific interaction
 without repeating Lighthouse, use `pnpm measure --label <label> --interaction <scenario>`.
 The partial run's environment identifies its single scenario.
 
+For HTTP cache experiments, measure paired cold and warm visits to the
+production preview server:
+
+```sh
+pnpm measure --label http-cache --cache
+pnpm compare results/<baseline-directory> results/<candidate-directory>
+pnpm build:prod
+node --test scripts/serve-cache.test.mjs
+```
+
+The cache mode records seven pairs for Dashboard, Products, Analytics and
+Orders. Each pair uses a distinct Chromium context and two fresh documents in
+the same context, with browser cache enabled and service workers blocked. It
+does not use reload, history navigation or application state from the first
+document. Network throttling applies from navigation start (150 ms latency,
+204,800 bytes/s download, 84,375 bytes/s upload); CPU slowdown remains 4×.
+The routes wait for fixture-derived Dashboard metrics, rendered catalog preview
+and visible images, exact Analytics coordinates, or the first 50 Order rows.
+Products additionally measures the load-more action after the preview, in both
+documents. Each reported initial timing is from navigation start to the
+animation-frame readiness marker; catalog expansion starts at pointerdown.
+Resource Timing transfer bytes include resources completed in the interval.
+A zero-transfer entry with nonzero decoded body is a cache hit; actual 304
+responses are classified independently using CDP wire status. These are lab
+navigation timings, with no Lighthouse or interaction scenarios executed in
+cache mode.
+
+The preview server's policy caches Angular hashed JS/CSS for one year as
+immutable, revalidates unversioned fixtures on reuse with a content-derived
+ETag, and serves the HTML shell with no-store. Rebuilding a fixture changes
+its validator when its file metadata and contents change. Hosting outside the
+local preview server requires an equivalent cache policy on that host.
+The server regression test exercises 200, 304, same-size fixture replacement,
+HEAD and missing resources.
+
 For a diagnostic Chrome Performance capture, run the targeted benchmark with
 `--trace`:
 
