@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, computed } from "@angular/core";
 import { loadAnalyticsOrderTotals } from "../../data/orders";
 
 @Component({
@@ -10,7 +10,7 @@ import { loadAnalyticsOrderTotals } from "../../data/orders";
 export class AnalyticsComponent {
   readonly orderTotals = loadAnalyticsOrderTotals();
 
-  chartPoints(): string {
+  readonly chartPoints = computed(() => {
     const totals = this.orderTotals.value();
     const max = Math.max(1, ...totals);
     return totals
@@ -19,5 +19,5 @@ export class AnalyticsComponent {
           `${((index * 1000) / totals.length).toFixed(2)},${(240 - (total * 230) / max).toFixed(2)}`,
       )
       .join(" ");
-  }
+  });
 }
