@@ -257,11 +257,51 @@ for the first measurements of this version.
   without a pending-navigation cue. If this wait is noticeable under the
   planned browser network profile, measure route-level feedback separately.
 
+## Reference point 3 — current zoneless application
+
+The [reference-3 run](../results/17-reference-3-3024e28/summary.md) measures
+`3024e28de23874f9602013c3cb3e425a9c567b30`, following the UX fixes, zoneless
+runtime configuration, lazy Dashboard, and subsequent refactoring. All 21
+Lighthouse acquisitions and 75 interaction repetitions completed. This is a
+cumulative reference for the next experiments. Individual effects of the
+intervening changes require paired measurements.
+
+| Metric | Step 7 | Reference 3 |
+| --- | ---: | ---: |
+| Initial JS/CSS raw bytes | 371,155 | 322,275 |
+| Initial JS/CSS gzip bytes | 116,354 | 101,692 |
+| Dashboard LCP (ms) | 3,107.49 | 2,941.38 |
+| Products LCP (ms) | 3,713.67 | 3,486.67 |
+| Analytics LCP (ms) | 9,420.80 | 9,256.79 |
+| Analytics total byte weight (bytes) | 1,635,080 | 1,586,823 |
+| Analytics TBT (ms) | 17.50 | 16.50 |
+
+Sources: [Step 7 summary](../results/16-lazy-routes-71b3e4d/summary.md),
+[Reference 3 summary](../results/17-reference-3-3024e28/summary.md), and their
+respective bundle JSON files. All five Reference 3 interaction scenarios
+recorded zero action-window blocking and long tasks in every repetition.
+
+- **Environment:** Node 24.20.0, Chromium 151.0.7922.34, Lighthouse 12.8.2,
+  mobile simulated throttling and desktop Playwright 4× CPU slowdown. The
+  machine was connected to AC (82% battery), no browser or Windows Update
+  worker was observed, and 14 Node processes remained open. Five CPU load
+  samples before the run were 1%, 0%, 2%, 0%, and 1%.
+- **Verification:** 9 unit tests and 16 Playwright tests passed, and the
+  production build succeeded. The initial Playwright attempt required
+  reinstalling the pinned Chromium browser. The Products component stylesheet
+  exceeded its 6.00 kB warning budget (7.75 kB).
+- **Next experiment:** Reduce Analytics input to the order totals required by
+  the existing chart. Establish chart readiness and parsing diagnostics before
+  comparing. The current navigation benchmark ends at the Analytics heading,
+  and the recorded Lighthouse LCP element is also the heading. Neither records
+  the time until the chart is rendered. Use the same seeded values and chart
+  geometry as correctness constraints.
+
 ## Follow-up — zoneless change detection
 
-Measure zoneless change detection as a separate intervention after the catalog
-steps. Compare consecutive commits that differ only in Angular's change
-detection configuration and the Zone.js runtime polyfill. Use the same
+Zoneless change detection is active at Reference point 3. To isolate its effect,
+compare two equivalent code states that differ only in the change detection
+configuration and the Zone.js runtime polyfill. Use the same
 fixtures, browser, throttling, and scenarios for both runs. Keep Reference
 point 2 as the cumulative comparison.
 
