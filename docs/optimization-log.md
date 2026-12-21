@@ -638,6 +638,88 @@ candidate repetition. All baseline visits had zero cache hits and zero
   this targeted comparison. The Angular bundle hashes and raw sizes
   are identical across the three modes.
 
+## Step 12 — Build-time Brotli 11 (`brotli-quality`)
+
+- **Change:** `pnpm build:prod` now generates Brotli quality 11
+  representations for eligible text resources in the sibling
+  `dist/angular-performance-showcase/brotli/` directory, outside the
+  preview's public document root. The manifest records original and compressed
+  hashes and byte counts per asset. The preview loads matching precomputed
+  bytes and prepares Gzip level 6. A missing, corrupt or changed Brotli
+  artifact uses the quality-6 runtime fallback. Cache policy, content
+  negotiation, ETags, identity ranges and binary image handling are preserved.
+- **Method:** [Brotli 6](../results\29-brotli-6-9179f14/summary.md) and
+  [Brotli 11](../results\30-brotli-11-9179f14/summary.md) both measure commit
+  `9179f14e0640c898bd032da1022f1b164741be2e`. Run order was quality 6 then quality 11.
+  Commands were `pnpm measure --label brotli-6 --cache --compression br --brotli-quality 6`
+  and `pnpm measure --label brotli-11 --cache --compression br --brotli-quality 11`.
+  Each run had seven cold/warm pairs per route, desktop Chromium,
+  CPU 4×, 150 ms latency, 204,800 bytes/s download and 84,375 bytes/s upload.
+  All 56 pairs (112 initial visits) and 28 full catalog actions succeeded.
+  Every one of the 414 original asset hashes and the initial bundle reports
+  matched. Each server loaded all 414 manifest entries with zero runtime
+  fallback, and the benchmark asserted actual Brotli responses.
+
+### Ready frame (ms), median (min–max)
+
+| Scenario | Brotli 6 cold | Brotli 11 cold | Brotli 6 warm | Brotli 11 warm |
+| --- | ---: | ---: | ---: | ---: |
+| Dashboard | 1,216.2 (1,205.3–1,256.0) | 1,178.7 (1,169.5–1,200.8) | 591.2 (567.7–597.4) | 570.8 (559.7–628.8) |
+| Products preview | 1,637.1 (1,625.8–1,729.4) | 1,588.8 (1,577.0–1,621.8) | 1,018.6 (912.3–1,081.8) | 989.2 (945.9–1,073.6) |
+| Analytics | 1,638.0 (1,592.7–1,709.4) | 1,555.1 (1,539.4–1,573.6) | 746.3 (713.5–803.6) | 717.7 (700.9–726.5) |
+| Orders | 1,580.6 (1,544.2–1,720.7) | 1,515.9 (1,503.1–1,540.1) | 758.3 (738.4–765.0) | 742.7 (727.3–763.4) |
+| Products full catalog | 450.4 (446.9–458.7) | 389.7 (387.3–394.0) | 235.1 (222.5–246.0) | 232.9 (223.4–236.7) |
+
+### Transferred bytes, median
+
+| Scenario | Brotli 6 cold | Brotli 11 cold | Brotli 6 warm | Brotli 11 warm |
+| --- | ---: | ---: | ---: | ---: |
+| Dashboard | 103,717 | 95,518 | 2,117 | 1,954 |
+| Products preview | 123,164 | 113,866 | 3,017 | 2,854 |
+| Analytics | 123,657 | 113,299 | 2,417 | 2,254 |
+| Orders | 105,448 | 97,150 | 2,417 | 2,254 |
+| Products full catalog | 50,614 | 37,547 | 300 | 300 |
+
+### Build and server preparation
+
+| Metric | Brotli 6 | Brotli 11 |
+| --- | ---: | ---: |
+| Eligible original bytes | 4,192,190 | 4,192,190 |
+| Encoded bytes across eligible assets | 556,782 | 468,091 |
+| Full catalog encoded bytes | 50,314 | 37,247 |
+| Total production build (ms), one run | 6,264.37 | 12,608.67 |
+| Brotli preparation in production build (ms) | 1,603.19 | 7,729.26 |
+| Server preparation (ms), one run | 108.99 | 144.32 |
+| Repeated compression of existing build (ms), min–max (2 samples) | 567.83–618.57 | 6,184.23–6,689.51 |
+
+Per-asset manifests are in [quality 6](../results\29-brotli-6-9179f14/brotli.json)
+and [quality 11](../results\30-brotli-11-9179f14/brotli.json).
+Two additional compression-only runs per quality
+([6](../results\29-brotli-6-9179f14/build-repeat.json), [11](../results\30-brotli-11-9179f14/build-repeat.json))
+used the existing browser output in order 11, 6, 6, 11. All encoded
+hashes and byte counts reproduced exactly. These repeats exclude Angular
+compilation and fixture generation. Build and startup timings are excluded
+from browser readiness timings.
+
+- **Verdict:** Keep quality 11 as the production build default. It reduced
+  eligible encoded bytes by 15.9% and full catalog encoded bytes by
+  26.0% versus quality 6. Cold ready-frame ranges were
+  disjoint in favor of quality 11 across all five scenarios in this session.
+  Warm timing ranges overlap across all scenarios. Warm initial visits
+  transfer zero JS/CSS bytes and the warm full catalog remains one 304
+  response with 300 transferred bytes. Product preview image completion
+  varies slightly across repetitions. Quality 11 took longer to compress,
+  including the repeated compression-only runs, and the cost is paid during
+  the build. Both server preparation timings are single observations.
+- **Environment and verification:** Node 24.20.0, Chromium 151.0.7922.34,
+  Windows, Intel Core i7-13650HX. No Brave processes, seven Node processes
+  before each run. CPU load samples were 5.7%, 0%, 2.8%, 1.2%, 7.9%
+  before quality 6 and 14%, 9.9%, 0%, 1.9%, 0% before quality 11.
+  Power source was not conclusively recorded. Three HTTP regression tests,
+  ten Angular unit tests, 18 e2e tests and production build passed.
+  The existing Products stylesheet budget and test-only Zone.js warnings
+  remain. No Lighthouse measurement or external hosting was included.
+
 ## Follow-up — zoneless change detection
 
 Zoneless change detection is active at Reference point 3. To isolate its effect,

@@ -1,0 +1,22 @@
+{
+  "environment": {
+    "gitSha": "9179f14e0640c898bd032da1022f1b164741be2e",
+    "node": "v24.20.0",
+    "os": "win32 10.0.26300 x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "brotliQuality": 11
+  },
+  "command": "prepareBrotli on the existing production browser output",
+  "samples": [
+    {
+      "date": "2026-12-21T21:04:11.822Z",
+      "preparationMs": 6184.225600000001,
+      "fileCount": 414
+    },
+    {
+      "date": "2026-12-21T21:04:19.200Z",
+      "preparationMs": 6689.512600000001,
+      "fileCount": 414
+    }
+  ]
+}
