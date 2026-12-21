@@ -96,6 +96,9 @@ test('negotiates Brotli and Gzip with representation-specific validators', async
     const identity = await wireRequest(url, { 'Accept-Encoding': 'identity' });
     const gz = await wireRequest(url, { 'Accept-Encoding': 'br;q=0, gzip' });
     const br = await wireRequest(url, { 'Accept-Encoding': 'gzip;q=0.8, br' });
+    const automatic = await wireRequest(url, { 'Accept-Encoding': 'gzip, br' });
+    assert.equal(automatic.headers['content-encoding'], 'br');
+    assert.equal(automatic.headers.etag, br.headers.etag);
 
     for (const [result, encoding, decode] of [
       [identity, undefined, bytes => bytes],

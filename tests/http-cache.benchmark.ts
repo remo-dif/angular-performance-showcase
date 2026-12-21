@@ -176,7 +176,7 @@ async function visit(context: BrowserContext, route: Route, cpuThrottlingRate: n
         .map(entry => entry.toJSON() as ResourceSample),
     );
     const sameOrigin = [...requests.values()].filter(entry => entry.url.startsWith(new URL(page.url()).origin + "/"));
-    if (compression) {
+    if (compression && compression !== "auto") {
       // Verify the actual response variant, including fresh and cached JS/JSON.
       const textResources = resources.filter(resource =>
         resource.decodedBodySize >= 1024 &&

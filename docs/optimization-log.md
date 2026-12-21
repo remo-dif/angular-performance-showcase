@@ -554,6 +554,90 @@ candidate repetition. All baseline visits had zero cache hits and zero
   expansion actions. No Lighthouse runs were included in this targeted cache
   experiment.
 
+## Step 11 — HTTP compression (`http-compression`)
+
+- **What changed:** At `279c83a`, the production preview prepares smaller
+  Gzip (level 6) and Brotli (quality 6) representations in memory for text
+  assets of at least 1,024 bytes. It negotiates the client's
+  Accept-Encoding preferences, prioritizes Brotli at equal quality, sets
+  Content-Encoding and Vary appropriately, and derives fixture ETags from
+  the selected representation bytes. File metadata changes invalidate
+  cached representations. Images and small responses retain identity
+  encoding, and byte ranges use the original representation. The HTML
+  no-store policy, immutable bundle policy and fixture revalidation
+  semantics remain active.
+- **Method:** [Identity](../results/27-http-compression-identity-279c83a/summary.md),
+  [Gzip](../results/26-http-compression-gzip-279c83a/summary.md), and
+  [Brotli](../results/28-http-compression-br-279c83a/summary.md) were
+  measured at the same commit
+  `279c83aff5c259174270756ef636c0f3b0639f78`. Commands use
+  `pnpm measure --label http-compression-<encoding> --cache --compression <encoding>`.
+  Run order was Gzip, identity, Brotli. All modes preserve browser cache
+  and use the same production app and readiness rules as Step 10
+  (seven cold/warm pairs per route, desktop Chromium, 4× CPU, 150 ms
+  latency, 204,800 bytes/s download and 84,375 bytes/s upload). The test
+  verifies each eligible text response's actual encoding. The fresh
+  identity run controls for the new server implementation.
+
+### Time to ready frame (ms), median (min–max)
+
+| Scenario | Identity cold | Gzip cold | Brotli cold | Identity warm | Gzip warm | Brotli warm |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Dashboard | 2,321.4 (2,314.0–2,369.7) | 1,235.1 (1,214.7–1,267.0) | 1,206.4 (1,186.3–1,221.4) | 586.3 (565.8–596.6) | 562.3 (558.0–587.4) | 568.6 (558.9–586.1) |
+| Products preview | 2,955.8 (2,943.5–2,968.3) | 1,654.5 (1,627.4–1,676.4) | 1,640.1 (1,608.6–1,658.2) | 1,025.6 (1,003.3–1,066.8) | 1,003.6 (972.7–1,157.1) | 998.3 (958.3–1,063.6) |
+| Analytics | 2,843.4 (2,824.3–2,866.9) | 1,619.5 (1,616.1–1,655.2) | 1,604.1 (1,582.4–1,633.0) | 841.2 (788.0–871.6) | 716.8 (695.8–742.4) | 706.6 (701.3–742.5) |
+| Orders | 2,671.9 (2,665.3–2,680.8) | 1,559.8 (1,541.1–1,696.6) | 1,551.0 (1,536.9–1,685.9) | 878.1 (805.9–925.1) | 732.4 (727.3–787.8) | 730.7 (706.2–754.8) |
+| Products full catalog | 6,153.0 (6,147.5–6,176.2) | 588.1 (582.9–596.1) | 450.5 (444.6–453.0) | 231.2 (219.6–235.6) | 229.9 (224.2–233.3) | 229.9 (216.9–242.9) |
+
+### Transferred bytes, median
+
+| Scenario | Identity cold | Gzip cold | Brotli cold | Identity warm | Gzip warm | Brotli warm |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Dashboard | 332,671 | 107,803 | 103,717 | 4,399 | 2,321 | 2,117 |
+| Products preview | 394,936 | 127,603 | 123,164 | 5,599 | 3,221 | 3,017 |
+| Analytics | 377,974 | 127,842 | 123,657 | 4,699 | 2,621 | 2,417 |
+| Orders | 338,046 | 109,606 | 105,448 | 4,699 | 2,621 | 2,417 |
+| Products full catalog | 1,211,056 | 78,060 | 50,614 | 300 | 300 | 300 |
+
+- **Verdict:** Keep automatic negotiation with Brotli preferred and Gzip
+  supported. Both compressed modes improve cold timing in every scenario
+  with non-overlapping ranges versus identity. Brotli transfers fewer
+  bytes than Gzip in every cold scenario. Their timing ranges overlap
+  for the four initial page loads, while full catalog cold timing clearly
+  favors Brotli. Warm timings overlap between the compressed modes in
+  every scenario; the warm catalog remains one 304 and 300 transfer
+  bytes. All warm initial visits have zero JS/CSS transfer bytes.
+  Analytics and Orders warm timings are lower than the same-run identity
+  control, but the prior Step 10 identity warm medians (727.60 and 737.20 ms)
+  were already near these values. Treat the observed warm timings in
+  context of run variability; cold transfer reductions are the primary
+  benefit. Products preview image readiness can include different
+  offscreen image requests, so the raw ranges remain visible in the results.
+- **Preparation cost:** The environment records server start and
+  representation preparation of 401.85 ms (Gzip), 402.08 ms (identity),
+  and 432.54 ms (Brotli). Both compressed variants are prepared before
+  navigation in all three modes. Browser measurements exclude that
+  startup cost. This is a local production preview policy, with cached
+  representations held in memory; deployment requires equivalent host
+  compression. The test does not measure continuous compression CPU cost,
+  because compression occurs before serving or when a text file changes.
+- **Verification:** Both HTTP regression tests passed, including
+  byte-for-byte decompression, Accept-Encoding preference and exclusion,
+  representation-specific ETags and 304, same-size fixture replacement,
+  HEAD, identity ranges, uncompressed images and immutable bundle policy.
+  Ten Angular unit tests, 18 e2e tests and production build passed. The
+  first complete E2E run had a Products virtual focus timeout (17/18
+  passed); the complete retry passed. Existing stylesheet budget and
+  test-only Zone.js warnings remain.
+- **Environment:** Node 24.20.0, Chromium 151.0.7922.34, same Windows
+  machine on AC power (100% battery); no interactive browser or Windows
+  Update worker observed, six Node processes. Pre-run CPU load samples
+  were 1%, 0%, 5%, 2%, 4% (Gzip); 2%, 3%, 1%, 1%, 0% (identity); and
+  3%, 4%, 3%, 3%, 1% (Brotli). All 84 pairs (168 initial visits) and 42
+  full catalog actions completed. No Lighthouse runs were included in
+  this targeted comparison. The Angular bundle hashes and raw sizes
+  are identical across the three modes.
+
 ## Follow-up — zoneless change detection
 
 Zoneless change detection is active at Reference point 3. To isolate its effect,

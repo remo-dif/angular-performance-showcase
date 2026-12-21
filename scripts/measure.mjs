@@ -89,7 +89,7 @@ const environment = {
   ...(interaction ? { interactionOnly: interaction } : {}),
   ...(trace ? { performanceTracing: true } : {}),
   ...(cache ? { cacheBenchmark: true } : {}),
-  ...(compression ? { httpCompression: compression } : {}),
+  httpCompression: compression ?? 'auto',
 };
 await browser.close();
 

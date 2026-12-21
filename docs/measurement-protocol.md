@@ -92,6 +92,33 @@ local preview server requires an equivalent cache policy on that host.
 The server regression test exercises 200, 304, same-size fixture replacement,
 HEAD and missing resources.
 
+To compare HTTP content encodings under the cache benchmark:
+
+```sh
+pnpm measure --label http-compression-identity --cache --compression identity
+pnpm measure --label http-compression-gzip --cache --compression gzip
+pnpm measure --label http-compression-br --cache --compression br
+```
+
+All three modes use the same production app and HTTP cache policy.
+The option restricts the server's available text encodings; the browser
+still advertises its real Accept-Encoding values. Each visit asserts the
+selected response encoding for eligible text resources, and records
+encoded, decoded and transferred byte sizes. The default server mode
+negotiates Brotli or Gzip according to client preferences, with Brotli
+preferred at equal quality. It prepares both representations in memory
+before listening (Gzip level 6 and Brotli quality 6), retaining only
+compression that saves bytes on text files of at least 1,024 bytes.
+Images and small files retain their original bytes. Changed text files
+invalidate cached representations. Vary and representation-specific
+fixture ETags preserve correct HTTP revalidation. Byte ranges use the
+identity representation. HTML remains no-store and hashed bundle cache
+directives remain unchanged.
+
+Server preparation time is recorded separately from browser timings in
+the explicit encoding comparisons. For deployment elsewhere, configure
+equivalent compression and caching on the actual production host.
+
 For a diagnostic Chrome Performance capture, run the targeted benchmark with
 `--trace`:
 
