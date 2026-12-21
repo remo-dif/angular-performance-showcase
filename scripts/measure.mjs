@@ -15,12 +15,16 @@ import { lighthouseAudits, lcpSelector, summarize } from './summary.mjs';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 const gitSha = git('rev-parse', 'HEAD');
-const { values: { label, interaction, trace, cache } } = parseArgs({ options: {
+const { values: { label, interaction, trace, cache, compression } } = parseArgs({ options: {
   label: { type: 'string', default: 'baseline' },
   interaction: { type: 'string' },
   trace: { type: 'boolean', default: false },
   cache: { type: 'boolean', default: false },
+  compression: { type: 'string' },
 } });
+if (compression && (!cache || !['identity', 'gzip', 'br'].includes(compression))) {
+  throw new Error('Use --compression identity, gzip or br with --cache.');
+}
 if (cache && (interaction || trace)) {
   throw new Error('Use --cache by itself for cold/warm navigation measurements.');
 }
@@ -85,6 +89,7 @@ const environment = {
   ...(interaction ? { interactionOnly: interaction } : {}),
   ...(trace ? { performanceTracing: true } : {}),
   ...(cache ? { cacheBenchmark: true } : {}),
+  ...(compression ? { httpCompression: compression } : {}),
 };
 await browser.close();
 
@@ -107,10 +112,11 @@ for (const directory of cache ? ['cache'] : ['lighthouse', 'interactions']) {
   await mkdir(`${output}/${directory}`, { recursive: true });
 }
 const save = (path, data) => writeFile(`${output}/${path}`, JSON.stringify(data, null, 2) + '\n');
-await save('bundle.json', { environment, chunks: await bundleReport() });
-
-const { server, url } = await serve();
+const preparationStarted = performance.now();
+const { server, url } = await serve(0, { compression });
 try {
+  if (compression) environment.serverPreparationMs = performance.now() - preparationStarted;
+  await save('bundle.json', { environment, chunks: await bundleReport() });
   Object.assign(process.env, {
     BENCHMARK_URL: url,
     BENCHMARK_OUTPUT: output,

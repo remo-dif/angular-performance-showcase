@@ -39,6 +39,7 @@ export async function summarize(directory) {
     const fields = [
       ['Ready frame (ms)', 'readyMs'],
       ['Transfer bytes', 'transferBytes'],
+      ...(environment.httpCompression ? [['Encoded body bytes', 'encodedBodyBytes'], ['Decoded body bytes', 'decodedBodyBytes']] : []),
       ['Fixture transfer bytes', 'fixtureTransferBytes'],
       ['JS/CSS transfer bytes', 'jsCssTransferBytes'],
       ['Resources', 'resourceCount'],

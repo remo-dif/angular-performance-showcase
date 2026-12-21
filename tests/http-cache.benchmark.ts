@@ -20,6 +20,7 @@ interface NetworkRequest {
   servedFromCache?: boolean;
   encodedDataLength?: number;
   cacheControl?: string;
+  contentEncoding?: string;
 }
 
 interface ResourceSample {
@@ -42,6 +43,8 @@ function metrics(resources: ResourceSample[], requests: NetworkRequest[], readyM
   return {
     readyMs: readyMs - startMs,
     transferBytes: transferred(relevant),
+    encodedBodyBytes: relevant.reduce((sum, entry) => sum + entry.encodedBodySize, 0),
+    decodedBodyBytes: relevant.reduce((sum, entry) => sum + entry.decodedBodySize, 0),
     fixtureTransferBytes: transferred(relevant.filter(entry => new URL(entry.name).pathname.startsWith("/fixtures/"))),
     jsCssTransferBytes: transferred(relevant.filter(entry => /\.(js|css)$/.test(new URL(entry.name).pathname))),
     resourceCount: relevant.length,
@@ -50,7 +53,7 @@ function metrics(resources: ResourceSample[], requests: NetworkRequest[], readyM
   };
 }
 
-async function visit(context: BrowserContext, route: Route, cpuThrottlingRate: number, chartPoints: string) {
+async function visit(context: BrowserContext, route: Route, cpuThrottlingRate: number, chartPoints: string, compression?: string) {
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);
   const requests = new Map<string, NetworkRequest>();
@@ -67,6 +70,8 @@ async function visit(context: BrowserContext, route: Route, cpuThrottlingRate: n
     entry.fromDiskCache = event.response.fromDiskCache;
     entry.cacheControl = Object.entries(event.response.headers)
       .find(([name]) => name.toLowerCase() === "cache-control")?.[1] as string | undefined;
+    entry.contentEncoding = Object.entries(event.response.headers)
+      .find(([name]) => name.toLowerCase() === "content-encoding")?.[1] as string | undefined;
   });
   cdp.on("Network.responseReceivedExtraInfo", event => {
     record(event.requestId).wireStatus = event.statusCode;
@@ -171,6 +176,18 @@ async function visit(context: BrowserContext, route: Route, cpuThrottlingRate: n
         .map(entry => entry.toJSON() as ResourceSample),
     );
     const sameOrigin = [...requests.values()].filter(entry => entry.url.startsWith(new URL(page.url()).origin + "/"));
+    if (compression) {
+      // Verify the actual response variant, including fresh and cached JS/JSON.
+      const textResources = resources.filter(resource =>
+        resource.decodedBodySize >= 1024 &&
+        (resource.initiatorType === "navigation" || /\.(js|css|json)$/.test(new URL(resource.name).pathname)),
+      );
+      expect(textResources.length).toBeGreaterThan(0);
+      for (const resource of textResources) {
+        const response = sameOrigin.find(request => request.url === resource.name);
+        expect(response?.contentEncoding ?? "identity", resource.name).toBe(compression);
+      }
+    }
     return {
       initial: metrics(resources, sameOrigin, readyMs),
       ...(fullCatalog ? { fullCatalog: metrics(resources, sameOrigin, fullCatalog.readyMs, fullCatalog.startMs) } : {}),
@@ -198,9 +215,9 @@ for (const route of routes) {
       });
       const repetition: Record<string, unknown> = { run };
       try {
-        repetition.cold = await visit(context, route, environment.interactionCpuThrottlingRate, chartPoints);
+        repetition.cold = await visit(context, route, environment.interactionCpuThrottlingRate, chartPoints, environment.httpCompression);
         // Same HTTP cache but a fresh document, without a reload or history restoration.
-        repetition.warm = await visit(context, route, environment.interactionCpuThrottlingRate, chartPoints);
+        repetition.warm = await visit(context, route, environment.interactionCpuThrottlingRate, chartPoints, environment.httpCompression);
       } catch (error) {
         repetition.error = String(error);
       } finally {
