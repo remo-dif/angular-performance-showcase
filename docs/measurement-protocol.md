@@ -33,9 +33,10 @@ Playwright uses its Desktop Chrome viewport preset, a fresh context and page,
 and 4× CPU throttling via CDP in each of 15 repetitions per scenario. Every
 repetition expands the catalog preview before timing starts, then waits for
 the local images. Lighthouse still loads the catalog from a fresh page. The
-five actions are typing `1`, typing `cat` as three key presses spaced
+six actions are typing `1`, typing `cat` as three key presses spaced
 by at least 50 ms, selecting Books by keyboard, navigating to the Analytics
-heading, and navigating until the first Orders page renders. Search counts
+heading, navigating until the Analytics chart has nonempty SVG coordinates,
+and navigating until the first Orders page renders. Search counts
 and the first-page row count are asserted against the generated fixtures.
 Starting with the debounce baseline, search readiness also checks the applied
 query via `data-applied-query` on the count element. The input value can update
@@ -43,6 +44,18 @@ before the filter runs, and the expected count can match the pre-search count.
 Use runs with the same readiness rule to compare search ready-frame timing.
 The `orders-first-page` scenario has a different endpoint from the historical
 `orders` scenario, which waited for the full table. Treat them as separate metrics.
+
+The `analytics-chart` scenario applies CDP network throttling after setup:
+150 ms latency, 204,800 bytes/s download and 84,375 bytes/s upload, with cache
+disabled. CPU throttling remains 4×. Its readiness frame follows the first
+nonempty polyline; the test subsequently asserts all 10,000 coordinates against
+the original order fixture. Each repetition records the actual data resource's
+timing and encoded, decoded, and transferred sizes. Response-end-to-ready-frame
+includes parsing, Angular updates and frame scheduling, so it is not isolated
+JSON parsing time. The `navigation` scenario continues to measure the heading
+with the original loopback profile. To add or rerun only a specific interaction
+without repeating Lighthouse, use `pnpm measure --label <label> --interaction <scenario>`.
+The partial run's environment identifies its single scenario.
 
 Action-to-ready-frame starts at the first keydown or pointerdown timestamp
 and ends on the frame after the expected DOM state is detected. This interval
@@ -75,7 +88,7 @@ are gzipped under the ignored `.lighthouse-reports/<run-directory>/`.
 
 These are lab measurements. Lighthouse uses simulated mobile throttling and the
 interaction benchmark slows the desktop CPU via CDP and uses the loopback
-network without simulation. Frame timing is a readiness proxy. Field INP
+network without simulation except for the separately configured Analytics chart scenario. Frame timing is a readiness proxy. Field INP
 needs real user data. In development, add `?vitals=1` to log
 attributed Web Vitals to the browser console.
 

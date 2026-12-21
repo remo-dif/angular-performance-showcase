@@ -34,7 +34,8 @@ export async function summarize(directory) {
   const read = async path => JSON.parse(await readFile(`${directory}/${path}`, 'utf8'));
   const { environment, chunks } = await read('bundle.json');
   const lighthouse = new Map();
-  for (const file of (await readdir(`${directory}/lighthouse`)).filter(name => name.endsWith('.json')).sort()) {
+  const lighthouseFiles = environment.interactionOnly ? [] : await readdir(`${directory}/lighthouse`);
+  for (const file of lighthouseFiles.filter(name => name.endsWith('.json')).sort()) {
     const scenario = file.replace(/-\d+\.json$/, '');
     const sample = await read(`lighthouse/${file}`);
     const report = sample.report ?? sample;
