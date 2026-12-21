@@ -68,6 +68,9 @@ await Promise.all([
     products: products.slice(0, 50),
   })),
   writeFile('generated/orders.json', JSON.stringify(orders)),
+  writeFile('generated/analytics-order-totals.json', JSON.stringify(
+    orders.slice(0, 10000).map(order => order.total),
+  )),
   ...Array.from({ length: orderPageCount }, (_, index) =>
     writeFile(`generated/orders-pages/${index + 1}.json`, JSON.stringify({
       total: orders.length,

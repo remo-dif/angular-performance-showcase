@@ -17,8 +17,8 @@ export function loadOrderPage(page: () => number) {
   return httpResource<OrderPage>(() => `/fixtures/orders-pages/${page()}.json`);
 }
 
-export function loadOrders() {
-  return httpResource<Order[]>(() => "/fixtures/orders.json", {
+export function loadAnalyticsOrderTotals() {
+  return httpResource<number[]>(() => "/fixtures/analytics-order-totals.json", {
     defaultValue: [],
   });
 }

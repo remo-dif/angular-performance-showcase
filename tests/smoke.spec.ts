@@ -247,6 +247,46 @@ test("loads the dashboard and feature routes", async ({ page }) => {
   expect(consoleErrors).toEqual([]);
 });
 
+test("loads the Analytics chart using only the required order totals", async ({ page }) => {
+  const fixtures: string[] = [];
+  page.on("request", (request) => {
+    const path = new URL(request.url()).pathname;
+    if (path.startsWith("/fixtures/")) fixtures.push(path);
+  });
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/fixtures/analytics-order-totals.json", async (route) => {
+    await held;
+    await route.continue();
+  });
+  try {
+    await page.goto("/analytics", { waitUntil: "domcontentloaded" });
+    await expect(page.getByText("Loading order totals...")).toBeVisible();
+    await expect(page.getByTestId("order-chart")).toHaveCount(0);
+    release();
+    await expect(page.getByTestId("order-chart")).toHaveAttribute(
+      "points",
+      await expectedChartPoints(),
+    );
+    expect(fixtures.filter((path) => path === "/fixtures/analytics-order-totals.json")).toHaveLength(1);
+    expect(fixtures).not.toContain("/fixtures/orders.json");
+  } finally {
+    release();
+  }
+});
+
+test("shows the Analytics error when the totals request fails", async ({ page }) => {
+  await page.route("**/fixtures/analytics-order-totals.json", (route) =>
+    route.fulfill({ status: 503 }),
+  );
+  await page.goto("/analytics");
+  await expect(page.getByRole("alert")).toHaveText("Could not load order totals.");
+  await expect(page.getByTestId("order-chart")).toHaveCount(0);
+  await expect(page.getByText("Loading order totals...")).toHaveCount(0);
+});
+
 test("shows loading during a dashboard retry and recovers after failure", async ({
   page,
 }) => {

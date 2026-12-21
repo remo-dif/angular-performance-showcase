@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { loadOrders } from "../../data/orders";
+import { loadAnalyticsOrderTotals } from "../../data/orders";
 
 @Component({
   selector: "app-analytics",
@@ -8,15 +8,15 @@ import { loadOrders } from "../../data/orders";
   styleUrl: "./analytics.component.scss",
 })
 export class AnalyticsComponent {
-  readonly orders = loadOrders();
+  readonly orderTotals = loadAnalyticsOrderTotals();
 
   chartPoints(): string {
-    const orders = this.orders.value().slice(0, 10000);
-    const max = Math.max(1, ...orders.map((order) => order.total));
-    return orders
+    const totals = this.orderTotals.value();
+    const max = Math.max(1, ...totals);
+    return totals
       .map(
-        (order, index) =>
-          `${((index * 1000) / orders.length).toFixed(2)},${(240 - (order.total * 230) / max).toFixed(2)}`,
+        (total, index) =>
+          `${((index * 1000) / totals.length).toFixed(2)},${(240 - (total * 230) / max).toFixed(2)}`,
       )
       .join(" ");
   }

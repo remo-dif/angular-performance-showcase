@@ -1,8 +1,8 @@
 <div class="analytics-page">
   <div class="page-header"><h1>Analytics Dashboard</h1></div>
-  @if (orders.isLoading()) {
+  @if (orderTotals.isLoading()) {
     <p>Loading order totals...</p>
-  } @else if (orders.error()) {
+  } @else if (orderTotals.error()) {
     <p role="alert">Could not load order totals.</p>
   } @else {
     <h2>Order totals</h2>
