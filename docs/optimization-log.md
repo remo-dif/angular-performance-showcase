@@ -358,6 +358,72 @@ recorded zero action-window blocking and long tasks in every repetition.
   See [recovery details](../results/19-analytics-payload-4413440/recovery.json).
   The runner now selects an available high debugging port for future runs.
 
+## Step 9 — Analytics computed chart (`analytics-computed`)
+
+- **What changed:** At `ac25838`, the chart's existing coordinate calculation
+  became a read-only `computed()` signal dependent on the totals resource.
+  The formula, SVG binding and compact data request are unchanged. A new
+  unit test spies on each totals array's mapping operation and verifies a
+  single calculation across repeated reads and change detection checks,
+  including a reload with different totals and updated SVG coordinates.
+- **Hypothesis:** Avoid recalculating the 10,000 coordinates during repeated
+  reads of unchanged data. The existing chart-ready scenario still measures
+  initial navigation and does not directly exercise repeated chart reads.
+  The unit test verifies cache reuse and invalidation independently.
+
+| Metric | Step 8 original | Computed full run | Control repeat | Computed repeat |
+| --- | ---: | ---: | ---: | ---: |
+| Chart-ready frame (ms) | 781.40 (766.60–789.50) | 825.10 (793.70–847.10) | 821.00 (791.80–864.00) | 811.90 (794.20–844.60) |
+| Data resource duration (ms) | 385.70 (370.80–396.40) | 389.90 (386.00–404.30) | 390.70 (376.10–403.60) | 391.90 (372.80–401.70) |
+| Response end to ready frame (ms) | 21.40 (19.10–24.70) | 25.70 (19.40–34.00) | 28.40 (20.10–38.50) | 25.60 (19.20–33.00) |
+| Data resource decoded bytes | 45,112 | 45,112 | 45,112 | 45,112 |
+| Action-window blocking (ms) | 0 | 0 | 0 | 0 |
+
+Each column has 15 chart repetitions. Sources:
+[Step 8](../results/19-analytics-payload-4413440/summary.md),
+[Step 9 full](../results/20-analytics-computed-ac25838/summary.md),
+[control repeat](../results/21-analytics-computed-control-6f9c6cd/summary.md),
+[computed repeat](../results/22-analytics-computed-repeat-ac25838/summary.md).
+The control repeat measures the step 8 application with subsequent tooling
+and documentation commits (`6f9c6cd`); the computed runs measure
+`ac258385ac42b35fa574b76ccb003e1bc5dca4a8`. All chart runs use 4× CPU
+throttling and the same applied network and cache settings.
+
+| Lighthouse Analytics metric | Step 8 | Computed full run |
+| --- | ---: | ---: |
+| Score | 88 | 88 |
+| LCP (ms) | 3,250.76 | 3,259.03 |
+| FCP / speed index (ms) | 2,743.58 | 2,746.67 |
+| TBT (ms) | 16.00 | 17.50 |
+| Main-thread work (ms) | 327.79 | 339.34 |
+| Total byte weight (bytes) | 377,300 | 377,322 |
+
+- **Verdict:** Keep the computed signal for verified cache reuse. The
+  historical chart-ready ranges initially did not overlap. Repeating the
+  control and candidate consecutively produced overlapping ranges for
+  chart readiness, request duration and response-to-ready time. This
+  indicates run-to-run variation and gives no clear first-load benefit.
+  The original full comparison showed small increases in Analytics LCP
+  (+8.27 ms), FCP and speed index (+3.09 ms), and 22 bytes of Lighthouse
+  weight. TBT, main-thread work and non-Analytics route and interaction
+  guardrails had overlapping ranges. Initial JS/CSS sizes were 322,275
+  raw bytes for both builds and 101,692 versus 101,691 gzip bytes.
+- **Verification:** 10 unit tests, 18 e2e tests and production build passed.
+  The first unit test attempt hit recursive change detection under the
+  Zone.js test setup; the Analytics fixture now explicitly uses zoneless
+  change detection and emits the existing test-only Zone.js compatibility
+  warning. A first e2e run timed out at the Products scrolling assertion
+  (17/18 passed); the complete retry passed. A production build process
+  exited with Windows error 3221225477 after bundle generation, then
+  succeeded on retry. The Products stylesheet warning remains.
+- **Measurement environment:** Chromium 151.0.7922.34, Node 24.20.0, same
+  machine on AC power (99% battery at the full-run precheck). No interactive
+  browser was observed; 17 Node processes remained open. CPU prechecks
+  sampled 4%, 2%, 1%, 14%, 3% (full run), 5%, 3%, 6%, 5%, 10% (control),
+  and 7%, 3%, 6%, 0%, 6% (computed repeat). All 90 full-run interactions,
+  21 Lighthouse acquisitions and 30 targeted repeat interactions completed.
+  All three new chart runs recorded zero actions with long-task blocking.
+
 ## Follow-up — zoneless change detection
 
 Zoneless change detection is active at Reference point 3. To isolate its effect,
