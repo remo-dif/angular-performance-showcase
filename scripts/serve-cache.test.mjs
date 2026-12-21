@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { readdir, rm, writeFile } from 'node:fs/promises';
+import { readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { request } from 'node:http';
+import { brotliDecompressSync, gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { buildDirectory, serve } from './serve.mjs';
@@ -60,5 +62,107 @@ test('production preview caches versioned bundles and revalidates mutable fixtur
   } finally {
     await rm(fixturePath, { force: true });
     await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+  }
+});
+
+function wireRequest(url, headers = {}, method = 'GET') {
+  return new Promise((resolve, reject) => {
+    const req = request(url, { method, headers }, response => {
+      const chunks = [];
+      response.on('data', chunk => chunks.push(chunk));
+      response.on('error', reject);
+      response.on('end', () => resolve({
+        status: response.statusCode,
+        headers: response.headers,
+        body: Buffer.concat(chunks),
+      }));
+    });
+    req.on('error', reject);
+    req.end();
+  });
+}
+
+test('negotiates Brotli and Gzip with representation-specific validators', async () => {
+  const directory = join(buildDirectory, 'browser');
+  const fixture = `compression-test-${randomUUID()}.json`;
+  const fixturePath = join(directory, 'fixtures', fixture);
+  const payload = JSON.stringify(Array.from({ length: 2000 }, (_, index) => ({ index, name: 'repeated text' })));
+  await writeFile(fixturePath, payload, { flag: 'wx' });
+  let server;
+  try {
+    const preview = await serve();
+    server = preview.server;
+    const url = `${preview.url}/fixtures/${fixture}`;
+    const identity = await wireRequest(url, { 'Accept-Encoding': 'identity' });
+    const gz = await wireRequest(url, { 'Accept-Encoding': 'br;q=0, gzip' });
+    const br = await wireRequest(url, { 'Accept-Encoding': 'gzip;q=0.8, br' });
+
+    for (const [result, encoding, decode] of [
+      [identity, undefined, bytes => bytes],
+      [gz, 'gzip', gunzipSync],
+      [br, 'br', brotliDecompressSync],
+    ]) {
+      assert.equal(result.status, 200);
+      assert.equal(result.headers['content-encoding'], encoding);
+      assert.equal(result.headers.vary, 'Accept-Encoding');
+      assert.equal(result.headers['cache-control'], 'public, no-cache');
+      assert.equal(Number(result.headers['content-length']), result.body.length);
+      assert.deepEqual(decode(result.body), Buffer.from(payload));
+    }
+    assert.ok(gz.body.length < identity.body.length);
+    assert.ok(br.body.length < identity.body.length);
+    assert.equal(new Set([identity.headers.etag, gz.headers.etag, br.headers.etag]).size, 3);
+
+    const reuse = await wireRequest(url, { 'Accept-Encoding': 'br', 'If-None-Match': br.headers.etag });
+    assert.equal(reuse.status, 304);
+    assert.equal(reuse.headers.vary, 'Accept-Encoding');
+    assert.equal(reuse.headers['cache-control'], 'public, no-cache');
+    assert.equal(reuse.headers.etag, br.headers.etag);
+    assert.equal(reuse.body.length, 0);
+    const differentEncoding = await wireRequest(url, { 'Accept-Encoding': 'gzip', 'If-None-Match': br.headers.etag });
+    assert.equal(differentEncoding.status, 200);
+    assert.equal(differentEncoding.headers.etag, gz.headers.etag);
+
+    const preferredIdentity = await wireRequest(url, { 'Accept-Encoding': 'br;q=0.5, identity;q=1' });
+    assert.equal(preferredIdentity.headers['content-encoding'], undefined);
+    const unacceptable = await wireRequest(url, { 'Accept-Encoding': 'br;q=0, gzip;q=0, identity;q=0' });
+    assert.equal(unacceptable.status, 406);
+    const head = await wireRequest(url, { 'Accept-Encoding': 'br' }, 'HEAD');
+    assert.equal(head.status, 200);
+    assert.equal(head.headers['content-encoding'], 'br');
+    assert.equal(head.headers['content-length'], br.headers['content-length']);
+    assert.equal(head.body.length, 0);
+
+    const range = await wireRequest(url, { 'Accept-Encoding': 'br, gzip', Range: 'bytes=0-9' });
+    assert.equal(range.status, 206);
+    assert.equal(range.headers['content-encoding'], undefined);
+    assert.deepEqual(range.body, Buffer.from(payload.slice(0, 10)));
+
+    const changedPayload = payload.replaceAll('repeated text', 'updated value');
+    assert.equal(changedPayload.length, payload.length);
+    await writeFile(fixturePath, changedPayload);
+    const changed = await wireRequest(url, { 'Accept-Encoding': 'br', 'If-None-Match': br.headers.etag });
+    assert.equal(changed.status, 200);
+    assert.notEqual(changed.headers.etag, br.headers.etag);
+    assert.equal(brotliDecompressSync(changed.body).toString(), changedPayload);
+
+    const bundle = (await readdir(directory)).find(name => /^main-[A-Za-z0-9_-]{8}\.js$/.test(name));
+    const compressedBundle = await wireRequest(`${preview.url}/${bundle}`, { 'Accept-Encoding': 'br' });
+    assert.equal(compressedBundle.headers['cache-control'], 'public, max-age=31536000, immutable');
+    assert.equal(compressedBundle.headers['content-encoding'], 'br');
+    assert.deepEqual(brotliDecompressSync(compressedBundle.body), await readFile(join(directory, bundle)));
+
+    const html = await wireRequest(`${preview.url}/analytics`, { 'Accept-Encoding': 'gzip' });
+    assert.equal(html.headers['cache-control'], 'no-store');
+    assert.equal(html.headers['content-encoding'], 'gzip');
+    assert.match(gunzipSync(html.body).toString(), /<app-root>/);
+
+    const imageName = (await readdir(join(directory, 'fixtures'))).find(name => /\.webp$/.test(name));
+    const image = await wireRequest(`${preview.url}/fixtures/${imageName}`, { 'Accept-Encoding': 'br, gzip' });
+    assert.equal(image.headers['content-encoding'], undefined);
+    assert.deepEqual(image.body, await readFile(join(directory, 'fixtures', imageName)));
+  } finally {
+    await rm(fixturePath, { force: true });
+    if (server) await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
   }
 });

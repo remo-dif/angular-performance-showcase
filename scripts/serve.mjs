@@ -1,9 +1,9 @@
 import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
-import { createHash } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import sirv from 'sirv';
+import { contentEtag, createCompressionStore, negotiateEncoding } from './http-compression.mjs';
 
 export const buildDirectory = 'dist/angular-performance-showcase';
 
@@ -27,7 +27,7 @@ async function validatorFor(file, validators) {
     const version = `${stats.ino}:${stats.size}:${stats.mtimeNs}:${stats.ctimeNs}`;
     const cached = validators.get(file);
     if (cached?.version === version) return cached;
-    const etag = `"${createHash('sha256').update(await readFile(file)).digest('hex')}"`;
+    const etag = contentEtag(await readFile(file));
     const validator = { version, etag, lastModified: new Date(Number(stats.mtimeMs)).toUTCString() };
     validators.set(file, validator);
     return validator;
@@ -44,10 +44,44 @@ function matchesEtag(condition, etag) {
   });
 }
 
-export async function serve(port = 0) {
+function cacheControlFor(pathname) {
+  if (immutableAsset.test(pathname)) return 'public, max-age=31536000, immutable';
+  if (pathname.startsWith('/fixtures/')) return fixtureCacheControl;
+  return 'no-store';
+}
+
+function sendText(request, response, pathname, text, compression) {
+  const encodings = [...text.representations.keys()].filter(encoding =>
+    compression === 'auto' || encoding === 'identity' || encoding === compression,
+  );
+  const encoding = negotiateEncoding(request.headers['accept-encoding'], encodings);
+  response.setHeader('Vary', 'Accept-Encoding');
+  if (!encoding) {
+    response.writeHead(406, { 'Cache-Control': 'no-store' }).end();
+    return;
+  }
+  const { body, etag } = text.representations.get(encoding);
+  const cacheControl = text.contentType.startsWith('text/html') ? 'no-store' : cacheControlFor(pathname);
+  response.setHeader('Cache-Control', cacheControl);
+  response.setHeader('Last-Modified', text.lastModified);
+  if (cacheControl === fixtureCacheControl) {
+    response.setHeader('ETag', etag);
+    if (matchesEtag(request.headers['if-none-match'], etag)) {
+      response.writeHead(304).end();
+      return;
+    }
+  }
+  response.setHeader('Content-Type', text.contentType);
+  response.setHeader('Content-Length', body.length);
+  if (encoding !== 'identity') response.setHeader('Content-Encoding', encoding);
+  response.writeHead(200).end(request.method === 'HEAD' ? undefined : body);
+}
+
+export async function serve(port = 0, { compression = 'auto' } = {}) {
   const browserDirectory = resolve(buildDirectory, 'browser');
   const fixtureDirectory = resolve(browserDirectory, 'fixtures');
   const validators = new Map();
+  const compressedText = await createCompressionStore(browserDirectory);
   const assets = sirv(browserDirectory, {
     single: true,
     dev: true,
@@ -63,6 +97,18 @@ export async function serve(port = 0) {
         // Match sirv's decoded pathname, excluding the query string.
         let pathname = request.url.split('?')[0];
         try { pathname = decodeURI(pathname); } catch { /* malformed URI */ }
+        const text = await compressedText(pathname);
+        if (text && !request.headers.range) {
+          sendText(request, response, pathname, text, compression);
+          return;
+        }
+        // Keep byte ranges on the original representation and preserve sirv's
+        // existing serving behavior for images and other binary resources.
+        if (text) response.setHeader('Vary', 'Accept-Encoding');
+        if (!negotiateEncoding(request.headers['accept-encoding'], ['identity'])) {
+          response.writeHead(406, { 'Cache-Control': 'no-store', Vary: 'Accept-Encoding' }).end();
+          return;
+        }
         const file = fixtureFile(pathname, fixtureDirectory);
         const validator = file && await validatorFor(file, validators);
         if (validator) {
