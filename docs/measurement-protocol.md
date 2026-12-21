@@ -106,8 +106,9 @@ still advertises its real Accept-Encoding values. Each visit asserts the
 selected response encoding for eligible text resources, and records
 encoded, decoded and transferred byte sizes. The default server mode
 negotiates Brotli or Gzip according to client preferences, with Brotli
-preferred at equal quality. It prepares both representations in memory
-before listening (Gzip level 6 and Brotli quality 6), retaining only
+preferred at equal quality. The production build generates Brotli quality 11 sidecars in the sibling
+`dist/angular-performance-showcase/brotli/` directory. The preview loads
+verified sidecars and prepares Gzip level 6 before listening, retaining only
 compression that saves bytes on text files of at least 1,024 bytes.
 Images and small files retain their original bytes. Changed text files
 invalidate cached representations. Vary and representation-specific
@@ -115,8 +116,24 @@ fixture ETags preserve correct HTTP revalidation. Byte ranges use the
 identity representation. HTML remains no-store and hashed bundle cache
 directives remain unchanged.
 
-Server preparation time is recorded separately from browser timings in
-the explicit encoding comparisons. For deployment elsewhere, configure
+For a same-code comparison of the two build-time Brotli qualities:
+
+```sh
+pnpm measure --label brotli-6 --cache --compression br --brotli-quality 6
+pnpm measure --label brotli-11 --cache --compression br --brotli-quality 11
+```
+
+The build defaults to quality 11; set the environment variable
+`BROTLI_QUALITY=6` for a quality-6 production build. The build manifest
+records the original and compressed content hashes, sizes and preparation
+time. The preview checks the original and sidecar hashes before reuse;
+missing, corrupt or changed assets use the quality-6 runtime fallback.
+The benchmark verifies every eligible artifact was consumed at startup
+and saves the manifest as `brotli.json`. Both variants use the same
+Angular configuration, Gzip fallback and cache benchmark.
+
+Total build duration, Brotli preparation duration and server preparation
+duration are recorded separately from browser timings. For deployment elsewhere, configure
 equivalent compression and caching on the actual production host.
 
 For a diagnostic Chrome Performance capture, run the targeted benchmark with

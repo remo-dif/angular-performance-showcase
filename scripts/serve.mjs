@@ -137,7 +137,7 @@ export async function serve(port = 0, { compression = 'auto' } = {}) {
     server.once('error', reject);
     server.listen(port, '127.0.0.1', resolve);
   });
-  return { server, url: `http://127.0.0.1:${server.address().port}` };
+  return { server, url: `http://127.0.0.1:${server.address().port}`, brotliStats: compressedText.stats };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

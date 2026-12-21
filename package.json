@@ -10,7 +10,7 @@
     "msw": "pnpm start:msw",
     "build": "node scripts/fixtures.mjs && ng build",
     "build:msw": "pnpm build --configuration development-msw",
-    "build:prod": "pnpm build --configuration production",
+    "build:prod": "node scripts/fixtures.mjs && node scripts/build-production.mjs",
     "watch": "pnpm build --watch --configuration development",
     "test": "ng test",
     "e2e": "playwright test",

@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { request } from 'node:http';
 import { brotliDecompressSync, gunzipSync } from 'node:zlib';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
 import { test } from 'node:test';
 import { buildDirectory, serve } from './serve.mjs';
+import { createCompressionStore, prepareBrotli, readBrotliManifest } from './http-compression.mjs';
 
 test('production preview caches versioned bundles and revalidates mutable fixtures', async () => {
   const directory = join(buildDirectory, 'browser');
@@ -154,6 +156,11 @@ test('negotiates Brotli and Gzip with representation-specific validators', async
     assert.equal(compressedBundle.headers['cache-control'], 'public, max-age=31536000, immutable');
     assert.equal(compressedBundle.headers['content-encoding'], 'br');
     assert.deepEqual(brotliDecompressSync(compressedBundle.body), await readFile(join(directory, bundle)));
+    const manifest = await readBrotliManifest(resolve(directory));
+    assert.ok(manifest, 'Run pnpm build:prod to generate Brotli artifacts');
+    assert.equal(compressedBundle.headers.etag, undefined, 'Hashed bundles keep their existing cache policy');
+    assert.deepEqual(compressedBundle.body, await readFile(join(buildDirectory, 'brotli', bundle + '.br')));
+    assert.equal(preview.brotliStats.quality, manifest.quality);
 
     const html = await wireRequest(`${preview.url}/analytics`, { 'Accept-Encoding': 'gzip' });
     assert.equal(html.headers['cache-control'], 'no-store');
@@ -167,5 +174,43 @@ test('negotiates Brotli and Gzip with representation-specific validators', async
   } finally {
     await rm(fixturePath, { force: true });
     if (server) await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+  }
+});
+
+test('uses build-time Brotli bytes and safely falls back for missing, corrupt or changed assets', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'showcase-brotli-'));
+  const browser = join(directory, 'browser');
+  const fixture = join(browser, 'data.json');
+  const sidecar = join(directory, 'brotli', 'data.json.br');
+  const original = Buffer.from(JSON.stringify(Array.from({ length: 1000 }, (_, id) => ({ id, name: 'original' }))));
+  try {
+    await mkdir(browser);
+    await writeFile(fixture, original);
+    for (const quality of [6, 11]) {
+      const manifest = await prepareBrotli(browser, quality);
+      const store = await createCompressionStore(browser);
+      assert.deepEqual(store.stats, { quality, buildHits: 1, runtimeFallbacks: 0 });
+      const { body, etag } = (await store('/data.json')).representations.get('br');
+      assert.deepEqual(body, await readFile(sidecar));
+      assert.equal(etag, manifest.files['data.json'].brotliEtag);
+      assert.deepEqual(brotliDecompressSync(body), original);
+    }
+    await writeFile(sidecar, 'corrupt');
+    const corrupt = await createCompressionStore(browser);
+    assert.equal(corrupt.stats.runtimeFallbacks, 1);
+    assert.deepEqual(brotliDecompressSync((await corrupt('/data.json')).representations.get('br').body), original);
+    await rm(sidecar);
+    const missing = await createCompressionStore(browser);
+    assert.equal(missing.stats.runtimeFallbacks, 1);
+    assert.deepEqual(brotliDecompressSync((await missing('/data.json')).representations.get('br').body), original);
+    await prepareBrotli(browser, 11);
+    const store = await createCompressionStore(browser);
+    const changed = Buffer.from(original.toString().replaceAll('original', 'modified'));
+    assert.equal(changed.length, original.length);
+    await writeFile(fixture, changed);
+    assert.deepEqual(brotliDecompressSync((await store('/data.json')).representations.get('br').body), changed);
+    assert.equal(store.stats.runtimeFallbacks, 1);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
   }
 });

@@ -9,21 +9,26 @@ import { randomInt } from 'node:crypto';
 import { chromium } from '@playwright/test';
 import { launch } from 'chrome-launcher';
 import lighthouse from 'lighthouse';
-import { serve } from './serve.mjs';
+import { buildDirectory, serve } from './serve.mjs';
+import { readBrotliManifest } from './http-compression.mjs';
 import { bundleReport } from './analyze.mjs';
 import { lighthouseAudits, lcpSelector, summarize } from './summary.mjs';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 const gitSha = git('rev-parse', 'HEAD');
-const { values: { label, interaction, trace, cache, compression } } = parseArgs({ options: {
+const { values: { label, interaction, trace, cache, compression, 'brotli-quality': brotliQuality } } = parseArgs({ options: {
   label: { type: 'string', default: 'baseline' },
   interaction: { type: 'string' },
   trace: { type: 'boolean', default: false },
   cache: { type: 'boolean', default: false },
   compression: { type: 'string' },
+  'brotli-quality': { type: 'string' },
 } });
 if (compression && (!cache || !['identity', 'gzip', 'br'].includes(compression))) {
   throw new Error('Use --compression identity, gzip or br with --cache.');
+}
+if (brotliQuality && (!cache || compression !== 'br' || !['6', '11'].includes(brotliQuality))) {
+  throw new Error('Use --brotli-quality 6 or 11 with --cache --compression br.');
 }
 if (cache && (interaction || trace)) {
   throw new Error('Use --cache by itself for cold/warm navigation measurements.');
@@ -93,7 +98,21 @@ const environment = {
 };
 await browser.close();
 
+const buildStarted = performance.now();
+if (brotliQuality) process.env.BROTLI_QUALITY = brotliQuality;
 await command('build:prod');
+const buildMs = performance.now() - buildStarted;
+const brotliManifest = await readBrotliManifest(resolve(buildDirectory, 'browser'));
+if (!brotliManifest || (brotliQuality && brotliManifest.quality !== Number(brotliQuality))) {
+  throw new Error('Production build did not generate the requested Brotli artifacts.');
+}
+const brotliEntries = Object.values(brotliManifest.files);
+Object.assign(environment, {
+  buildMs, brotliQuality: brotliManifest.quality,
+  brotliPreparationMs: brotliManifest.preparationMs,
+  brotliOriginalBytes: brotliEntries.reduce((total, file) => total + file.originalBytes, 0),
+  brotliEncodedBytes: brotliEntries.reduce((total, file) => total + (file.brotliBytes ?? file.originalBytes), 0),
+});
 await mkdir('results', { recursive: true });
 const entries = await readdir('results', { withFileTypes: true });
 const indices = entries.filter(entry => entry.isDirectory())
@@ -113,9 +132,16 @@ for (const directory of cache ? ['cache'] : ['lighthouse', 'interactions']) {
 }
 const save = (path, data) => writeFile(`${output}/${path}`, JSON.stringify(data, null, 2) + '\n');
 const preparationStarted = performance.now();
-const { server, url } = await serve(0, { compression });
+const { server, url, brotliStats } = await serve(0, { compression });
 try {
-  if (compression) environment.serverPreparationMs = performance.now() - preparationStarted;
+  environment.serverPreparationMs = performance.now() - preparationStarted;
+  environment.brotliBuildHits = brotliStats.buildHits;
+  environment.brotliRuntimeFallbacks = brotliStats.runtimeFallbacks;
+  if (brotliStats.quality !== brotliManifest.quality || brotliStats.runtimeFallbacks ||
+      brotliStats.buildHits !== brotliEntries.length) {
+    throw new Error('The preview did not consume the complete build-time Brotli manifest.');
+  }
+  await save('brotli.json', { environment, ...brotliManifest });
   await save('bundle.json', { environment, chunks: await bundleReport() });
   Object.assign(process.env, {
     BENCHMARK_URL: url,

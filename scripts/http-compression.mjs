@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
-import { readFile, readdir, stat } from 'node:fs/promises';
-import { extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
+import { dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { promisify } from 'node:util';
 import { brotliCompress, constants, gzip } from 'node:zlib';
 
@@ -52,7 +52,87 @@ function safeFile(directory, pathname) {
   return file;
 }
 
+async function listTextFiles(browserDirectory) {
+  const entries = await readdir(browserDirectory, { recursive: true, withFileTypes: true });
+  return entries.filter(entry => entry.isFile() && contentTypes.has(extname(entry.name)))
+    .map(entry => join(entry.parentPath, entry.name)).sort();
+}
+
+function compressBr(original, quality) {
+  return compressBrotli(original, { params: { [constants.BROTLI_PARAM_QUALITY]: quality } });
+}
+
+function brotliDirectory(browserDirectory) {
+  return resolve(browserDirectory, '..', 'brotli');
+}
+
+function assetKey(browserDirectory, file) {
+  return relative(browserDirectory, file).split(sep).join('/');
+}
+
+export async function prepareBrotli(browserDirectory, quality = 11) {
+  if (![6, 11].includes(quality)) throw new Error('Brotli quality must be 6 or 11');
+  const started = performance.now();
+  const directory = brotliDirectory(browserDirectory);
+  const files = {};
+  await mkdir(directory, { recursive: true });
+  // Sequential compression keeps build memory bounded at quality 11.
+  for (const file of await listTextFiles(browserDirectory)) {
+    const original = await readFile(file);
+    if (original.length < minimumSize) continue;
+    const bytes = await compressBr(original, quality);
+    const key = assetKey(browserDirectory, file);
+    const entry = { originalBytes: original.length, originalEtag: contentEtag(original) };
+    if (bytes.length < original.length) {
+      const target = join(directory, key + '.br');
+      await mkdir(dirname(target), { recursive: true });
+      await writeFile(target, bytes);
+      Object.assign(entry, { brotliBytes: bytes.length, brotliEtag: contentEtag(bytes) });
+    }
+    files[key] = entry;
+  }
+  const manifest = { quality, preparationMs: performance.now() - started, files };
+  await writeFile(join(directory, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+  return manifest;
+}
+
+export async function readBrotliManifest(browserDirectory) {
+  try {
+    return JSON.parse(await readFile(join(brotliDirectory(browserDirectory), 'manifest.json'), 'utf8'));
+  } catch (error) {
+    if (error.code === 'ENOENT') return undefined;
+    throw error;
+  }
+}
+
 export async function createCompressionStore(browserDirectory) {
+  const manifest = await readBrotliManifest(browserDirectory);
+  const stats = { quality: manifest?.quality, buildHits: 0, runtimeFallbacks: 0 };
+
+  async function getBrotli(file, original) {
+    const key = assetKey(browserDirectory, file);
+    const entry = manifest?.files[key];
+    if (entry?.originalEtag === contentEtag(original)) {
+      if (entry.brotliEtag) {
+        const bytes = await readFile(join(brotliDirectory(browserDirectory), key + '.br'))
+          .catch(error => {
+            if (error.code === 'ENOENT') return undefined;
+            throw error;
+          });
+        if (bytes && contentEtag(bytes) === entry.brotliEtag) {
+          stats.buildHits++;
+          return bytes;
+        }
+      } else {
+        stats.buildHits++;
+        return original;
+      }
+    }
+    // A changed file or a build without sidecars can still be served correctly.
+    stats.runtimeFallbacks++;
+    return compressBr(original, 6);
+  }
+
   const files = new Map();
 
   async function lookup(file) {
@@ -67,7 +147,7 @@ export async function createCompressionStore(browserDirectory) {
         const representations = new Map([['identity', original]]);
         if (original.length >= minimumSize) {
           const [br, gz] = await Promise.all([
-            compressBrotli(original, { params: { [constants.BROTLI_PARAM_QUALITY]: 6 } }),
+            getBrotli(file, original),
             compressGzip(original, { level: 6 }),
           ]);
           for (const [encoding, bytes] of [['br', br], ['gzip', gz]]) {
@@ -95,15 +175,13 @@ export async function createCompressionStore(browserDirectory) {
     }
   }
 
-  // Prepare the static build once before listening; update a changed text file on demand.
-  const entries = await readdir(browserDirectory, { recursive: true, withFileTypes: true });
-  const textFiles = entries.filter(entry => entry.isFile() && contentTypes.has(extname(entry.name)))
-    .map(entry => join(entry.parentPath, entry.name));
+  // Read precompressed assets and prepare Gzip before listening.
+  const textFiles = await listTextFiles(browserDirectory);
   for (let index = 0; index < textFiles.length; index += 8) {
     await Promise.all(textFiles.slice(index, index + 8).map(lookup));
   }
 
-  return async pathname => {
+  const lookupPath = async pathname => {
     const file = safeFile(browserDirectory, pathname);
     if (file && contentTypes.has(extname(file))) {
       return lookup(file);
@@ -122,4 +200,5 @@ export async function createCompressionStore(browserDirectory) {
     }
     return undefined;
   };
+  return Object.assign(lookupPath, { stats });
 }
