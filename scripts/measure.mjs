@@ -15,10 +15,14 @@ import { lighthouseAudits, lcpSelector, summarize } from './summary.mjs';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 const gitSha = git('rev-parse', 'HEAD');
-const { values: { label, interaction } } = parseArgs({ options: {
+const { values: { label, interaction, trace } } = parseArgs({ options: {
   label: { type: 'string', default: 'baseline' },
   interaction: { type: 'string' },
+  trace: { type: 'boolean', default: false },
 } });
+if (trace && !interaction) {
+  throw new Error('Use --trace with one --interaction scenario.');
+}
 if (interaction && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(interaction)) {
   throw new Error('Use an exact lowercase interaction scenario name.');
 }
@@ -75,6 +79,7 @@ const environment = {
   availableParallelism: availableParallelism(),
   interactionCpuThrottlingRate: 4,
   ...(interaction ? { interactionOnly: interaction } : {}),
+  ...(trace ? { performanceTracing: true } : {}),
 };
 await browser.close();
 
@@ -89,6 +94,8 @@ const output = `results/${name}`;
 const archives = `.lighthouse-reports/${name}`;
 await mkdir(output);
 await mkdir(archives, { recursive: true });
+const traceOutput = trace ? `${archives}/performance` : '';
+if (trace) await mkdir(traceOutput, { recursive: true });
 if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `results=${output}\n`);
 console.log(`Recording measurements in ${output}`);
 for (const directory of ['lighthouse', 'interactions']) {
@@ -102,6 +109,7 @@ try {
   Object.assign(process.env, {
     BENCHMARK_URL: url,
     BENCHMARK_OUTPUT: output,
+    BENCHMARK_TRACE_OUTPUT: traceOutput,
     BENCHMARK_ENVIRONMENT: JSON.stringify(environment),
     CHROME_PATH: chromePath,
   });

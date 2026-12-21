@@ -1,6 +1,7 @@
 import { devices, expect, test, type Page } from "@playwright/test";
 import { readFile, writeFile } from "node:fs/promises";
 import { expectedChartPoints } from "./analytics-fixture";
+import { savePerformanceTrace, startPerformanceTrace, traceCategories } from "./performance-trace";
 
 const repetitionsPerScenario = 15;
 const searchInput = "#search-products";
@@ -253,6 +254,7 @@ for (const scenario of scenarios) {
     const networkConditions = readiness.kind === "chart" ? chartNetwork : undefined;
     const repetitions: Array<Record<string, unknown>> = [];
     const output = `${process.env["BENCHMARK_OUTPUT"]}/interactions/${scenario.name}.json`;
+    const traceOutput = process.env["BENCHMARK_TRACE_OUTPUT"];
 
     for (let run = 1; run <= repetitionsPerScenario; run++) {
       console.log(
@@ -262,8 +264,11 @@ for (const scenario of scenarios) {
         ...devices["Desktop Chrome"],
         baseURL,
       });
+      const cdp = await page.context().newCDPSession(page);
+      const tracePath = traceOutput ? `${traceOutput}/${scenario.name}-${run}.json.gz` : undefined;
+      let tracing = false;
+      let repetition: Record<string, unknown> = { run, cpuThrottlingRate, networkConditions };
       try {
-        const cdp = await page.context().newCDPSession(page);
         await cdp.send("Emulation.setCPUThrottlingRate", {
           rate: cpuThrottlingRate,
         });
@@ -311,6 +316,11 @@ for (const scenario of scenarios) {
           });
         }
 
+        if (tracePath) {
+          await startPerformanceTrace(cdp);
+          tracing = true;
+        }
+
         const target = page.locator(scenario.target);
         if (scenario.event === "keydown") await target.focus();
         await observeAction(page, scenario, readiness);
@@ -351,10 +361,20 @@ for (const scenario of scenarios) {
           expect(result.dataResource?.decodedBodySize).toBeGreaterThan(0);
           expect(result.responseEndToReadyMs).toBeGreaterThanOrEqual(0);
         }
-        repetitions.push({ run, cpuThrottlingRate, networkConditions, ...result });
+        repetition = { ...repetition, ...result };
       } catch (error) {
-        repetitions.push({ run, cpuThrottlingRate, networkConditions, error: String(error) });
+        repetition.error = String(error);
       } finally {
+        if (tracing && tracePath) {
+          try {
+            await savePerformanceTrace(cdp, tracePath);
+            repetition.tracePath = tracePath;
+          } catch (error) {
+            repetition.traceError = String(error);
+            repetition.error ??= "Performance trace acquisition failed";
+          }
+        }
+        repetitions.push(repetition);
         await page.close();
         await writeFile(
           output,
@@ -364,6 +384,7 @@ for (const scenario of scenarios) {
               scenario: scenario.name,
               readiness,
               networkConditions,
+              ...(traceOutput ? { traceCategories } : {}),
               repetitionsPerScenario,
               repetitions,
             },
