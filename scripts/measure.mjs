@@ -4,6 +4,8 @@ import { resolve } from 'node:path';
 import { availableParallelism, cpus, platform, release, arch } from 'node:os';
 import { parseArgs } from 'node:util';
 import { gzipSync } from 'node:zlib';
+import { createServer } from 'node:net';
+import { randomInt } from 'node:crypto';
 import { chromium } from '@playwright/test';
 import { launch } from 'chrome-launcher';
 import lighthouse from 'lighthouse';
@@ -39,6 +41,25 @@ function command(...args) {
       else reject(new Error(`pnpm ${args.join(' ')} exited with ${signal ?? code}`));
     });
   });
+}
+
+// Node's fetch rejects some low ports (including 5061), even on loopback.
+async function availableDebugPort() {
+  for (let attempt = 0; attempt < 10; attempt++) {
+    const port = randomInt(49152, 65536);
+    const probe = createServer();
+    try {
+      await new Promise((resolve, reject) => {
+        probe.once('error', reject);
+        probe.listen(port, '127.0.0.1', resolve);
+      });
+      await new Promise(resolve => probe.close(resolve));
+      return port;
+    } catch (error) {
+      if (error.code !== 'EADDRINUSE' && error.code !== 'EACCES') throw error;
+    }
+  }
+  throw new Error('No available high debugging port');
 }
 
 const chromePath = process.env.CHROME_PATH || chromium.executablePath();
@@ -96,6 +117,7 @@ try {
       const chrome = await launch({
         chromePath,
         userDataDir,
+        port: await availableDebugPort(),
         chromeFlags: ['--headless=new', '--disable-background-networking'],
       });
       try {
