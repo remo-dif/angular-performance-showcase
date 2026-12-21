@@ -117,7 +117,7 @@ async function visit(context: BrowserContext, route: Route, cpuThrottlingRate: n
       requestAnimationFrame(checkFrame);
     }, route);
     await page.goto(`/${route}`, { waitUntil: "commit", timeout: 30000 });
-    await page.waitForFunction(() => Number.isFinite(Reflect.get(window, "cacheReadyMs")), { timeout: 30000 });
+    await page.waitForFunction(() => Number.isFinite(Reflect.get(window, "cacheReadyMs")), undefined, { timeout: 30000 });
     const readyMs = await page.evaluate(() => Reflect.get(window, "cacheReadyMs") as number);
 
     // Check the independently known fixture output after recording the readiness frame.
@@ -160,7 +160,7 @@ async function visit(context: BrowserContext, route: Route, cpuThrottlingRate: n
       });
       await loadMore.click();
       await expect(loadMore).toHaveCount(0, { timeout: 30000 });
-      await page.waitForFunction(() => Boolean(Reflect.get(window, "cacheFullCatalog")), { timeout: 30000 });
+      await page.waitForFunction(() => Boolean(Reflect.get(window, "cacheFullCatalog")), undefined, { timeout: 30000 });
       fullCatalog = await page.evaluate(() => Reflect.get(window, "cacheFullCatalog"));
       await expect(page.getByTestId("product-count")).toHaveText("5000 products");
     }
