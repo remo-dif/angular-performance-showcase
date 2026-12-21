@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { expectedChartPoints } from "./analytics-fixture";
 
 const productCategories = [
   "electronics",
@@ -228,7 +229,10 @@ test("loads the dashboard and feature routes", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: /analytics dashboard/i }),
   ).toBeVisible();
-  await expect(page.getByTestId("order-chart")).toHaveAttribute("points", / /);
+  await expect(page.getByTestId("order-chart")).toHaveAttribute(
+    "points",
+    await expectedChartPoints(),
+  );
 
   await page.getByRole("link", { name: /orders/i }).click();
   await expect(

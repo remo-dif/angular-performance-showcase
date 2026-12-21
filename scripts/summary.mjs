@@ -81,6 +81,17 @@ export async function summarize(directory) {
     interactionSummaryRows.push(`| ${scenario} | ${rangeSummary(largestEventDurations)} | ${rangeSummary(completed.map(run => run.blockingMs))} | ${rangeSummary(completed.map(run => run.longTaskCount))} |`);
     rows.push(row(scenario, 'Long task count', completed.map(run => run.longTaskCount)));
     rows.push(row(scenario, 'Action-window blocking (ms)', completed.map(run => run.blockingMs)));
+    if (repetitions.some(run => run.dataResource)) {
+      for (const [label, key] of [
+        ['Data resource transfer bytes', 'transferSize'],
+        ['Data resource encoded bytes', 'encodedBodySize'],
+        ['Data resource decoded bytes', 'decodedBodySize'],
+        ['Data resource duration (ms)', 'duration'],
+      ]) {
+        rows.push(row(scenario, label, completed.map(run => run.dataResource?.[key])));
+      }
+      rows.push(row(scenario, 'Response end to ready frame (ms)', completed.map(run => run.responseEndToReadyMs)));
+    }
     const eventNames = new Set(completed.flatMap(run => run.events.map(event => event.name)));
     for (const name of [...eventNames].sort()) {
       for (const [label, key] of [

@@ -13,7 +13,13 @@ import { lighthouseAudits, lcpSelector, summarize } from './summary.mjs';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 const gitSha = git('rev-parse', 'HEAD');
-const { values: { label } } = parseArgs({ options: { label: { type: 'string', default: 'baseline' } } });
+const { values: { label, interaction } } = parseArgs({ options: {
+  label: { type: 'string', default: 'baseline' },
+  interaction: { type: 'string' },
+} });
+if (interaction && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(interaction)) {
+  throw new Error('Use an exact lowercase interaction scenario name.');
+}
 if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(label)) {
   throw new Error('Use a lowercase, hyphen-separated measurement label.');
 }
@@ -47,6 +53,7 @@ const environment = {
   cpuCount: cpus().length,
   availableParallelism: availableParallelism(),
   interactionCpuThrottlingRate: 4,
+  ...(interaction ? { interactionOnly: interaction } : {}),
 };
 await browser.close();
 
@@ -77,11 +84,12 @@ try {
     BENCHMARK_ENVIRONMENT: JSON.stringify(environment),
     CHROME_PATH: chromePath,
   });
-  await command('exec', 'playwright', 'test', '--config', 'playwright.measure.config.ts');
+  await command('exec', 'playwright', 'test', '--config', 'playwright.measure.config.ts',
+    ...(interaction ? ['--grep', `measures ${interaction}$`] : []));
 
   const profileRoot = resolve('.lighthouseci', 'profiles');
   await mkdir(profileRoot, { recursive: true });
-  for (const scenario of ['dashboard', 'products', 'analytics']) {
+  for (const scenario of interaction ? [] : ['dashboard', 'products', 'analytics']) {
     for (let run = 1; run <= 7; run++) {
       console.log(`Lighthouse ${scenario} ${run}/7`);
       const userDataDir = await mkdtemp(resolve(profileRoot, 'chrome-'));

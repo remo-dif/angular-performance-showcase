@@ -1,9 +1,16 @@
 import { devices, expect, test, type Page } from "@playwright/test";
 import { readFile, writeFile } from "node:fs/promises";
+import { expectedChartPoints } from "./analytics-fixture";
 
 const repetitionsPerScenario = 15;
 const searchInput = "#search-products";
 const productCount = '[data-testid="product-count"]';
+const chartNetwork = {
+  urlPattern: "",
+  latency: 150,
+  downloadThroughput: 204800,
+  uploadThroughput: 84375,
+};
 const scenarios = [
   {
     name: "search",
@@ -32,6 +39,12 @@ const scenarios = [
     ready: "app-analytics h1",
   },
   {
+    name: "analytics-chart",
+    target: 'a[href="/analytics"]',
+    event: "pointerdown",
+    ready: '[data-testid="order-chart"]',
+  },
+  {
     name: "orders-first-page",
     target: 'a[href="/orders"]',
     event: "pointerdown",
@@ -48,7 +61,8 @@ type Scenario = (typeof scenarios)[number];
 type Readiness =
   | { kind: "rows"; rows: number }
   | { kind: "text"; text: string }
-  | { kind: "query"; query: string; text: string };
+  | { kind: "query"; query: string; text: string }
+  | { kind: "chart" };
 
 async function observeAction(
   page: Page,
@@ -73,6 +87,9 @@ async function observeAction(
           const start = trigger.timeStamp;
           const isReady = () => {
             const element = document.querySelector(ready);
+            if (readiness.kind === "chart") {
+              return Boolean(element?.getAttribute("points"));
+            }
             if (readiness.kind === "rows") {
               return (
                 (element as HTMLTableSectionElement | null)?.rows.length ===
@@ -139,8 +156,26 @@ async function observeAction(
                         Math.max(start, entry.startTime + 50),
                     ),
                   }));
+                const dataResource =
+                  readiness.kind === "chart"
+                    ? performance
+                        .getEntriesByType("resource")
+                        .find(
+                          (entry): entry is PerformanceResourceTiming =>
+                            entry.startTime >= start &&
+                            /\/fixtures\/(orders|analytics-order-totals)\.json$/.test(
+                              new URL(entry.name).pathname,
+                            ),
+                        )
+                    : undefined;
                 return {
                   startMs: start,
+                  ...(dataResource
+                    ? {
+                        dataResource: dataResource.toJSON(),
+                        responseEndToReadyMs: end - dataResource.responseEnd,
+                      }
+                    : {}),
                   readyFrameMs: end,
                   durationMs,
                   events,
@@ -202,6 +237,8 @@ for (const scenario of scenarios) {
       readiness = { kind: "rows", rows: orders.length };
     } else if (scenario.name === "navigation") {
       readiness = { kind: "text", text: "Analytics Dashboard" };
+    } else if (scenario.name === "analytics-chart") {
+      readiness = { kind: "chart" };
     } else if ("query" in scenario) {
       readiness = {
         kind: "query",
@@ -212,6 +249,8 @@ for (const scenario of scenarios) {
       readiness = { kind: "text", text: `${expectedProductCount} products` };
     }
 
+    const chartPoints = readiness.kind === "chart" ? await expectedChartPoints() : undefined;
+    const networkConditions = readiness.kind === "chart" ? chartNetwork : undefined;
     const repetitions: Array<Record<string, unknown>> = [];
     const output = `${process.env["BENCHMARK_OUTPUT"]}/interactions/${scenario.name}.json`;
 
@@ -264,6 +303,14 @@ for (const scenario of scenarios) {
           )
           .toBe(true);
 
+        if (networkConditions) {
+          await cdp.send("Network.enable");
+          await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
+          await cdp.send("Network.emulateNetworkConditionsByRule", {
+            matchedNetworkConditions: [networkConditions],
+          });
+        }
+
         const target = page.locator(scenario.target);
         if (scenario.event === "keydown") await target.focus();
         await observeAction(page, scenario, readiness);
@@ -273,7 +320,13 @@ for (const scenario of scenarios) {
         else if (scenario.name === "category") await target.press("ArrowDown");
         else await target.click();
 
-        if (readiness.kind === "rows") {
+        if (readiness.kind === "chart") {
+          await expect(page.locator(scenario.ready)).toHaveAttribute(
+            "points",
+            chartPoints!,
+            { timeout: 30000 },
+          );
+        } else if (readiness.kind === "rows") {
           await expect(page.locator(`${scenario.ready} tr`)).toHaveCount(
             readiness.rows,
           );
@@ -294,9 +347,13 @@ for (const scenario of scenarios) {
           await new Promise((resolve) => setTimeout(resolve, 200));
           return Reflect.get(window, "readBenchmark")();
         });
-        repetitions.push({ run, cpuThrottlingRate, ...result });
+        if (networkConditions) {
+          expect(result.dataResource?.decodedBodySize).toBeGreaterThan(0);
+          expect(result.responseEndToReadyMs).toBeGreaterThanOrEqual(0);
+        }
+        repetitions.push({ run, cpuThrottlingRate, networkConditions, ...result });
       } catch (error) {
-        repetitions.push({ run, cpuThrottlingRate, error: String(error) });
+        repetitions.push({ run, cpuThrottlingRate, networkConditions, error: String(error) });
       } finally {
         await page.close();
         await writeFile(
@@ -306,6 +363,7 @@ for (const scenario of scenarios) {
               environment,
               scenario: scenario.name,
               readiness,
+              networkConditions,
               repetitionsPerScenario,
               repetitions,
             },
