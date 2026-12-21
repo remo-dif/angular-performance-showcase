@@ -2,7 +2,9 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./tests",
-  testMatch: "**/interactions.benchmark.ts",
+  testMatch: process.env["BENCHMARK_CACHE"] === "1"
+    ? "**/http-cache.benchmark.ts"
+    : "**/interactions.benchmark.ts",
   timeout: 600_000,
   workers: 1,
   use: {

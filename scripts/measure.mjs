@@ -15,11 +15,15 @@ import { lighthouseAudits, lcpSelector, summarize } from './summary.mjs';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 const gitSha = git('rev-parse', 'HEAD');
-const { values: { label, interaction, trace } } = parseArgs({ options: {
+const { values: { label, interaction, trace, cache } } = parseArgs({ options: {
   label: { type: 'string', default: 'baseline' },
   interaction: { type: 'string' },
   trace: { type: 'boolean', default: false },
+  cache: { type: 'boolean', default: false },
 } });
+if (cache && (interaction || trace)) {
+  throw new Error('Use --cache by itself for cold/warm navigation measurements.');
+}
 if (trace && !interaction) {
   throw new Error('Use --trace with one --interaction scenario.');
 }
@@ -80,6 +84,7 @@ const environment = {
   interactionCpuThrottlingRate: 4,
   ...(interaction ? { interactionOnly: interaction } : {}),
   ...(trace ? { performanceTracing: true } : {}),
+  ...(cache ? { cacheBenchmark: true } : {}),
 };
 await browser.close();
 
@@ -98,7 +103,7 @@ const traceOutput = trace ? `${archives}/performance` : '';
 if (trace) await mkdir(traceOutput, { recursive: true });
 if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `results=${output}\n`);
 console.log(`Recording measurements in ${output}`);
-for (const directory of ['lighthouse', 'interactions']) {
+for (const directory of cache ? ['cache'] : ['lighthouse', 'interactions']) {
   await mkdir(`${output}/${directory}`, { recursive: true });
 }
 const save = (path, data) => writeFile(`${output}/${path}`, JSON.stringify(data, null, 2) + '\n');
@@ -110,6 +115,7 @@ try {
     BENCHMARK_URL: url,
     BENCHMARK_OUTPUT: output,
     BENCHMARK_TRACE_OUTPUT: traceOutput,
+    BENCHMARK_CACHE: cache ? '1' : '',
     BENCHMARK_ENVIRONMENT: JSON.stringify(environment),
     CHROME_PATH: chromePath,
   });
@@ -118,7 +124,7 @@ try {
 
   const profileRoot = resolve('.lighthouseci', 'profiles');
   await mkdir(profileRoot, { recursive: true });
-  for (const scenario of interaction ? [] : ['dashboard', 'products', 'analytics']) {
+  for (const scenario of interaction || cache ? [] : ['dashboard', 'products', 'analytics']) {
     for (let run = 1; run <= 7; run++) {
       console.log(`Lighthouse ${scenario} ${run}/7`);
       const userDataDir = await mkdtemp(resolve(profileRoot, 'chrome-'));

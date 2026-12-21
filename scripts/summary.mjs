@@ -33,6 +33,42 @@ function rangeSummary(samples) {
 export async function summarize(directory) {
   const read = async path => JSON.parse(await readFile(`${directory}/${path}`, 'utf8'));
   const { environment, chunks } = await read('bundle.json');
+  if (environment.cacheBenchmark) {
+    const rows = [];
+    const coverage = [];
+    const fields = [
+      ['Ready frame (ms)', 'readyMs'],
+      ['Transfer bytes', 'transferBytes'],
+      ['Fixture transfer bytes', 'fixtureTransferBytes'],
+      ['JS/CSS transfer bytes', 'jsCssTransferBytes'],
+      ['Resources', 'resourceCount'],
+      ['Cache hits (zero transfer)', 'cacheHits'],
+      ['HTTP 304 responses', 'notModified'],
+    ];
+    for (const file of (await readdir(`${directory}/cache`)).filter(name => name.endsWith('.json')).sort()) {
+      const { route, repetitions, repetitionsPerScenario, networkConditions } = await read(`cache/${file}`);
+      coverage.push(`- ${route}: ${repetitions.filter(run => run.cold && run.warm && !run.error).length}/${repetitionsPerScenario} complete pairs. Network: ${JSON.stringify(networkConditions)}.`);
+      for (const state of ['cold', 'warm']) {
+        for (const phase of ['initial', 'fullCatalog']) {
+          if (phase === 'fullCatalog' && route !== 'products') continue;
+          const scenario = `${route}${phase === 'fullCatalog' ? '-full-catalog' : ''}-${state}`;
+          for (const [label, key] of fields) {
+            rows.push(row(scenario, label, repetitions.map(run => run[state]?.[phase]?.[key])));
+          }
+        }
+      }
+    }
+    await writeFile(`${directory}/summary.md`, [
+      '# HTTP cache measurement summary', '',
+      ...Object.entries(environment).map(([key, value]) => `- ${key}: ${value}`), '',
+      'Cold and warm use two new documents in one fresh browser context per pair. Initial readiness is relative to navigation start; full catalog readiness is relative to the load-more pointer event.',
+      'Transfer bytes include same-origin Resource Timing entries completed by the ready frame. Cache hits have zero transfer and a nonzero decoded body. HTTP 304 counts use CDP wire status.',
+      '', '| Scenario | Metric | Samples | Median | p75 | Min | Max |',
+      '| --- | --- | ---: | ---: | ---: | ---: | ---: |',
+      ...rows, '', '## Coverage', '', ...coverage, '',
+    ].join('\n'));
+    return;
+  }
   const lighthouse = new Map();
   const lighthouseFiles = environment.interactionOnly ? [] : await readdir(`${directory}/lighthouse`);
   for (const file of lighthouseFiles.filter(name => name.endsWith('.json')).sort()) {
