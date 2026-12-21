@@ -1,0 +1,111 @@
+{
+  "environment": {
+    "gitSha": "441344053b564321ab1a20d9844c53f272481edc",
+    "date": "2026-12-21T14:36:04.160Z",
+    "node": "v24.20.0",
+    "chrome": "151.0.7922.34",
+    "os": "win32 10.0.26300 x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "cpuCount": 20,
+    "availableParallelism": 20,
+    "interactionCpuThrottlingRate": 4
+  },
+  "resumedAt": "2026-12-21T14:39:52.534Z",
+  "interrupted": {
+    "scenario": "dashboard",
+    "run": 7,
+    "error": "Puppeteer failed to fetch Chrome debugging URL: bad port 5061"
+  },
+  "continued": [
+    {
+      "scenario": "dashboard",
+      "run": 7,
+      "fetchTime": "2026-12-21T14:39:54.500Z",
+      "port": 54581
+    },
+    {
+      "scenario": "products",
+      "run": 1,
+      "fetchTime": "2026-12-21T14:40:01.241Z",
+      "port": 55637
+    },
+    {
+      "scenario": "products",
+      "run": 2,
+      "fetchTime": "2026-12-21T14:40:08.086Z",
+      "port": 52078
+    },
+    {
+      "scenario": "products",
+      "run": 3,
+      "fetchTime": "2026-12-21T14:40:14.919Z",
+      "port": 59988
+    },
+    {
+      "scenario": "products",
+      "run": 4,
+      "fetchTime": "2026-12-21T14:40:21.819Z",
+      "port": 60516
+    },
+    {
+      "scenario": "products",
+      "run": 5,
+      "fetchTime": "2026-12-21T14:40:28.617Z",
+      "port": 65492
+    },
+    {
+      "scenario": "products",
+      "run": 6,
+      "fetchTime": "2026-12-21T14:40:35.354Z",
+      "port": 64717
+    },
+    {
+      "scenario": "products",
+      "run": 7,
+      "fetchTime": "2026-12-21T14:40:42.122Z",
+      "port": 61404
+    },
+    {
+      "scenario": "analytics",
+      "run": 1,
+      "fetchTime": "2026-12-21T14:40:48.976Z",
+      "port": 56983
+    },
+    {
+      "scenario": "analytics",
+      "run": 2,
+      "fetchTime": "2026-12-21T14:40:55.580Z",
+      "port": 64189
+    },
+    {
+      "scenario": "analytics",
+      "run": 3,
+      "fetchTime": "2026-12-21T14:41:02.383Z",
+      "port": 50382
+    },
+    {
+      "scenario": "analytics",
+      "run": 4,
+      "fetchTime": "2026-12-21T14:41:09.075Z",
+      "port": 60035
+    },
+    {
+      "scenario": "analytics",
+      "run": 5,
+      "fetchTime": "2026-12-21T14:41:15.703Z",
+      "port": 50792
+    },
+    {
+      "scenario": "analytics",
+      "run": 6,
+      "fetchTime": "2026-12-21T14:41:22.440Z",
+      "port": 55969
+    },
+    {
+      "scenario": "analytics",
+      "run": 7,
+      "fetchTime": "2026-12-21T14:41:29.279Z",
+      "port": 60669
+    }
+  ]
+}

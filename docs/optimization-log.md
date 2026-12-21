@@ -297,6 +297,67 @@ recorded zero action-window blocking and long tasks in every repetition.
   the time until the chart is rendered. Use the same seeded values and chart
   geometry as correctness constraints.
 
+## Step 8 — Analytics payload (`analytics-payload`)
+
+- **What changed:** At `4413440`, Analytics requests the first 10,000 seeded
+  order totals as a numeric JSON array. The complete order fixture remains
+  available for test expectations and the existing paginated Orders flow.
+  The chart retains all its coordinates, order, SVG geometry, loading and
+  error states. The change does not add memoization or a worker.
+- **Expected metrics:** Analytics data bytes, chart-ready latency and cold
+  load LCP. The prior navigation benchmark ended at the heading. The new
+  chart scenario measures the first frame after the polyline receives
+  coordinates and asserts the exact geometry independently against
+  `orders.json`.
+- **Sources:** [Chart baseline](../results/18-analytics-chart-baseline-f7251f3/summary.md)
+  measured tooling-only commit `f7251f3`; [Reference 3](../results/17-reference-3-3024e28/summary.md)
+  supplies existing cold-load and interaction guardrails; the
+  [payload run](../results/19-analytics-payload-4413440/summary.md) measures
+  `441344053b564321ab1a20d9844c53f272481edc`. Both chart runs used 15 fresh
+  pages, 4× CPU slowdown, 150 ms request latency, 204,800 bytes/s download
+  and 84,375 bytes/s upload, with cache disabled after catalog setup.
+  Lighthouse retained its simulated mobile configuration.
+
+| Metric | Before median (min–max) | After median (min–max) |
+| --- | ---: | ---: |
+| Chart-ready frame (ms) | 6,731.50 (6,700.20–6,763.30) | 781.40 (766.60–789.50) |
+| Data resource decoded bytes | 1,254,634 (1,254,634–1,254,634) | 45,112 (45,112–45,112) |
+| Data resource transfer bytes | 1,254,934 (1,254,934–1,254,934) | 45,412 (45,412–45,412) |
+| Data resource duration (ms) | 6,295.50 (6,277.30–6,315.80) | 385.70 (370.80–396.40) |
+| Response end to ready frame (ms) | 55.00 (41.50–100.30) | 21.40 (19.10–24.70) |
+| Analytics Lighthouse score | 71 (71–71) | 88 (88–88) |
+| Analytics LCP (ms) | 9,256.79 (9,252.76–9,258.72) | 3,250.76 (3,250.16–3,252.88) |
+| Analytics total byte weight | 1,586,823 (1,586,823–1,586,823) | 377,300 (377,300–377,300) |
+| Analytics TBT (ms) | 16.50 (15.50–18.00) | 16.00 (15.00–16.50) |
+| Analytics main-thread work (ms) | 388.44 (365.80–390.51) | 327.79 (302.97–348.94) |
+
+- **Verdict:** Keep. Chart-ready time, data weight, data request duration,
+  response-to-ready time and Analytics Lighthouse LCP improved with
+  non-overlapping observed ranges. Chart interaction blocking and long tasks
+  were zero in all repetitions before and after. The other route and
+  interaction guardrails showed no clear regressions using the repository's
+  range comparison rule; initial JS/CSS raw and gzip totals were unchanged
+  (322,275 and 101,692 bytes). The residual response-to-ready interval
+  includes parsing, Angular work and frame scheduling, so it does not
+  isolate JSON parse time. A worker experiment would need trace evidence
+  of a remaining CPU bottleneck.
+- **Verification:** 9 unit tests, 18 e2e tests and production build passed.
+  All 90 candidate interaction repetitions and 21 Lighthouse acquisitions
+  completed. Products still signals its 7.75 kB component-style budget
+  warning. The chart test verifies the 10,000 coordinates, the single compact
+  data request, and the loading and error states.
+- **Environment and recovery:** The reference and candidate use Chromium
+  151.0.7922.34, Node 24.20.0 and the same machine. On AC power, no other
+  browsers were observed; 14 Node processes remained open. Candidate
+  pre-run CPU samples were 4%, 62%, 20%, 1%, and 2%; the transient load is
+  a limitation. Dashboard acquisition 7 initially failed because Node
+  rejected the Chrome debug port 5061. The six successful acquisitions and
+  all interaction samples were preserved. The remaining 15 Lighthouse
+  acquisitions were resumed against the verified same SHA and bundle,
+  with the same audit configuration and available high debugging ports.
+  See [recovery details](../results/19-analytics-payload-4413440/recovery.json).
+  The runner now selects an available high debugging port for future runs.
+
 ## Follow-up — zoneless change detection
 
 Zoneless change detection is active at Reference point 3. To isolate its effect,
