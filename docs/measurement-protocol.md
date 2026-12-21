@@ -57,6 +57,26 @@ with the original loopback profile. To add or rerun only a specific interaction
 without repeating Lighthouse, use `pnpm measure --label <label> --interaction <scenario>`.
 The partial run's environment identifies its single scenario.
 
+For a diagnostic Chrome Performance capture, run the targeted benchmark with
+`--trace`:
+
+```sh
+pnpm measure --label analytics-performance-trace --interaction analytics-chart --trace
+node scripts/summarize-analytics-trace.mjs results/<index>-<label>-<short-sha>
+```
+
+The Chrome DevTools Protocol records timeline events and V8 CPU samples after
+scenario setup. The benchmark still checks all chart coordinates. Compressed
+trace JSON files are saved under `.lighthouse-reports/<run>/performance/` (local,
+ignored by Git) and can be loaded in the Chrome DevTools Performance panel.
+Using the measured production browser output, the analyzer aligns trace
+timestamps to the ready-frame performance mark, identifies the renderer main
+thread and measures the response-end-to-ready window. It attributes sampled
+intervals to the compiled chart derivation and HTTP `parseBody` frames.
+These inclusive sampling estimates include relevant descendants and are
+subject to sampling resolution and tracing overhead. Timings from traced
+runs are diagnostic; use untraced runs for performance comparisons.
+
 Action-to-ready-frame starts at the first keydown or pointerdown timestamp
 and ends on the frame after the expected DOM state is detected. This interval
 includes the three-key input pacing where applicable. Chrome Event Timing

@@ -1,4 +1,4 @@
-import { devices, expect, test, type Page } from "@playwright/test";
+import { devices, expect, test, type CDPSession, type Page } from "@playwright/test";
 import { readFile, writeFile } from "node:fs/promises";
 import { expectedChartPoints } from "./analytics-fixture";
 import { savePerformanceTrace, startPerformanceTrace, traceCategories } from "./performance-trace";
@@ -264,11 +264,12 @@ for (const scenario of scenarios) {
         ...devices["Desktop Chrome"],
         baseURL,
       });
-      const cdp = await page.context().newCDPSession(page);
+      let cdp: CDPSession | undefined;
       const tracePath = traceOutput ? `${traceOutput}/${scenario.name}-${run}.json.gz` : undefined;
       let tracing = false;
       let repetition: Record<string, unknown> = { run, cpuThrottlingRate, networkConditions };
       try {
+        cdp = await page.context().newCDPSession(page);
         await cdp.send("Emulation.setCPUThrottlingRate", {
           rate: cpuThrottlingRate,
         });
@@ -365,7 +366,7 @@ for (const scenario of scenarios) {
       } catch (error) {
         repetition.error = String(error);
       } finally {
-        if (tracing && tracePath) {
+        if (tracing && tracePath && cdp) {
           try {
             await savePerformanceTrace(cdp, tracePath);
             repetition.tracePath = tracePath;

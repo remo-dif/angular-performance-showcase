@@ -424,6 +424,63 @@ throttling and the same applied network and cache settings.
   21 Lighthouse acquisitions and 30 targeted repeat interactions completed.
   All three new chart runs recorded zero actions with long-task blocking.
 
+## Analytics Web Worker assessment
+
+- **Question:** Is the current 10,000-point, 45,112-byte Analytics chart
+  CPU-bound enough to justify moving JSON processing and coordinate
+  generation to a dedicated worker?
+- **Method:** [Trace benchmark](../results/23-analytics-performance-trace-58b0ecc/summary.md)
+  and [analysis JSON](../results/23-analytics-performance-trace-58b0ecc/trace-analysis.json)
+  contain 15 complete Chrome Performance captures at tooling commit
+  `58b0eccb3df3107b5e0ae2bd24c2ee1d0b76fc9d`. The app uses the same
+  measured bundle as Step 9. Chromium 151.0.7922.34, CPU 4×, 150 ms
+  latency, 204,800 bytes/s download, 84,375 bytes/s upload, cache disabled
+  after catalog preparation. The computer was on AC power (100% battery),
+  with 18 Node processes and no interactive browser observed; sampled CPU
+  load was 6%, 5%, 8%, 0%, 4%.
+- **Attribution:** Align the renderer trace to `benchmark-ready-frame`.
+  Clip and merge main-thread timeline events to avoid counting nested
+  durations twice. V8 call-stack samples identify Angular's HTTP
+  `parseBody` (which includes decoding and JSON parsing) and the precise
+  compiled span of the computed chart derivation. These values estimate
+  elapsed sampled time under throttling, not exact isolated CPU time.
+  HTTP body processing appeared in 14 of 15 profiles and chart generation
+  in all 15. A sample with no HTTP-body hit can miss a short operation.
+
+| Diagnostic metric | Median (min–max), ms |
+| --- | ---: |
+| Action to chart-ready frame | 815.10 (807.10–848.60) |
+| Action to data request start | 396.10 (376.70–420.20) |
+| Data resource duration | 393.90 (388.00–411.40) |
+| Response end to ready frame | 25.60 (24.00–31.80) |
+| HTTP parseBody sampled interval | 0.58 (0.00–1.12) |
+| Chart derivation sampled interval | 7.78 (6.12–10.72) |
+| Combined body processing and chart derivation sampled interval | 8.35 (6.69–11.84) |
+| Renderer occupied by main-thread tasks after response | 24.86 (22.76–28.77) |
+| Style and layout after response | 5.87 (5.08–8.90) |
+| Pre-paint, paint and layerization after response | 0.83 (0.51–1.23) |
+| Longest main-thread task during action | 24.42 (22.07–29.17) |
+
+- **Decision:** Defer a Web Worker. The sampled work eligible for
+  offloading is approximately 8 ms per first chart load at 4× CPU
+  slowdown, about 1% of the observed navigation-to-ready interval.
+  Moving it may reduce main-thread occupancy, but the worker's startup
+  and message-passing costs have not been measured. Style, layout and
+  DOM updates remain on the main thread. None of the 15 measured
+  interactions recorded a long task or action-window blocking; all
+  verified the same 10,000 coordinates. There is no measured reason to
+  add a worker to the current chart. Revisit for larger datasets,
+  frequent recomputation or demonstrated contention on real devices.
+- **Limitations:** Tracing adds overhead. These are diagnostic samples
+  from one machine and a single navigation scenario; they do not
+  establish field INP or actual worker performance. The prior
+  untraced repeat remains the loading-performance reference. All 15
+  compressed traces are retained locally under
+  `.lighthouse-reports/23-analytics-performance-trace-58b0ecc/performance/`.
+  Run 15 is representative of the median combined sampled interval.
+  The production build and all 15 chart validations succeeded.
+  No application behavior was changed during this assessment.
+
 ## Follow-up — zoneless change detection
 
 Zoneless change detection is active at Reference point 3. To isolate its effect,
