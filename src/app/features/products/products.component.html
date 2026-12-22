@@ -42,7 +42,7 @@
     </div>
 
     <div class="stats">
-      <span class="stat-badge" data-testid="product-count" [attr.data-search-mode]="searchMode" [attr.data-applied-query]="!loading() && !error() ? searchQuery() : null" [attr.data-applied-category]="!loading() && !error() ? selectedCategory() : null">
+      <span class="stat-badge" data-testid="product-count" [attr.data-search-mode]="searchMode" [attr.data-search-debounce]="searchDebounceMs" [attr.data-applied-query]="!loading() && !error() ? searchQuery() : null" [attr.data-applied-category]="!loading() && !error() ? selectedCategory() : null">
         {{ resultCount }} products
       </span>
       @if (loading()) {

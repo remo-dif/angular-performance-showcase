@@ -36,8 +36,25 @@ export async function summarize(directory) {
   if (environment.productSearchBenchmark) {
     const rows = [];
     const coverage = [];
+    const debounceBenchmark = environment.productSearchDebounceBenchmark;
+    const modes = debounceBenchmark ? ['immediate', 'debounced'] : ['client', 'server'];
+    const backendByAction = new Map();
+    if (debounceBenchmark) {
+      const { observations } = await read('api-observations.json');
+      for (const observation of observations) {
+        const metrics = backendByAction.get(observation.actionId) ?? { backendQueries: 0, backendPreparationMs: 0 };
+        metrics.backendQueries++;
+        metrics.backendPreparationMs += observation.queryMs + observation.encodeMs;
+        backendByAction.set(observation.actionId, metrics);
+      }
+    }
     const fields = [
-      ['Ready frame (ms)', 'durationMs'], ['API transfer bytes', 'apiTransferBytes'],
+      ['Ready frame (ms)', 'durationMs'],
+      ...(debounceBenchmark ? [
+        ['Last input to ready frame (ms)', 'lastInputToReadyMs'],
+        ['Completed backend searches', 'backendQueries'],
+        ['Summed backend preparation (ms)', 'backendPreparationMs'],
+      ] : []), ['API transfer bytes', 'apiTransferBytes'],
       ['API encoded body bytes', 'apiEncodedBytes'], ['API decoded body bytes', 'apiDecodedBytes'],
       ['CDP received body bytes', 'apiWireBodyBytes'], ['API requests', 'apiRequests'],
       ['Canceled requests', 'apiCanceled'], ['HTTP 304 responses', 'api304'],
@@ -45,17 +62,26 @@ export async function summarize(directory) {
     ];
     for (const file of (await readdir(`${directory}/search`)).filter(name => name.endsWith('.json')).sort()) {
       const { scenario, expected, repetitions, repetitionsPerScenario, networkConditions } = await read(`search/${file}`);
-      coverage.push(`- ${scenario.name}: ${repetitions.filter(run => run.client?.cold && run.client?.warm && run.server?.cold && run.server?.warm && !run.clientError && !run.serverError).length}/${repetitionsPerScenario} complete pairs. Expected ${expected.count} products. Network: ${JSON.stringify(networkConditions)}.`);
-      for (const mode of ['client', 'server']) for (const state of ['cold', 'warm']) {
+      coverage.push(`- ${scenario.name}: ${repetitions.filter(run => modes.every(mode => run[mode]?.cold && run[mode]?.warm && !run[mode + 'Error'])).length}/${repetitionsPerScenario} complete pairs. Expected ${expected.count} products. Network: ${JSON.stringify(networkConditions)}.`);
+      for (const mode of modes) for (const state of ['cold', 'warm']) {
         for (const [label, key] of fields) rows.push(row(`${scenario.name}-${mode}-${state}`, label,
-          repetitions.map(run => run[mode]?.[state]?.[key])));
+          repetitions.map(run => {
+            const sample = run[mode]?.[state];
+            if (!sample) return undefined;
+            return key === 'backendQueries' || key === 'backendPreparationMs'
+              ? backendByAction.get(sample.actionId)?.[key]
+              : sample[key];
+          })));
       }
     }
     await writeFile(`${directory}/summary.md`, [
-      '# Product search benchmark', '',
+      debounceBenchmark ? '# Server search debounce benchmark' : '# Product search benchmark', '',
       ...Object.entries(environment).map(([key, value]) => `- ${key}: ${value}`), '',
       'Cold search starts from the preview in a fresh browser context. Warm search repeats the same filter after clearing it in the same document. The interval runs from the first input/change event to the next animation-frame callback with the correct result count, first row and applied filters.',
-      'API transfer bytes cover Resource Timing entries completed in the action window. CDP received body bytes also record reported data for canceled requests. Client warm results reuse the in-memory catalog; server warm results use ordinary HTTP caching and revalidation.',
+      'API transfer bytes cover Resource Timing entries completed in the action window. CDP received body bytes also record reported data for canceled requests.',
+      debounceBenchmark
+        ? 'Both modes use HTTP caching and revalidation. Backend searches and summed preparation durations include tagged filtered requests for which SQL and representation preparation finished, even if the browser canceled them. Summed elapsed duration is not CPU time.'
+        : 'Client warm results reuse the in-memory catalog; server warm results use ordinary HTTP caching and revalidation.',
       '', '| Scenario | Metric | Samples | Median | p75 | Min | Max |', '| --- | --- | ---: | ---: | ---: | ---: | ---: |',
       ...rows, '', '## Coverage', '', ...coverage, '',
     ].join('\n'));

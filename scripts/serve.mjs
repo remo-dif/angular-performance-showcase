@@ -44,12 +44,12 @@ function cacheControlFor(pathname) {
   return 'no-store';
 }
 
-export async function serve(port = 0, { compression = 'auto', dataSource = 'api' } = {}) {
+export async function serve(port = 0, { compression = 'auto', dataSource = 'api', observeProductSearch } = {}) {
   const browserDirectory = resolve(buildDirectory, 'browser');
   const fixtureDirectory = resolve(browserDirectory, 'fixtures');
   const validators = new Map();
   const compressedText = await createCompressionStore(browserDirectory);
-  const api = await createApi({ directory: fixtureDirectory, dataSource, lookupFixture: compressedText, compression });
+  const api = await createApi({ directory: fixtureDirectory, dataSource, lookupFixture: compressedText, compression, observeProductSearch });
   const assets = sirv(browserDirectory, {
     single: true,
     dev: true,

@@ -712,6 +712,70 @@ test("keeps SQL filter failures distinct from empty results and retries the acti
   expect(requests).toBe(2);
 });
 
+test("debounces text, clears pending work, and applies category changes immediately", async ({ page }) => {
+  const clockStart = Date.now();
+  await page.clock.install({ time: clockStart });
+  await page.goto("/products");
+  const count = page.getByTestId("product-count");
+  const search = page.getByRole("textbox", { name: "Search products" });
+  const category = page.getByRole("combobox", { name: /category/i });
+  await expect(count).toHaveText("5000 products");
+  await expect(count).toHaveAttribute("data-search-debounce", "150");
+  await page.clock.pauseAt(clockStart + 60_000);
+
+  const filters: string[] = [];
+  page.on("request", request => {
+    const url = new URL(request.url());
+    if (url.pathname === "/api/v1/products" && url.search) filters.push(url.search);
+  });
+  const setQuery = (value: string) => search.evaluate((element: HTMLInputElement, text) => {
+    element.value = text;
+    element.dispatchEvent(new Event("input", { bubbles: true }));
+  }, value);
+
+  await setQuery("Product 49");
+  await page.clock.runFor(100);
+  await setQuery("Product 4999");
+  await page.clock.runFor(149);
+  expect(filters).toEqual([]);
+  await expect(page.getByText("Loading...", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "No products found" })).toHaveCount(0);
+  await page.clock.runFor(20);
+  await page.clock.resume();
+  await expect(count).toHaveText("1 products");
+  await expect(page.getByRole("heading", {name: "Product 4999", exact: true})).toBeVisible();
+  expect(filters).toEqual(["?q=product+4999"]);
+
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+  await setQuery("obsolete");
+  await page.clock.runFor(50);
+  await setQuery("");
+  await page.clock.runFor(200);
+  expect(filters).toEqual(["?q=product+4999"]);
+  await page.clock.resume();
+  await expect(count).toHaveText("5000 products");
+
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+  await setQuery("Product 499");
+  await page.clock.runFor(40);
+  const immediate = page.waitForRequest(request => {
+    const url = new URL(request.url());
+    return url.pathname === "/api/v1/products" && url.searchParams.get("q") === "product 499" &&
+      url.searchParams.get("category") === "Books";
+  });
+  await category.evaluate((element: HTMLSelectElement) => {
+    element.value = "Books";
+    element.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await page.clock.runFor(30);
+  await immediate;
+  await page.clock.runFor(200);
+  await page.clock.resume();
+  await expect(count).toHaveAttribute("data-applied-query", "Product 499");
+  await expect(count).toHaveAttribute("data-applied-category", "Books");
+  expect(filters).toEqual(["?q=product+4999", "?q=product+499&category=Books"]);
+});
+
 test("keeps product controls inside the viewport on narrow screens", async ({
   page,
 }) => {

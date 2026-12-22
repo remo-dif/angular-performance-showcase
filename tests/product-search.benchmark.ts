@@ -14,9 +14,12 @@ const scenarios = [
   { name: "broad-search", query: "1", category: "all", typing: false },
   { name: "category", query: "", category: "Books", typing: false },
   { name: "three-keys", query: "cat", category: "all", typing: true },
+  { name: "three-keys-selective", query: "499", category: "all", typing: true },
 ] as const;
 type Scenario = (typeof scenarios)[number];
-type Mode = "client" | "server";
+type Mode = "client" | "server" | "immediate" | "debounced";
+const debounceBenchmark = Boolean(JSON.parse(process.env["BENCHMARK_ENVIRONMENT"] ?? "{}").productSearchDebounceBenchmark);
+const modes: Mode[] = debounceBenchmark ? ["immediate", "debounced"] : ["client", "server"];
 
 interface FixtureProduct {
   id: string;
@@ -47,6 +50,9 @@ async function observeAction(page: Page, scenario: Scenario, expected: { count: 
       tasks.push(...list.getEntries().map(({ startTime, duration }) => ({ startTime, duration })));
     });
     observer.observe({ type: "longtask" });
+    const inputTimes: number[] = [];
+    const recordInput = (event: Event) => inputTimes.push(event.timeStamp);
+    target.addEventListener(eventType, recordInput, { capture: true });
     target.addEventListener(eventType, event => {
       const startMs = event.timeStamp;
       const checkFrame = () => {
@@ -63,6 +69,7 @@ async function observeAction(page: Page, scenario: Scenario, expected: { count: 
         }
         requestAnimationFrame(() => {
           const readyMs = performance.now();
+          target.removeEventListener(eventType, recordInput, { capture: true });
           Reflect.set(window, "searchMeasurement", {
             startMs, readyMs,
             read: () => {
@@ -76,6 +83,8 @@ async function observeAction(page: Page, scenario: Scenario, expected: { count: 
               const sum = (field: string) => resources.reduce((total, resource) => total + resource[field], 0);
               return {
                 startMs, readyMs, durationMs: readyMs - startMs,
+                lastInputToReadyMs: readyMs - inputTimes.at(-1)!,
+                inputTimes,
                 apiTransferBytes: sum("transferSize"),
                 apiEncodedBytes: sum("encodedBodySize"),
                 apiDecodedBytes: sum("decodedBodySize"),
@@ -96,7 +105,7 @@ async function observeAction(page: Page, scenario: Scenario, expected: { count: 
 async function measureMode(
   browser: Browser, baseURL: string | undefined, mode: Mode, scenario: Scenario,
   expected: { count: number; first: string }, productsCount: number, cpuRate: number,
-  result: Record<string, unknown>,
+  result: Record<string, unknown>, run: number,
 ) {
   const context = await browser.newContext({ ...devices["Desktop Chrome"], baseURL, serviceWorkers: "block" });
   try {
@@ -139,15 +148,20 @@ async function measureMode(
     await cdp.send("Network.setCacheDisabled", { cacheDisabled: false });
     await cdp.send("Network.emulateNetworkConditionsByRule", { matchedNetworkConditions: [networkConditions] });
     await page.addInitScript(() => performance.setResourceTimingBufferSize(1000));
-    await page.goto(`/products?search-mode=${mode}`, { waitUntil: "commit" });
+    const searchMode = mode === "client" ? "client" : "server";
+    const debounceMs = mode === "debounced" ? 150 : 0;
+    await page.goto(`/products?search-mode=${searchMode}&search-debounce=${debounceMs}`, { waitUntil: "commit" });
     const badge = page.getByTestId("product-count");
     const search = page.getByRole("textbox", { name: "Search products" });
     const category = page.getByRole("combobox", { name: /category/i });
-    await expect(badge).toHaveAttribute("data-search-mode", mode);
+    await expect(badge).toHaveAttribute("data-search-mode", searchMode);
+    await expect(badge).toHaveAttribute("data-search-debounce", String(debounceMs));
     await expect(badge).toHaveText(`${productsCount} products`);
     await expect(page.getByRole("button", { name: "Load remaining products" })).toBeEnabled();
 
-    async function action() {
+    async function action(state: "cold" | "warm") {
+      const actionId = `${scenario.name}/${run}/${mode}/${state}`;
+      if (debounceBenchmark) await page.setExtraHTTPHeaders({ "X-Search-Benchmark-Action": actionId });
       requests.clear();
       await observeAction(page, scenario, expected);
       if (scenario.category !== "all") await category.selectOption(scenario.category);
@@ -166,7 +180,7 @@ async function measureMode(
       await expect(page.getByRole("heading", { name: expected.first, exact: true })).toBeVisible();
       const rawRequests = [...requests.values()];
       expect(rawRequests.filter(request => request.finished).every(request => request.source === "api")).toBe(true);
-      if (mode === "server") {
+      if (mode !== "client") {
         const expectedParams = new URLSearchParams();
         if (scenario.query) expectedParams.set("q", scenario.query.trim().toLowerCase());
         if (scenario.category !== "all") expectedParams.set("category", scenario.category);
@@ -176,7 +190,13 @@ async function measureMode(
       } else {
         expect(rawRequests.every(request => !new URL(request.url).search), "client only requests the full catalog").toBe(true);
       }
+      if (mode === "debounced" && samples.inputTimes.every((time: number, index: number, times: number[]) =>
+        index === 0 || time - times[index - 1] < debounceMs)) {
+        expect(rawRequests.length, "rapid input coalesces into one request").toBe(1);
+      }
+      if (debounceBenchmark) await page.setExtraHTTPHeaders({});
       return {
+        actionId,
         ...samples,
         apiRequests: rawRequests.length,
         apiCanceled: rawRequests.filter(request => request.canceled).length,
@@ -186,7 +206,7 @@ async function measureMode(
       };
     }
 
-    const cold = await action();
+    const cold = await action("cold");
     result.cold = cold;
     if (mode === "client") expect(cold.apiRequests).toBe(1);
     if (scenario.category !== "all") await category.selectOption("all");
@@ -195,7 +215,7 @@ async function measureMode(
     await expect(badge).toHaveAttribute("data-applied-query", "");
     await expect(badge).toHaveAttribute("data-applied-category", "all");
     await expect(page.getByRole("heading", { name: "Product 1", exact: true })).toBeVisible();
-    const warm = await action();
+    const warm = await action("warm");
     result.warm = warm;
     if (mode === "client") expect(warm.apiRequests).toBe(0);
 
@@ -205,6 +225,7 @@ async function measureMode(
 }
 
 for (const scenario of scenarios) {
+  if (debounceBenchmark ? scenario.name === "broad-search" : scenario.name === "three-keys-selective") continue;
   test(`measures product search ${scenario.name}`, async ({ browser, baseURL }) => {
     const environment = JSON.parse(process.env["BENCHMARK_ENVIRONMENT"]!);
     const products: FixtureProduct[] = JSON.parse(await readFile("generated/products.json", "utf8"));
@@ -218,17 +239,18 @@ for (const scenario of scenarios) {
     if (scenario.name === "category") expect(expected.count).toBe(1000);
     if (scenario.name === "broad-search") expect(expected.count).toBeGreaterThan(2000);
     if (scenario.name === "three-keys") expect(expected.count).toBe(products.length);
+    if (scenario.name === "three-keys-selective") expect(expected.count).toBeLessThan(100);
     const repetitions: Array<Record<string, unknown>> = [];
     const output = `${process.env["BENCHMARK_OUTPUT"]}/search/${scenario.name}.json`;
     for (let run = 1; run <= repetitionsPerScenario; run++) {
-      const order: Mode[] = run % 2 ? ["client", "server"] : ["server", "client"];
+      const order: Mode[] = run % 2 ? modes : [...modes].reverse();
       const repetition: Record<string, unknown> = { run, order };
       for (const mode of order) {
         console.log(`Search ${scenario.name} ${run}/${repetitionsPerScenario} ${mode}`);
         const result: Record<string, unknown> = {};
         repetition[mode] = result;
         try {
-          await measureMode(browser, baseURL, mode, scenario, expected, products.length, environment.interactionCpuThrottlingRate, result);
+          await measureMode(browser, baseURL, mode, scenario, expected, products.length, environment.interactionCpuThrottlingRate, result, run);
         } catch (error) {
           repetition[mode + "Error"] = String(error);
         }
@@ -238,6 +260,6 @@ for (const scenario of scenarios) {
         environment, scenario, expected, networkConditions, repetitionsPerScenario, repetitions,
       }, null, 2) + "\n");
     }
-    expect(repetitions.filter(run => run.clientError || run.serverError), "failed attempts retained").toEqual([]);
+    expect(repetitions.filter(run => modes.some(mode => run[mode + "Error"])), "failed attempts retained").toEqual([]);
   });
 }

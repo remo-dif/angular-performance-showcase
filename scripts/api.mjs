@@ -108,7 +108,7 @@ function errorResponse(request, response, status, message) {
   }).end(request.method === 'HEAD' ? undefined : body);
 }
 
-export async function createApi({ directory, dataSource = 'api', lookupFixture, compression = 'auto' }) {
+export async function createApi({ directory, dataSource = 'api', lookupFixture, compression = 'auto', observeProductSearch }) {
   if (!['api', 'fixtures'].includes(dataSource)) throw new Error('Invalid data source');
   if (dataSource === 'fixtures' && !lookupFixture) throw new Error('Fixture lookup is required');
   const db = dataSource === 'api' ? await openCatalog(directory) : undefined;
@@ -169,6 +169,10 @@ export async function createApi({ directory, dataSource = 'api', lookupFixture, 
       const encodingStarted = performance.now();
       text = await makeTextRepresentations(Buffer.from(JSON.stringify(result)));
       encodeMs = performance.now() - encodingStarted;
+      const actionId = request.headers['x-search-benchmark-action'];
+      if (observeProductSearch && filters && typeof actionId === 'string') {
+        observeProductSearch({ actionId, ...filters, queryMs, encodeMs, matches: result.length });
+      }
     } else {
       const file = route.fixture ?? `orders-pages/${page}.json`;
       text = await lookupFixture('/fixtures/' + file);

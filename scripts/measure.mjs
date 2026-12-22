@@ -16,12 +16,13 @@ import { lighthouseAudits, lcpSelector, summarize } from './summary.mjs';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 const gitSha = git('rev-parse', 'HEAD');
-const { values: { label, interaction, trace, cache, search, compression, 'brotli-quality': brotliQuality, 'data-source': dataSource } } = parseArgs({ options: {
+const { values: { label, interaction, trace, cache, search, 'search-debounce': searchDebounce, compression, 'brotli-quality': brotliQuality, 'data-source': dataSource } } = parseArgs({ options: {
   label: { type: 'string', default: 'baseline' },
   interaction: { type: 'string' },
   trace: { type: 'boolean', default: false },
   cache: { type: 'boolean', default: false },
   search: { type: 'boolean', default: false },
+  'search-debounce': { type: 'boolean', default: false },
   compression: { type: 'string' },
   'brotli-quality': { type: 'string' },
   'data-source': { type: 'string', default: 'api' },
@@ -33,6 +34,7 @@ if (compression && (!(cache || search) || !['identity', 'gzip', 'br'].includes(c
 if (brotliQuality && (!(cache || search) || compression !== 'br' || !['6', '11'].includes(brotliQuality))) {
   throw new Error('Use --brotli-quality 6 or 11 with --cache or --search and --compression br.');
 }
+if (searchDebounce && !search) throw new Error('Use --search-debounce with --search.');
 if (search && (cache || interaction || trace || dataSource !== 'api')) {
   throw new Error('Use --search by itself with the live API.');
 }
@@ -101,6 +103,7 @@ const environment = {
   ...(trace ? { performanceTracing: true } : {}),
   ...(cache ? { cacheBenchmark: true } : {}),
   ...(search ? { productSearchBenchmark: true } : {}),
+  ...(searchDebounce ? { productSearchDebounceBenchmark: true, searchDebounceMs: 150 } : {}),
   httpCompression: compression ?? 'auto',
   dataSource,
   apiBrotliQuality: dataSource === 'api' ? 6 : undefined,
@@ -141,7 +144,11 @@ for (const directory of search ? ['search'] : cache ? ['cache'] : ['lighthouse',
 }
 const save = (path, data) => writeFile(`${output}/${path}`, JSON.stringify(data, null, 2) + '\n');
 const preparationStarted = performance.now();
-const { server, url, brotliStats } = await serve(0, { compression, dataSource });
+const productSearchObservations = [];
+const { server, url, brotliStats } = await serve(0, {
+  compression, dataSource,
+  observeProductSearch: searchDebounce ? observation => productSearchObservations.push(observation) : undefined,
+});
 try {
   environment.serverPreparationMs = performance.now() - preparationStarted;
   environment.brotliBuildHits = brotliStats.buildHits;
@@ -161,8 +168,12 @@ try {
     BENCHMARK_ENVIRONMENT: JSON.stringify(environment),
     CHROME_PATH: chromePath,
   });
-  await command('exec', 'playwright', 'test', '--config', 'playwright.measure.config.ts',
-    ...(interaction ? ['--grep', `measures ${interaction}$`] : []));
+  try {
+    await command('exec', 'playwright', 'test', '--config', 'playwright.measure.config.ts',
+      ...(interaction ? ['--grep', `measures ${interaction}$`] : []));
+  } finally {
+    if (searchDebounce) await save('api-observations.json', { environment, observations: productSearchObservations });
+  }
 
   const profileRoot = resolve('.lighthouseci', 'profiles');
   await mkdir(profileRoot, { recursive: true });

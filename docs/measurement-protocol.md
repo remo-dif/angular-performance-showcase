@@ -193,6 +193,27 @@ Static assets use the default build-time Brotli 11, while the live
 API uses Brotli 6 in both modes. The previous interaction benchmark
 explicitly uses the client mode and retains its full-catalog setup.
 
+For a server-search debounce experiment:
+
+```sh
+pnpm measure --label search-debounce --search --search-debounce --compression br
+```
+
+This uses the same paired search harness, with immediate server search
+(`/products?search-mode=server&search-debounce=0`) versus the default
+150 ms text debounce. The previous client/server comparison explicitly
+disables debounce in both modes. Category changes and clearing text
+apply immediately, and the active HTTP resource is canceled when new
+text is pending. Four scenarios cover one pasted query, category selection,
+three keys matching all products and three keys matching a selective
+subset. The timing window includes typing and any debounce delay.
+The benchmark also reports last-input-to-ready duration. Tagged API
+requests record completed SQL searches and summed preparation durations
+in `api-observations.json`, including work for canceled browser requests
+that finished on the backend. The header labels the action and has no
+effect on payload, caching or query logic. Summed preparation duration
+is elapsed processing time across requests, not CPU utilization.
+
 For a diagnostic Chrome Performance capture, run the targeted benchmark with
 `--trace`:
 

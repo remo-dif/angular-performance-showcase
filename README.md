@@ -40,11 +40,12 @@ Both modes use identical API URLs, data, browser throttling and readiness
 checks. The fixture mode serves precomputed JSON. The API executes SQL and
 serializes and compresses its responses on request.
 
-Products now defaults to server-side search and category filtering.
+Products now defaults to server-side search with a 150 ms text debounce and immediate category filtering.
 Open [client-side search](http://localhost:4200/products?search-mode=client)
 to compare the original in-memory behavior. Run
 `pnpm measure --label product-search --search --compression br`
-for the paired throttled benchmark.
+for the paired throttled benchmark. To compare immediate and debounced
+server search, run `pnpm measure --label search-debounce --search --search-debounce --compression br`.
 
 ## Verify and measure
 

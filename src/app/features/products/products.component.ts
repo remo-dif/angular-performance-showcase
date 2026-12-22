@@ -45,26 +45,33 @@ export class ProductsComponent {
     () =>
       Boolean(this.searchQuery().trim()) || this.selectedCategory() !== "all",
   );
+  private readonly route = inject(ActivatedRoute);
   protected readonly searchMode =
-    inject(ActivatedRoute).snapshot.queryParamMap.get("search-mode") === "client" ? "client" : "server";
+    this.route.snapshot.queryParamMap.get("search-mode") === "client" ? "client" : "server";
+  protected readonly searchDebounceMs =
+    this.searchMode === "server" && this.route.snapshot.queryParamMap.get("search-debounce") !== "0" ? 150 : 0;
+  private readonly searchPending = signal(false);
+  private searchTimer?: ReturnType<typeof setTimeout>;
   private readonly serverFiltering = computed(() => this.searchMode === "server" && this.isFiltering());
   private readonly serverSearch = this.productService.createSearchResource(() =>
-    this.serverFiltering() ? { query: this.searchQuery(), category: this.selectedCategory() } : undefined,
+    this.serverFiltering() && !this.searchPending()
+      ? { query: this.searchQuery(), category: this.selectedCategory() }
+      : undefined,
   );
   protected readonly filteredProducts = computed(() => {
     if (this.serverFiltering()) {
-      return !this.serverSearch.isLoading() && this.serverSearch.hasValue()
+      return !this.searchPending() && !this.serverSearch.isLoading() && this.serverSearch.hasValue()
         ? this.serverSearch.value()
         : [];
     }
     return this.productService.getFilteredProducts(this.searchQuery(), this.selectedCategory());
   });
   protected readonly loading = computed(() =>
-    this.serverFiltering() ? this.serverSearch.isLoading() : this.productService.loading(),
+    this.serverFiltering() ? this.searchPending() || this.serverSearch.isLoading() : this.productService.loading(),
   );
   protected readonly error = computed(() =>
     this.serverFiltering()
-      ? this.serverSearch.error() ? "Failed to load products" : null
+      ? !this.searchPending() && this.serverSearch.error() ? "Failed to load products" : null
       : this.productService.error(),
   );
 
@@ -86,6 +93,7 @@ export class ProductsComponent {
 
   constructor() {
     afterNextRender(() => this.observeRootFontSize());
+    this.destroyRef.onDestroy(() => clearTimeout(this.searchTimer));
   }
 
   protected trackProductById(_index: number, product: Product): string {
@@ -94,7 +102,19 @@ export class ProductsComponent {
 
   updateSearchQuery(query: string): void {
     this.pendingFocus?.unsubscribe();
+    const previousQuery = this.searchQuery().trim().toLowerCase();
+    const normalizedQuery = query.trim().toLowerCase();
     this.searchQuery.set(query);
+    if (this.searchDebounceMs && previousQuery !== normalizedQuery) {
+      this.cancelSearchDelay();
+      if (normalizedQuery) {
+        this.searchPending.set(true);
+        this.searchTimer = setTimeout(() => {
+          this.searchTimer = undefined;
+          this.searchPending.set(false);
+        }, this.searchDebounceMs);
+      }
+    }
     if (this.searchMode === "client" && this.isFiltering()) this.productService.loadFullCatalog();
     this.viewport?.scrollToIndex(0);
   }
@@ -102,8 +122,15 @@ export class ProductsComponent {
   updateCategory(category: string): void {
     this.pendingFocus?.unsubscribe();
     this.selectedCategory.set(category);
+    this.cancelSearchDelay();
     if (this.searchMode === "client" && this.isFiltering()) this.productService.loadFullCatalog();
     this.viewport?.scrollToIndex(0);
+  }
+
+  private cancelSearchDelay(): void {
+    clearTimeout(this.searchTimer);
+    this.searchTimer = undefined;
+    this.searchPending.set(false);
   }
 
   protected clearFilters(): void {
