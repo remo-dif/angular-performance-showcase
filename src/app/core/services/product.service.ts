@@ -47,6 +47,10 @@ export class ProductService {
       : this.catalog.getCategories(this.products()),
   );
 
+  createSearchResource(criteria: () => { query: string; category: string } | undefined) {
+    return this.productApi.createSearchResource(criteria);
+  }
+
   loadFullCatalog(): void {
     this.productApi.loadFullCatalog();
   }

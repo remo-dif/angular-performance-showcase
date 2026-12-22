@@ -3,7 +3,7 @@ import {
   HttpTestingController,
   provideHttpClientTesting,
 } from "@angular/common/http/testing";
-import { ApplicationRef } from "@angular/core";
+import { ApplicationRef, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { Product, ProductService } from "./product.service";
 
@@ -96,6 +96,29 @@ describe("ProductService", () => {
     ]);
     expect(service.getFilteredProducts(" DESK ", "Books")).toEqual([notebook]);
     expect(service.getFilteredProducts("lamp", "Books")).toEqual([]);
+  });
+
+  it("cancels obsolete SQL searches and requests only the active filter", async () => {
+    http.expectOne("/api/v1/products/preview").flush({ total: 5000, categories: ["Books", "Home"], products: [lamp] });
+    const query = signal("");
+    const search = TestBed.runInInjectionContext(() =>
+      service.createSearchResource(() => query() ? { query: query(), category: "Books" } : undefined),
+    );
+    query.set("Desk");
+    TestBed.tick();
+    const obsolete = http.expectOne("/api/v1/products?q=desk&category=Books");
+    expect(search.isLoading()).toBeTrue();
+    query.set(" Notebook ");
+    TestBed.tick();
+    expect(obsolete.cancelled).toBeTrue();
+    http.expectOne("/api/v1/products?q=notebook&category=Books").flush([notebook]);
+    await TestBed.inject(ApplicationRef).whenStable();
+    expect(search.value()).toEqual([notebook]);
+    http.expectNone("/api/v1/products");
+    query.set("");
+    TestBed.tick();
+    expect(search.hasValue()).toBeFalse();
+    search.destroy();
   });
 
   it("distinguishes an empty response from a failed request", async () => {

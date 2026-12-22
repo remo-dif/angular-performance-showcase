@@ -42,10 +42,10 @@
     </div>
 
     <div class="stats">
-      <span class="stat-badge" data-testid="product-count" [attr.data-applied-query]="searchQuery()">
+      <span class="stat-badge" data-testid="product-count" [attr.data-search-mode]="searchMode" [attr.data-applied-query]="!loading() && !error() ? searchQuery() : null" [attr.data-applied-category]="!loading() && !error() ? selectedCategory() : null">
         {{ resultCount }} products
       </span>
-      @if (productService.loading()) {
+      @if (loading()) {
         <span class="stat-badge" role="status">Loading...</span>
       }
     </div>
@@ -131,10 +131,10 @@
         </div>
       </cdk-virtual-scroll-viewport>
     }
-    @if (productService.error(); as error) {
+    @if (error(); as error) {
       <p role="alert">{{ error }}</p>
-      <button type="button" class="catalog-more" (click)="productService.loadFullCatalog()">Retry</button>
-    } @else if (!productService.loading() && products.length === 0) {
+      <button type="button" class="catalog-more" (click)="retry()">Retry</button>
+    } @else if (!loading() && products.length === 0) {
       <div class="empty-state">
         <div class="empty-icon">🔍</div>
         <h3>No products found</h3>
@@ -145,8 +145,8 @@
         }
       </div>
     }
-    @if (!isFiltering() && products.length > 0 && products.length < resultCount && !productService.error()) {
-      <button type="button" class="catalog-more" [disabled]="productService.loading()" (click)="productService.loadFullCatalog()">
+    @if (!isFiltering() && products.length > 0 && products.length < resultCount && !error()) {
+      <button type="button" class="catalog-more" [disabled]="loading()" (click)="productService.loadFullCatalog()">
         Load remaining products
       </button>
     }

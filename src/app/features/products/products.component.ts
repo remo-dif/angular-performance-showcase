@@ -9,6 +9,7 @@ import {
   signal,
   ViewChild,
 } from "@angular/core";
+import { ActivatedRoute } from "@angular/router";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import {
   CdkVirtualScrollViewport,
@@ -44,12 +45,33 @@ export class ProductsComponent {
     () =>
       Boolean(this.searchQuery().trim()) || this.selectedCategory() !== "all",
   );
-  protected readonly filteredProducts = computed(() =>
-    this.productService.getFilteredProducts(
-      this.searchQuery(),
-      this.selectedCategory(),
-    ),
+  protected readonly searchMode =
+    inject(ActivatedRoute).snapshot.queryParamMap.get("search-mode") === "client" ? "client" : "server";
+  private readonly serverFiltering = computed(() => this.searchMode === "server" && this.isFiltering());
+  private readonly serverSearch = this.productService.createSearchResource(() =>
+    this.serverFiltering() ? { query: this.searchQuery(), category: this.selectedCategory() } : undefined,
   );
+  protected readonly filteredProducts = computed(() => {
+    if (this.serverFiltering()) {
+      return !this.serverSearch.isLoading() && this.serverSearch.hasValue()
+        ? this.serverSearch.value()
+        : [];
+    }
+    return this.productService.getFilteredProducts(this.searchQuery(), this.selectedCategory());
+  });
+  protected readonly loading = computed(() =>
+    this.serverFiltering() ? this.serverSearch.isLoading() : this.productService.loading(),
+  );
+  protected readonly error = computed(() =>
+    this.serverFiltering()
+      ? this.serverSearch.error() ? "Failed to load products" : null
+      : this.productService.error(),
+  );
+
+  protected retry(): void {
+    if (this.serverFiltering()) this.serverSearch.reload();
+    else this.productService.loadFullCatalog();
+  }
 
   readonly categories = this.productService.categories;
   readonly productItemSize = signal(this.getProductItemSize());
@@ -73,14 +95,14 @@ export class ProductsComponent {
   updateSearchQuery(query: string): void {
     this.pendingFocus?.unsubscribe();
     this.searchQuery.set(query);
-    if (this.isFiltering()) this.productService.loadFullCatalog();
+    if (this.searchMode === "client" && this.isFiltering()) this.productService.loadFullCatalog();
     this.viewport?.scrollToIndex(0);
   }
 
   updateCategory(category: string): void {
     this.pendingFocus?.unsubscribe();
     this.selectedCategory.set(category);
-    if (this.isFiltering()) this.productService.loadFullCatalog();
+    if (this.searchMode === "client" && this.isFiltering()) this.productService.loadFullCatalog();
     this.viewport?.scrollToIndex(0);
   }
 

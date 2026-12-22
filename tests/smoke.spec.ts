@@ -501,8 +501,8 @@ test("opens a lightweight catalog on mobile and searches beyond the preview", as
   await page.setViewportSize({ width: 390, height: 844 });
   const requests: string[] = [];
   page.on("request", (request) => {
-    const path = new URL(request.url()).pathname;
-    if (path.startsWith("/api/v1/products")) requests.push(path);
+    const url = new URL(request.url());
+    if (url.pathname.startsWith("/api/v1/products")) requests.push(url.pathname + url.search);
   });
   await page.goto("/products");
   await expect(page.getByTestId("product-count")).toHaveText("5000 products");
@@ -520,7 +520,7 @@ test("opens a lightweight catalog on mobile and searches beyond the preview", as
   await expect(page.getByTestId("product-count")).toHaveText("1 products");
   expect(requests).toEqual([
     "/api/v1/products/preview",
-    "/api/v1/products",
+    "/api/v1/products?q=product+4999",
   ]);
 });
 
@@ -589,6 +589,7 @@ test("filters the product catalog", async ({ page }) => {
   const viewport = page.getByRole("list", { name: "Product results" });
   await page.getByPlaceholder("Search products...").fill("");
   await expect(page.getByTestId("product-count")).toHaveText("5000 products");
+  await loadRemainingProducts(page);
   await viewport.evaluate((element: HTMLElement) => {
     element.scrollTop = 176 * 3000;
   });
@@ -691,6 +692,24 @@ test("announces a failed catalog request instead of showing the no-match state",
   await expect(page.getByRole("list", { name: "Product results" })).toHaveCount(
     0,
   );
+});
+
+test("keeps SQL filter failures distinct from empty results and retries the active query", async ({ page }) => {
+  await page.goto("/products");
+  await expect(page.getByTestId("product-count")).toHaveText("5000 products");
+  const search = page.getByRole("textbox", { name: "Search products" });
+  let requests = 0;
+  await page.route(url => url.pathname === "/api/v1/products" && url.searchParams.get("q") === "product 4999", route => {
+    requests++;
+    return requests === 1 ? route.fulfill({ status: 503 }) : route.continue();
+  });
+  await search.fill("Product 4999");
+  await expect(page.getByRole("alert")).toHaveText("Failed to load products");
+  await expect(page.getByRole("heading", { name: "No products found" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Retry" }).click();
+  await expect(page.getByTestId("product-count")).toHaveText("1 products");
+  await expect(page.getByRole("heading", { name: "Product 4999", exact: true })).toBeVisible();
+  expect(requests).toBe(2);
 });
 
 test("keeps product controls inside the viewport on narrow screens", async ({

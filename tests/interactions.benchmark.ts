@@ -273,7 +273,7 @@ for (const scenario of scenarios) {
         await cdp.send("Emulation.setCPUThrottlingRate", {
           rate: cpuThrottlingRate,
         });
-        await page.goto("/products", { waitUntil: "load", timeout: 30_000 });
+        await page.goto("/products?search-mode=client", { waitUntil: "load", timeout: 30_000 });
         await expect(page.getByTestId("product-count")).toHaveText(
           `${products.length} products`,
         );

@@ -23,6 +23,18 @@ export class ProductApiService {
     },
   );
 
+  createSearchResource(criteria: () => { query: string; category: string } | undefined) {
+    return httpResource<Product[]>(() => {
+      const filters = criteria();
+      if (!filters) return undefined;
+      const params = new URLSearchParams();
+      const query = filters.query.trim().toLowerCase();
+      if (query) params.set("q", query);
+      if (filters.category !== "all") params.set("category", filters.category);
+      return `${this.apiUrl}?${params}`;
+    });
+  }
+
   loadFullCatalog(): void {
     if (this.productsResource.error()) {
       this.productsResource.reload();

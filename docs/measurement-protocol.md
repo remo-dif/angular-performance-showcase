@@ -161,6 +161,38 @@ transfer bytes now count static fixture assets such as images. API
 transfer bytes count the JSON endpoints. Historical fixture transfer rows
 before the API migration cover both JSON and images.
 
+For a client-versus-server product search comparison, run:
+
+```sh
+pnpm measure --label product-search --search --compression br
+```
+
+The same production build serves both `/products?search-mode=client`
+and `/products?search-mode=server`. The latter is the normal default.
+The client loads the complete catalog at its first filter and searches
+the loaded data locally. The server requests only matching products
+using `GET /api/v1/products?q=<query>&category=<category>`.
+Both use literal case-insensitive substring matching, intersect category
+selection, maintain fixture order, and update immediately on input.
+The server resource cancels obsolete requests. Clearing server filters
+returns to the preview unless the full catalog was explicitly loaded.
+The complete set of matching rows is available to virtual scrolling.
+
+The four scenarios are a narrow query, broad query, category selection
+and three-key typing. Fifteen pairs per scenario alternate client/server
+order. A fresh throttled browser context starts with the preview for each
+mode. Cold search is its first filter and warm search repeats that filter
+after clearing it in the same document. The evaluator derives expected
+counts and first result from canonical products, then checks the applied
+query/category, count, first row and list size before recording the next
+frame callback. The browser applies CPU 4× and 150 ms latency,
+204,800 bytes/s download and 84,375 bytes/s upload throughout.
+It reports completed Resource Timing API bytes, CDP received body bytes,
+requests including canceled requests, 304s and action-window long tasks.
+Static assets use the default build-time Brotli 11, while the live
+API uses Brotli 6 in both modes. The previous interaction benchmark
+explicitly uses the client mode and retains its full-catalog setup.
+
 For a diagnostic Chrome Performance capture, run the targeted benchmark with
 `--trace`:
 

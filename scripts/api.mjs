@@ -18,7 +18,8 @@ async function openCatalog(directory) {
       CREATE TABLE products (
         ordinal INTEGER PRIMARY KEY, id TEXT UNIQUE NOT NULL, name TEXT NOT NULL,
         category TEXT NOT NULL, price INTEGER NOT NULL, stock INTEGER NOT NULL,
-        image TEXT NOT NULL, description TEXT NOT NULL
+        image TEXT NOT NULL, description TEXT NOT NULL,
+        name_search TEXT NOT NULL, category_search TEXT NOT NULL, description_search TEXT NOT NULL
       );
       CREATE TABLE orders (
         id INTEGER PRIMARY KEY, product TEXT NOT NULL, quantity INTEGER NOT NULL,
@@ -27,11 +28,12 @@ async function openCatalog(directory) {
       CREATE INDEX products_category ON products(category);
       BEGIN;
     `);
-    const productInsert = db.prepare('INSERT INTO products VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+    const productInsert = db.prepare('INSERT INTO products VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
     const orderInsert = db.prepare('INSERT INTO orders VALUES (?, ?, ?, ?)');
     products.forEach((product, index) => {
       productInsert.run(index + 1, product.id, product.name, product.category, product.price,
-        product.stock, JSON.stringify(product.image), product.description);
+        product.stock, JSON.stringify(product.image), product.description,
+        product.name.toLowerCase(), product.category.toLowerCase(), product.description.toLowerCase());
     });
     for (const order of orders) orderInsert.run(order.id, order.product, order.quantity, order.total);
     db.exec('COMMIT');
@@ -44,6 +46,12 @@ async function openCatalog(directory) {
 
 function createQueries(db) {
   const products = db.prepare('SELECT id, name, category, price, stock, image, description FROM products ORDER BY ordinal LIMIT ?');
+  const filteredProducts = db.prepare(`
+    SELECT id, name, category, price, stock, image, description FROM products
+    WHERE (? = 'all' OR category = ?)
+      AND (instr(name_search, ?) > 0 OR instr(category_search, ?) > 0 OR instr(description_search, ?) > 0)
+    ORDER BY ordinal
+  `);
   const categories = db.prepare('SELECT DISTINCT category FROM products ORDER BY category');
   const productCount = db.prepare('SELECT COUNT(*) AS count FROM products');
   const orderCount = db.prepare('SELECT COUNT(*) AS count FROM orders');
@@ -52,14 +60,17 @@ function createQueries(db) {
   const categoryCounts = db.prepare('SELECT category AS name, COUNT(*) AS count FROM products GROUP BY category ORDER BY count DESC, name LIMIT 5');
   const orderSummary = db.prepare('SELECT COUNT(*) AS count, COALESCE(SUM(total), 0) AS value FROM orders');
 
-  const selectProducts = limit => products.all(limit).map(row => ({ ...row, image: JSON.parse(row.image) }));
+  const decodeProducts = rows => rows.map(row => ({ ...row, image: JSON.parse(row.image) }));
+  const selectProducts = limit => decodeProducts(products.all(limit));
   return {
     preview: () => ({
       total: productCount.get().count,
       categories: categories.all().map(row => row.category),
       products: selectProducts(pageSize),
     }),
-    products: () => selectProducts(-1),
+    products: filters => filters
+      ? decodeProducts(filteredProducts.all(filters.category, filters.category, filters.query, filters.query, filters.query))
+      : selectProducts(-1),
     orders: page => {
       const total = orderCount.get().count;
       const pageCount = Math.ceil(total / pageSize);
@@ -118,6 +129,7 @@ export async function createApi({ directory, dataSource = 'api', lookupFixture, 
     }
 
     let page;
+    let filters;
     if (route.query === 'orders') {
       const values = url.searchParams.getAll('page');
       const value = values[0] ?? '1';
@@ -128,6 +140,16 @@ export async function createApi({ directory, dataSource = 'api', lookupFixture, 
         errorResponse(request, response, 400, 'Invalid page');
         return true;
       }
+    } else if (route.query === 'products' && url.search) {
+      const query = url.searchParams.getAll('q');
+      const category = url.searchParams.getAll('category');
+      if (query.length > 1 || category.length > 1 ||
+          [...url.searchParams.keys()].some(key => key !== 'q' && key !== 'category') ||
+          category[0] === '') {
+        errorResponse(request, response, 400, 'Invalid product filters');
+        return true;
+      }
+      filters = { query: (query[0] ?? '').trim().toLowerCase(), category: category[0] ?? 'all' };
     } else if (url.search) {
       errorResponse(request, response, 400, 'Unexpected query parameters');
       return true;
@@ -138,7 +160,7 @@ export async function createApi({ directory, dataSource = 'api', lookupFixture, 
     let queryMs;
     let encodeMs;
     if (queries) {
-      const result = queries[route.query](page);
+      const result = queries[route.query](route.query === 'products' ? filters : page);
       queryMs = performance.now() - started;
       if (result === undefined) {
         errorResponse(request, response, 404, 'Page not found');
@@ -150,6 +172,14 @@ export async function createApi({ directory, dataSource = 'api', lookupFixture, 
     } else {
       const file = route.fixture ?? `orders-pages/${page}.json`;
       text = await lookupFixture('/fixtures/' + file);
+      if (text && filters) {
+        const products = JSON.parse(text.representations.get('identity').body);
+        const matches = products.filter(product =>
+          (filters.category === 'all' || product.category === filters.category) &&
+          [product.name, product.category, product.description].some(value =>
+            value.toLowerCase().includes(filters.query)));
+        text = await makeTextRepresentations(Buffer.from(JSON.stringify(matches)));
+      }
       if (!text) {
         errorResponse(request, response, 404, 'Page not found');
         return true;

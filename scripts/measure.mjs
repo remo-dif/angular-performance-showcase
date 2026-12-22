@@ -16,21 +16,25 @@ import { lighthouseAudits, lcpSelector, summarize } from './summary.mjs';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 const gitSha = git('rev-parse', 'HEAD');
-const { values: { label, interaction, trace, cache, compression, 'brotli-quality': brotliQuality, 'data-source': dataSource } } = parseArgs({ options: {
+const { values: { label, interaction, trace, cache, search, compression, 'brotli-quality': brotliQuality, 'data-source': dataSource } } = parseArgs({ options: {
   label: { type: 'string', default: 'baseline' },
   interaction: { type: 'string' },
   trace: { type: 'boolean', default: false },
   cache: { type: 'boolean', default: false },
+  search: { type: 'boolean', default: false },
   compression: { type: 'string' },
   'brotli-quality': { type: 'string' },
   'data-source': { type: 'string', default: 'api' },
 } });
 if (!['api', 'fixtures'].includes(dataSource)) throw new Error('Use --data-source api or fixtures.');
-if (compression && (!cache || !['identity', 'gzip', 'br'].includes(compression))) {
-  throw new Error('Use --compression identity, gzip or br with --cache.');
+if (compression && (!(cache || search) || !['identity', 'gzip', 'br'].includes(compression))) {
+  throw new Error('Use --compression identity, gzip or br with --cache or --search.');
 }
-if (brotliQuality && (!cache || compression !== 'br' || !['6', '11'].includes(brotliQuality))) {
-  throw new Error('Use --brotli-quality 6 or 11 with --cache --compression br.');
+if (brotliQuality && (!(cache || search) || compression !== 'br' || !['6', '11'].includes(brotliQuality))) {
+  throw new Error('Use --brotli-quality 6 or 11 with --cache or --search and --compression br.');
+}
+if (search && (cache || interaction || trace || dataSource !== 'api')) {
+  throw new Error('Use --search by itself with the live API.');
 }
 if (cache && (interaction || trace)) {
   throw new Error('Use --cache by itself for cold/warm navigation measurements.');
@@ -96,6 +100,7 @@ const environment = {
   ...(interaction ? { interactionOnly: interaction } : {}),
   ...(trace ? { performanceTracing: true } : {}),
   ...(cache ? { cacheBenchmark: true } : {}),
+  ...(search ? { productSearchBenchmark: true } : {}),
   httpCompression: compression ?? 'auto',
   dataSource,
   apiBrotliQuality: dataSource === 'api' ? 6 : undefined,
@@ -131,7 +136,7 @@ const traceOutput = trace ? `${archives}/performance` : '';
 if (trace) await mkdir(traceOutput, { recursive: true });
 if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `results=${output}\n`);
 console.log(`Recording measurements in ${output}`);
-for (const directory of cache ? ['cache'] : ['lighthouse', 'interactions']) {
+for (const directory of search ? ['search'] : cache ? ['cache'] : ['lighthouse', 'interactions']) {
   await mkdir(`${output}/${directory}`, { recursive: true });
 }
 const save = (path, data) => writeFile(`${output}/${path}`, JSON.stringify(data, null, 2) + '\n');
@@ -152,6 +157,7 @@ try {
     BENCHMARK_OUTPUT: output,
     BENCHMARK_TRACE_OUTPUT: traceOutput,
     BENCHMARK_CACHE: cache ? '1' : '',
+    BENCHMARK_SEARCH: search ? '1' : '',
     BENCHMARK_ENVIRONMENT: JSON.stringify(environment),
     CHROME_PATH: chromePath,
   });
@@ -160,7 +166,7 @@ try {
 
   const profileRoot = resolve('.lighthouseci', 'profiles');
   await mkdir(profileRoot, { recursive: true });
-  for (const scenario of interaction || cache ? [] : ['dashboard', 'products', 'analytics']) {
+  for (const scenario of interaction || cache || search ? [] : ['dashboard', 'products', 'analytics']) {
     for (let run = 1; run <= 7; run++) {
       console.log(`Lighthouse ${scenario} ${run}/7`);
       const userDataDir = await mkdtemp(resolve(profileRoot, 'chrome-'));

@@ -33,6 +33,34 @@ function rangeSummary(samples) {
 export async function summarize(directory) {
   const read = async path => JSON.parse(await readFile(`${directory}/${path}`, 'utf8'));
   const { environment, chunks } = await read('bundle.json');
+  if (environment.productSearchBenchmark) {
+    const rows = [];
+    const coverage = [];
+    const fields = [
+      ['Ready frame (ms)', 'durationMs'], ['API transfer bytes', 'apiTransferBytes'],
+      ['API encoded body bytes', 'apiEncodedBytes'], ['API decoded body bytes', 'apiDecodedBytes'],
+      ['CDP received body bytes', 'apiWireBodyBytes'], ['API requests', 'apiRequests'],
+      ['Canceled requests', 'apiCanceled'], ['HTTP 304 responses', 'api304'],
+      ['Long tasks', 'longTaskCount'], ['Blocking (ms)', 'blockingMs'],
+    ];
+    for (const file of (await readdir(`${directory}/search`)).filter(name => name.endsWith('.json')).sort()) {
+      const { scenario, expected, repetitions, repetitionsPerScenario, networkConditions } = await read(`search/${file}`);
+      coverage.push(`- ${scenario.name}: ${repetitions.filter(run => run.client?.cold && run.client?.warm && run.server?.cold && run.server?.warm && !run.clientError && !run.serverError).length}/${repetitionsPerScenario} complete pairs. Expected ${expected.count} products. Network: ${JSON.stringify(networkConditions)}.`);
+      for (const mode of ['client', 'server']) for (const state of ['cold', 'warm']) {
+        for (const [label, key] of fields) rows.push(row(`${scenario.name}-${mode}-${state}`, label,
+          repetitions.map(run => run[mode]?.[state]?.[key])));
+      }
+    }
+    await writeFile(`${directory}/summary.md`, [
+      '# Product search benchmark', '',
+      ...Object.entries(environment).map(([key, value]) => `- ${key}: ${value}`), '',
+      'Cold search starts from the preview in a fresh browser context. Warm search repeats the same filter after clearing it in the same document. The interval runs from the first input/change event to the next animation-frame callback with the correct result count, first row and applied filters.',
+      'API transfer bytes cover Resource Timing entries completed in the action window. CDP received body bytes also record reported data for canceled requests. Client warm results reuse the in-memory catalog; server warm results use ordinary HTTP caching and revalidation.',
+      '', '| Scenario | Metric | Samples | Median | p75 | Min | Max |', '| --- | --- | ---: | ---: | ---: | ---: | ---: |',
+      ...rows, '', '## Coverage', '', ...coverage, '',
+    ].join('\n'));
+    return;
+  }
   if (environment.cacheBenchmark) {
     const rows = [];
     const coverage = [];

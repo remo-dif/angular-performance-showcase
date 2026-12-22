@@ -285,3 +285,45 @@ test('serves real SQL endpoints with byte-equivalent fixture controls and correc
     }
   }
 });
+
+
+test('product SQL search returns the exact client-side matches, with literal query semantics', async () => {
+  const products = JSON.parse(await readFile(join(buildDirectory, 'browser', 'fixtures', 'products.json')));
+  const cases = [
+    { query: ' Product 4999 ', category: 'all' },
+    { query: '1', category: 'all' },
+    { query: 'cat', category: 'all' },
+    { query: '', category: 'Books' },
+    { query: '1', category: 'Books' },
+    { query: 'ELECTRONICS', category: 'Books' },
+    { query: 'no-matching-product', category: 'all' },
+    { query: '%', category: 'all' },
+    { query: '_', category: 'all' },
+    { query: "' OR 1=1 --", category: 'all' },
+    { query: '', category: 'unknown' },
+  ];
+  for (const dataSource of ['api', 'fixtures']) {
+    const { server, url } = await serve(0, { dataSource });
+    try {
+      for (const { query, category } of cases) {
+        const params = new URLSearchParams({ q: query, category });
+        const expected = products.filter(product =>
+          (category === 'all' || product.category === category) &&
+          [product.name, product.category, product.description].some(value =>
+            value.toLowerCase().includes(query.trim().toLowerCase())));
+        const endpoint = url + '/api/v1/products?' + params;
+        const result = await wireRequest(endpoint, { 'Accept-Encoding': 'identity' });
+        assert.equal(result.status, 200);
+        assert.equal(result.headers['x-data-source'], dataSource);
+        assert.deepEqual(JSON.parse(result.body), expected);
+        const validation = await wireRequest(endpoint, { 'Accept-Encoding': 'identity', 'If-None-Match': result.headers.etag });
+        assert.equal(validation.status, 304);
+      }
+      for (const query of ['q=a&q=b', 'category=Books&category=Home', 'category=', 'sort=price']) {
+        assert.equal((await wireRequest(url + '/api/v1/products?' + query)).status, 400);
+      }
+    } finally {
+      await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+    }
+  }
+});
