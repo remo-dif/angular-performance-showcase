@@ -214,3 +214,74 @@ test('uses build-time Brotli bytes and safely falls back for missing, corrupt or
     await rm(directory, { recursive: true, force: true });
   }
 });
+
+
+test('serves real SQL endpoints with byte-equivalent fixture controls and correct HTTP semantics', async () => {
+  const sources = ['api', 'fixtures'];
+  const endpoints = [
+    ['/api/v1/dashboard/summary', 'dashboard-summary.json'],
+    ['/api/v1/products/preview', 'products-preview.json'],
+    ['/api/v1/products', 'products.json'],
+    ['/api/v1/analytics/order-totals', 'analytics-order-totals.json'],
+    ['/api/v1/orders?page=1', 'orders-pages/1.json'],
+    ['/api/v1/orders?page=2', 'orders-pages/2.json'],
+    ['/api/v1/orders?page=400', 'orders-pages/400.json'],
+  ];
+  for (const dataSource of sources) {
+    const { server, url } = await serve(0, { dataSource });
+    try {
+      for (const [endpoint, fixture] of endpoints) {
+        const original = await readFile(join(buildDirectory, 'browser', 'fixtures', fixture));
+        const response = await wireRequest(url + endpoint, { 'Accept-Encoding': 'identity' });
+        assert.equal(response.status, 200, endpoint);
+        assert.equal(response.headers['x-data-source'], dataSource);
+        assert.equal(response.headers['content-type'], 'application/json');
+        assert.equal(response.headers['cache-control'], 'public, no-cache');
+        assert.equal(response.headers.vary, 'Accept-Encoding');
+        assert.match(response.headers['server-timing'], /data;dur=/);
+        if (dataSource === 'api') assert.match(response.headers['server-timing'], /sql;dur=/);
+        assert.deepEqual(response.body, original, endpoint);
+
+        const revalidate = await wireRequest(url + endpoint, {
+          'Accept-Encoding': 'identity', 'If-None-Match': response.headers.etag,
+        });
+        assert.equal(revalidate.status, 304, endpoint);
+        assert.equal(revalidate.headers.etag, response.headers.etag);
+        assert.equal(revalidate.headers.vary, 'Accept-Encoding');
+        assert.equal(revalidate.body.length, 0);
+
+        const compressed = await wireRequest(url + endpoint, { 'Accept-Encoding': 'br' });
+        if (original.length >= 1024) {
+          assert.equal(compressed.headers['content-encoding'], 'br');
+          assert.deepEqual(brotliDecompressSync(compressed.body), original);
+          assert.notEqual(compressed.headers.etag, response.headers.etag);
+        } else {
+          assert.deepEqual(compressed.body, original);
+        }
+      }
+      for (const endpoint of ['/api/v1/orders?page=0', '/api/v1/orders?page=1.5',
+        '/api/v1/orders?page=1&page=2', '/api/v1/orders?page=1&extra=x',
+        '/api/v1/orders?page=99999999999999999', '/api/v1/products?limit=999']) {
+        const result = await wireRequest(url + endpoint);
+        assert.equal(result.status, 400, endpoint);
+        assert.equal(result.headers['cache-control'], 'no-store');
+        assert.ok(JSON.parse(result.body).error);
+      }
+      for (const endpoint of ['/api/v1/orders?page=401', '/api/v1/missing', '/api']) {
+        const result = await wireRequest(url + endpoint);
+        assert.equal(result.status, 404, endpoint);
+        assert.ok(JSON.parse(result.body).error);
+      }
+      const head = await wireRequest(url + '/api/v1/products', { 'Accept-Encoding': 'br' }, 'HEAD');
+      assert.equal(head.status, 200);
+      assert.equal(head.headers['content-encoding'], 'br');
+      assert.ok(Number(head.headers['content-length']) > 0);
+      assert.equal(head.body.length, 0);
+      const invalidMethod = await wireRequest(url + '/api/v1/products', {}, 'POST');
+      assert.equal(invalidMethod.status, 405);
+      assert.equal(invalidMethod.headers.allow, 'GET, HEAD');
+    } finally {
+      await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+    }
+  }
+});

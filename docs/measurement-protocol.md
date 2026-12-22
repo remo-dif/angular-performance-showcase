@@ -136,6 +136,31 @@ Total build duration, Brotli preparation duration and server preparation
 duration are recorded separately from browser timings. For deployment elsewhere, configure
 equivalent compression and caching on the actual production host.
 
+For a fixture-versus-API comparison, run:
+
+```sh
+pnpm measure --label fixture-reference --cache --compression br --brotli-quality 6 --data-source fixtures
+pnpm measure --label sqlite-api --cache --compression br --brotli-quality 6 --data-source api
+```
+
+Both modes serve the same Angular build and API URLs. The default `api`
+mode seeds an in-memory SQLite database from canonical products and orders
+at startup and executes SQL per request. Fixture mode maps the same API
+URLs to precomputed static JSON. The browser receives byte-equivalent
+decoded responses. Both use the same HTTP validation policy and Brotli
+quality 6 for this comparison. The production static assets still default
+to build-time Brotli 11, while dynamic API compression uses quality 6.
+
+The benchmark checks the `X-Data-Source` response header and records the
+primary data request's TTFB, response duration, server processing time
+(from the wire `Server-Timing` header), and API transfer bytes before
+the ready frame. The raw headers also include SQL and encode timing for
+live responses. The primary endpoint is the route's actual data dependency,
+including the full catalog endpoint for the load-more action. Fixture
+transfer bytes now count static fixture assets such as images. API
+transfer bytes count the JSON endpoints. Historical fixture transfer rows
+before the API migration cover both JSON and images.
+
 For a diagnostic Chrome Performance capture, run the targeted benchmark with
 `--trace`:
 

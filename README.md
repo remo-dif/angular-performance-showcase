@@ -12,8 +12,11 @@ pnpm install --frozen-lockfile
 pnpm start
 ```
 
-Open [localhost:4200](http://localhost:4200). The demo uses synthetic data.
-This is the development server; do not use it for Lighthouse measurements.
+Open [localhost:4200](http://localhost:4200). The development command starts
+an Angular dev server and a local Node.js REST API backed by an in-memory
+SQLite database seeded with deterministic synthetic products and orders.
+The Angular dev server proxies API requests to the backend. Use the
+production preview for performance measurements.
 
 For a production performance audit, build and serve the optimized output instead:
 
@@ -23,6 +26,19 @@ pnpm preview
 ```
 
 Open [localhost:4300/dashboard](http://localhost:4300/dashboard) for the audit.
+The preview serves both the built app and the API on the same origin.
+The database resets from the canonical data on server start.
+
+For a controlled static-fixture versus live API comparison:
+
+```sh
+pnpm measure --label fixture-reference --cache --compression br --brotli-quality 6 --data-source fixtures
+pnpm measure --label sqlite-api --cache --compression br --brotli-quality 6 --data-source api
+```
+
+Both modes use identical API URLs, data, browser throttling and readiness
+checks. The fixture mode serves precomputed JSON. The API executes SQL and
+serializes and compresses its responses on request.
 
 ## Verify and measure
 

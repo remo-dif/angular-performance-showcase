@@ -10,11 +10,11 @@ interface CatalogPreview {
 
 @Service()
 export class ProductApiService {
-  private readonly apiUrl = "/fixtures/products.json";
+  private readonly apiUrl = "/api/v1/products";
   private readonly fullCatalogRequested = signal(false);
 
   readonly previewResource = httpResource<CatalogPreview>(
-    () => "/fixtures/products-preview.json",
+    () => "/api/v1/products/preview",
   );
   readonly productsResource = httpResource<Product[]>(
     () => (this.fullCatalogRequested() ? this.apiUrl : undefined),

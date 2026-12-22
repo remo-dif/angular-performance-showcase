@@ -21,6 +21,8 @@ interface NetworkRequest {
   encodedDataLength?: number;
   cacheControl?: string;
   contentEncoding?: string;
+  dataSource?: string;
+  serverTiming?: string;
 }
 
 interface ResourceSample {
@@ -31,16 +33,37 @@ interface ResourceSample {
   decodedBodySize: number;
   responseEnd: number;
   startTime: number;
+  requestStart: number;
+  responseStart: number;
 }
 
-function metrics(resources: ResourceSample[], requests: NetworkRequest[], readyMs: number, startMs = 0) {
+const dataEndpoints: Record<Route, string> = {
+  dashboard: "/api/v1/dashboard/summary",
+  products: "/api/v1/products/preview",
+  analytics: "/api/v1/analytics/order-totals",
+  orders: "/api/v1/orders?page=1",
+};
+
+function resourcePath(url: string) {
+  const parsed = new URL(url);
+  return parsed.pathname + parsed.search;
+}
+
+function metrics(resources: ResourceSample[], requests: NetworkRequest[], readyMs: number, dataEndpoint: string, startMs = 0) {
   const relevant = resources.filter(resource =>
     resource.startTime >= startMs && resource.responseEnd <= readyMs,
   );
   const transferred = (entries: ResourceSample[]) =>
     entries.reduce((sum, entry) => sum + entry.transferSize, 0);
   const completedNames = new Set(relevant.map(resource => resource.name));
+  const data = relevant.find(resource => resourcePath(resource.name) === dataEndpoint);
+  const dataRequest = requests.find(request => request.url === data?.name);
+  const serverDuration = dataRequest?.serverTiming?.match(/(?:^|,\s*)data;dur=([\d.]+)/)?.[1];
   return {
+    dataTransferBytes: transferred(relevant.filter(entry => new URL(entry.name).pathname.startsWith("/api/v1/"))),
+    dataTtfbMs: data ? data.responseStart - data.requestStart : undefined,
+    dataResponseMs: data ? data.responseEnd - data.requestStart : undefined,
+    dataServerMs: serverDuration === undefined ? undefined : Number(serverDuration),
     readyMs: readyMs - startMs,
     transferBytes: transferred(relevant),
     encodedBodyBytes: relevant.reduce((sum, entry) => sum + entry.encodedBodySize, 0),
@@ -53,7 +76,7 @@ function metrics(resources: ResourceSample[], requests: NetworkRequest[], readyM
   };
 }
 
-async function visit(context: BrowserContext, route: Route, cpuThrottlingRate: number, chartPoints: string, compression?: string) {
+async function visit(context: BrowserContext, route: Route, cpuThrottlingRate: number, chartPoints: string, dataSource: string, compression?: string) {
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);
   const requests = new Map<string, NetworkRequest>();
@@ -72,9 +95,14 @@ async function visit(context: BrowserContext, route: Route, cpuThrottlingRate: n
       .find(([name]) => name.toLowerCase() === "cache-control")?.[1] as string | undefined;
     entry.contentEncoding = Object.entries(event.response.headers)
       .find(([name]) => name.toLowerCase() === "content-encoding")?.[1] as string | undefined;
+    entry.dataSource = Object.entries(event.response.headers)
+      .find(([name]) => name.toLowerCase() === "x-data-source")?.[1] as string | undefined;
   });
   cdp.on("Network.responseReceivedExtraInfo", event => {
-    record(event.requestId).wireStatus = event.statusCode;
+    const entry = record(event.requestId);
+    entry.wireStatus = event.statusCode;
+    entry.serverTiming = Object.entries(event.headers)
+      .find(([name]) => name.toLowerCase() === "server-timing")?.[1] as string | undefined;
   });
   cdp.on("Network.requestServedFromCache", event => {
     record(event.requestId).servedFromCache = true;
@@ -152,7 +180,7 @@ async function visit(context: BrowserContext, route: Route, cpuThrottlingRate: n
           const startMs = event.timeStamp;
           const checkFrame = () => {
             const loaded = performance.getEntriesByType("resource").some(entry =>
-              entry.name.endsWith("/fixtures/products.json") && (entry as PerformanceResourceTiming).responseEnd > 0,
+              new URL(entry.name).pathname === "/api/v1/products" && (entry as PerformanceResourceTiming).responseEnd > 0,
             );
             if (!document.body.contains(button) && loaded) {
               requestAnimationFrame(() => Reflect.set(window, "cacheFullCatalog", { startMs, readyMs: performance.now() }));
@@ -180,7 +208,7 @@ async function visit(context: BrowserContext, route: Route, cpuThrottlingRate: n
       // Verify the actual response variant, including fresh and cached JS/JSON.
       const textResources = resources.filter(resource =>
         resource.decodedBodySize >= 1024 &&
-        (resource.initiatorType === "navigation" || /\.(js|css|json)$/.test(new URL(resource.name).pathname)),
+        (resource.initiatorType === "navigation" || new URL(resource.name).pathname.startsWith("/api/v1/") || /\.(js|css|json)$/.test(new URL(resource.name).pathname)),
       );
       expect(textResources.length).toBeGreaterThan(0);
       for (const resource of textResources) {
@@ -188,9 +216,14 @@ async function visit(context: BrowserContext, route: Route, cpuThrottlingRate: n
         expect(response?.contentEncoding ?? "identity", resource.name).toBe(compression);
       }
     }
+    for (const endpoint of [dataEndpoints[route], ...(fullCatalog ? ["/api/v1/products"] : [])]) {
+      const request = sameOrigin.find(request => resourcePath(request.url) === endpoint);
+      expect(request?.dataSource, endpoint).toBe(dataSource);
+      expect(resources.some(resource => resourcePath(resource.name) === endpoint)).toBe(true);
+    }
     return {
-      initial: metrics(resources, sameOrigin, readyMs),
-      ...(fullCatalog ? { fullCatalog: metrics(resources, sameOrigin, fullCatalog.readyMs, fullCatalog.startMs) } : {}),
+      initial: metrics(resources, sameOrigin, readyMs, dataEndpoints[route]),
+      ...(fullCatalog ? { fullCatalog: metrics(resources, sameOrigin, fullCatalog.readyMs, "/api/v1/products", fullCatalog.startMs) } : {}),
       resources,
       requests: sameOrigin,
     };
@@ -215,9 +248,9 @@ for (const route of routes) {
       });
       const repetition: Record<string, unknown> = { run };
       try {
-        repetition.cold = await visit(context, route, environment.interactionCpuThrottlingRate, chartPoints, environment.httpCompression);
+        repetition.cold = await visit(context, route, environment.interactionCpuThrottlingRate, chartPoints, environment.dataSource, environment.httpCompression);
         // Same HTTP cache but a fresh document, without a reload or history restoration.
-        repetition.warm = await visit(context, route, environment.interactionCpuThrottlingRate, chartPoints, environment.httpCompression);
+        repetition.warm = await visit(context, route, environment.interactionCpuThrottlingRate, chartPoints, environment.dataSource, environment.httpCompression);
       } catch (error) {
         repetition.error = String(error);
       } finally {

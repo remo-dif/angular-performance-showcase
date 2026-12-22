@@ -1,11 +1,11 @@
 import { delay, http, passthrough } from "msw";
 
 export const handlers = [
-  http.get("/fixtures/products-preview.json", async () => {
+  http.get("/api/v1/products/preview", async () => {
     await delay(350);
     return passthrough();
   }),
-  http.get("/fixtures/products.json", async () => {
+  http.get("/api/v1/products", async () => {
     await delay(350);
     return passthrough();
   }),

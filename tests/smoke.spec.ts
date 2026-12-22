@@ -248,16 +248,16 @@ test("loads the dashboard and feature routes", async ({ page }) => {
 });
 
 test("loads the Analytics chart using only the required order totals", async ({ page }) => {
-  const fixtures: string[] = [];
+  const apiRequests: string[] = [];
   page.on("request", (request) => {
     const path = new URL(request.url()).pathname;
-    if (path.startsWith("/fixtures/")) fixtures.push(path);
+    if (path.startsWith("/api/v1/")) apiRequests.push(path);
   });
   let release!: () => void;
   const held = new Promise<void>((resolve) => {
     release = resolve;
   });
-  await page.route("**/fixtures/analytics-order-totals.json", async (route) => {
+  await page.route("**/api/v1/analytics/order-totals", async (route) => {
     await held;
     await route.continue();
   });
@@ -270,15 +270,15 @@ test("loads the Analytics chart using only the required order totals", async ({ 
       "points",
       await expectedChartPoints(),
     );
-    expect(fixtures.filter((path) => path === "/fixtures/analytics-order-totals.json")).toHaveLength(1);
-    expect(fixtures).not.toContain("/fixtures/orders.json");
+    expect(apiRequests.filter((path) => path === "/api/v1/analytics/order-totals")).toHaveLength(1);
+    expect(apiRequests).not.toContain("/api/v1/orders");
   } finally {
     release();
   }
 });
 
 test("shows the Analytics error when the totals request fails", async ({ page }) => {
-  await page.route("**/fixtures/analytics-order-totals.json", (route) =>
+  await page.route("**/api/v1/analytics/order-totals", (route) =>
     route.fulfill({ status: 503 }),
   );
   await page.goto("/analytics");
@@ -295,7 +295,7 @@ test("shows loading during a dashboard retry and recovers after failure", async 
     releaseRetry = resolve;
   });
   let requests = 0;
-  await page.route("**/fixtures/dashboard-summary.json", async (route) => {
+  await page.route("**/api/v1/dashboard/summary", async (route) => {
     requests++;
     if (requests === 2) await held;
     if (requests < 3) await route.fulfill({ status: 503 });
@@ -410,7 +410,7 @@ test("collapses and expands the desktop sidebar with mouse and keyboard", async 
 test("shows an empty state for a successful empty Orders response", async ({
   page,
 }) => {
-  await page.route("**/fixtures/orders-pages/1.json", (route) =>
+  await page.route("**/api/v1/orders?page=1", (route) =>
     route.fulfill({ json: { total: 0, pageCount: 0, orders: [] } }),
   );
   await page.goto("/orders");
@@ -429,10 +429,10 @@ test("shows an empty state for a successful empty Orders response", async ({
 
 test("loads orders one page at a time on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
-  const fixtureRequests: string[] = [];
+  const orderRequests: string[] = [];
   page.on("request", (request) => {
-    const path = new URL(request.url()).pathname;
-    if (path.startsWith("/fixtures/orders")) fixtureRequests.push(path);
+    const url = new URL(request.url());
+    if (url.pathname === "/api/v1/orders") orderRequests.push(url.pathname + url.search);
   });
 
   await page.goto("/orders");
@@ -464,7 +464,7 @@ test("loads orders one page at a time on mobile", async ({ page }) => {
     320,
   );
   await expect(previous).toBeDisabled();
-  expect(fixtureRequests).toEqual(["/fixtures/orders-pages/1.json"]);
+  expect(orderRequests).toEqual(["/api/v1/orders?page=1"]);
 
   await next.click();
   await expect(next).toBeFocused();
@@ -473,9 +473,9 @@ test("loads orders one page at a time on mobile", async ({ page }) => {
     rows.first().getByRole("cell", { name: "51", exact: true }),
   ).toBeVisible();
   await expect(rows).toHaveCount(50);
-  expect(fixtureRequests).toEqual([
-    "/fixtures/orders-pages/1.json",
-    "/fixtures/orders-pages/2.json",
+  expect(orderRequests).toEqual([
+    "/api/v1/orders?page=1",
+    "/api/v1/orders?page=2",
   ]);
 
   await previous.click();
@@ -483,7 +483,7 @@ test("loads orders one page at a time on mobile", async ({ page }) => {
     rows.first().getByRole("cell", { name: "1", exact: true }),
   ).toBeVisible();
   await expect(previous).toBeDisabled();
-  expect(fixtureRequests).not.toContain("/fixtures/orders.json");
+  expect(orderRequests).not.toContain("/api/v1/orders");
 
   await page.addStyleTag({ content: "html { font-size: 200%; }" });
   const widths = await rows
@@ -502,14 +502,14 @@ test("opens a lightweight catalog on mobile and searches beyond the preview", as
   const requests: string[] = [];
   page.on("request", (request) => {
     const path = new URL(request.url()).pathname;
-    if (path.startsWith("/fixtures/products")) requests.push(path);
+    if (path.startsWith("/api/v1/products")) requests.push(path);
   });
   await page.goto("/products");
   await expect(page.getByTestId("product-count")).toHaveText("5000 products");
   await expect(
     page.getByRole("button", { name: "Load remaining products" }),
   ).toBeEnabled();
-  expect(requests).toEqual(["/fixtures/products-preview.json"]);
+  expect(requests).toEqual(["/api/v1/products/preview"]);
 
   await page
     .getByRole("textbox", { name: "Search products" })
@@ -519,8 +519,8 @@ test("opens a lightweight catalog on mobile and searches beyond the preview", as
   ).toBeVisible();
   await expect(page.getByTestId("product-count")).toHaveText("1 products");
   expect(requests).toEqual([
-    "/fixtures/products-preview.json",
-    "/fixtures/products.json",
+    "/api/v1/products/preview",
+    "/api/v1/products",
   ]);
 });
 
@@ -531,7 +531,7 @@ test("loads the full catalog when scrolling nears the end of the preview", async
   const viewport = page.getByRole("list", { name: "Product results" });
   const load = page.getByRole("button", { name: "Load remaining products" });
   await expect(load).toBeEnabled();
-  const response = page.waitForResponse("**/fixtures/products.json");
+  const response = page.waitForResponse("**/api/v1/products");
   await viewport.evaluate((element) => {
     element.scrollTop = element.scrollHeight;
   });
@@ -678,7 +678,7 @@ test("clears both filters and returns focus to search after no matches", async (
 test("announces a failed catalog request instead of showing the no-match state", async ({
   page,
 }) => {
-  await page.route("**/fixtures/products-preview.json", (route) =>
+  await page.route("**/api/v1/products/preview", (route) =>
     route.fulfill({ status: 503 }),
   );
   await page.goto("/products");
@@ -742,7 +742,7 @@ test("skips disabled product buttons at both virtual-scroll keyboard boundaries"
   await expect(page.getByTestId("product-count")).toHaveText("5000 products");
 
   const products = (await page.request
-    .get("/fixtures/products.json")
+    .get("/api/v1/products")
     .then((response) => response.json())) as Array<{ stock: number }>;
   const stocks = products.map((product) => product.stock);
   const viewport = page.getByRole("list", { name: "Product results" });

@@ -14,11 +14,11 @@ export interface OrderPage {
 }
 
 export function loadOrderPage(page: () => number) {
-  return httpResource<OrderPage>(() => `/fixtures/orders-pages/${page()}.json`);
+  return httpResource<OrderPage>(() => `/api/v1/orders?page=${page()}`);
 }
 
 export function loadAnalyticsOrderTotals() {
-  return httpResource<number[]>(() => "/fixtures/analytics-order-totals.json", {
+  return httpResource<number[]>(() => "/api/v1/analytics/order-totals", {
     defaultValue: [],
   });
 }

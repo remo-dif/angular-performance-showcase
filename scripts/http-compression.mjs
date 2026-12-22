@@ -62,6 +62,56 @@ function compressBr(original, quality) {
   return compressBrotli(original, { params: { [constants.BROTLI_PARAM_QUALITY]: quality } });
 }
 
+export async function makeTextRepresentations(original, { brotli = () => compressBr(original, 6), contentType = 'application/json', lastModified } = {}) {
+  const representations = new Map([['identity', original]]);
+  if (original.length >= minimumSize) {
+    const [br, gz] = await Promise.all([brotli(), compressGzip(original, { level: 6 })]);
+    for (const [encoding, bytes] of [['br', br], ['gzip', gz]]) {
+      if (bytes.length < original.length) representations.set(encoding, bytes);
+    }
+  }
+  return {
+    contentType,
+    lastModified,
+    representations: new Map([...representations].map(([encoding, body]) =>
+      [encoding, { body, etag: contentEtag(body) }],
+    )),
+  };
+}
+
+export function matchesEtag(condition, etag) {
+  return condition?.split(',').some(value => {
+    const tag = value.trim();
+    return tag === '*' || tag.replace(/^W\//, '') === etag;
+  });
+}
+
+export function sendText(request, response, text, { compression = 'auto', cacheControl = 'no-store' } = {}) {
+  const encodings = [...text.representations.keys()].filter(encoding =>
+    compression === 'auto' || encoding === 'identity' || encoding === compression,
+  );
+  const encoding = negotiateEncoding(request.headers['accept-encoding'], encodings);
+  response.setHeader('Vary', 'Accept-Encoding');
+  if (!encoding) {
+    response.writeHead(406, { 'Cache-Control': 'no-store' }).end();
+    return;
+  }
+  const { body, etag } = text.representations.get(encoding);
+  response.setHeader('Cache-Control', cacheControl);
+  if (text.lastModified) response.setHeader('Last-Modified', text.lastModified);
+  if (cacheControl === 'public, no-cache') {
+    response.setHeader('ETag', etag);
+    if (matchesEtag(request.headers['if-none-match'], etag)) {
+      response.writeHead(304).end();
+      return;
+    }
+  }
+  response.setHeader('Content-Type', text.contentType);
+  response.setHeader('Content-Length', body.length);
+  if (encoding !== 'identity') response.setHeader('Content-Encoding', encoding);
+  response.writeHead(200).end(request.method === 'HEAD' ? undefined : body);
+}
+
 function brotliDirectory(browserDirectory) {
   return resolve(browserDirectory, '..', 'brotli');
 }
@@ -144,23 +194,11 @@ export async function createCompressionStore(browserDirectory) {
       if (cached?.version === version) return cached.value;
       const value = (async () => {
         const original = await readFile(file);
-        const representations = new Map([['identity', original]]);
-        if (original.length >= minimumSize) {
-          const [br, gz] = await Promise.all([
-            getBrotli(file, original),
-            compressGzip(original, { level: 6 }),
-          ]);
-          for (const [encoding, bytes] of [['br', br], ['gzip', gz]]) {
-            if (bytes.length < original.length) representations.set(encoding, bytes);
-          }
-        }
-        return {
+        return makeTextRepresentations(original, {
+          brotli: () => getBrotli(file, original),
           contentType: contentTypes.get(extname(file)),
           lastModified: new Date(Number(metadata.mtimeMs)).toUTCString(),
-          representations: new Map([...representations].map(([encoding, body]) =>
-            [encoding, { body, etag: contentEtag(body) }],
-          )),
-        };
+        });
       })();
       files.set(file, { version, value });
       try {

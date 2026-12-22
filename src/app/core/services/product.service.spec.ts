@@ -44,16 +44,16 @@ describe("ProductService", () => {
 
   function expectCatalogRequest() {
     http
-      .expectOne({ method: "GET", url: "/fixtures/products-preview.json" })
+      .expectOne({ method: "GET", url: "/api/v1/products/preview" })
       .flush({ total: 0, categories: [], products: [] });
     service.loadFullCatalog();
     TestBed.tick();
-    return http.expectOne({ method: "GET", url: "/fixtures/products.json" });
+    return http.expectOne({ method: "GET", url: "/api/v1/products" });
   }
 
   it("loads the preview and leaves the full catalog unfetched until needed", async () => {
     http
-      .expectOne({ method: "GET", url: "/fixtures/products-preview.json" })
+      .expectOne({ method: "GET", url: "/api/v1/products/preview" })
       .flush({ total: 5000, categories: ["Books", "Home"], products: [lamp] });
     await TestBed.inject(ApplicationRef).whenStable();
 
@@ -61,7 +61,7 @@ describe("ProductService", () => {
     expect(service.categories()).toEqual(["Books", "Home"]);
     expect(service.getFilteredProducts("", "all")).toEqual([lamp]);
     expect(service.getFilteredProducts("Notebook", "all")).toEqual([]);
-    http.expectNone("/fixtures/products.json");
+    http.expectNone("/api/v1/products");
   });
 
   it("exposes loading while the catalog request is pending", async () => {

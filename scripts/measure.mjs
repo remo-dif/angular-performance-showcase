@@ -16,14 +16,16 @@ import { lighthouseAudits, lcpSelector, summarize } from './summary.mjs';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 const gitSha = git('rev-parse', 'HEAD');
-const { values: { label, interaction, trace, cache, compression, 'brotli-quality': brotliQuality } } = parseArgs({ options: {
+const { values: { label, interaction, trace, cache, compression, 'brotli-quality': brotliQuality, 'data-source': dataSource } } = parseArgs({ options: {
   label: { type: 'string', default: 'baseline' },
   interaction: { type: 'string' },
   trace: { type: 'boolean', default: false },
   cache: { type: 'boolean', default: false },
   compression: { type: 'string' },
   'brotli-quality': { type: 'string' },
+  'data-source': { type: 'string', default: 'api' },
 } });
+if (!['api', 'fixtures'].includes(dataSource)) throw new Error('Use --data-source api or fixtures.');
 if (compression && (!cache || !['identity', 'gzip', 'br'].includes(compression))) {
   throw new Error('Use --compression identity, gzip or br with --cache.');
 }
@@ -95,6 +97,8 @@ const environment = {
   ...(trace ? { performanceTracing: true } : {}),
   ...(cache ? { cacheBenchmark: true } : {}),
   httpCompression: compression ?? 'auto',
+  dataSource,
+  apiBrotliQuality: dataSource === 'api' ? 6 : undefined,
 };
 await browser.close();
 
@@ -132,7 +136,7 @@ for (const directory of cache ? ['cache'] : ['lighthouse', 'interactions']) {
 }
 const save = (path, data) => writeFile(`${output}/${path}`, JSON.stringify(data, null, 2) + '\n');
 const preparationStarted = performance.now();
-const { server, url, brotliStats } = await serve(0, { compression });
+const { server, url, brotliStats } = await serve(0, { compression, dataSource });
 try {
   environment.serverPreparationMs = performance.now() - preparationStarted;
   environment.brotliBuildHits = brotliStats.buildHits;

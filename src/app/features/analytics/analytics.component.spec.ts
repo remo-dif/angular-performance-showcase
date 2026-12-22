@@ -8,7 +8,7 @@ import { TestBed } from "@angular/core/testing";
 import { AnalyticsComponent } from "./analytics.component";
 
 describe("AnalyticsComponent", () => {
-  const totalsUrl = "/fixtures/analytics-order-totals.json";
+  const totalsUrl = "/api/v1/analytics/order-totals";
 
   beforeEach(() => {
     TestBed.configureTestingModule({

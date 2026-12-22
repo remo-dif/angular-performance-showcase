@@ -23,6 +23,6 @@ interface DashboardSummary {
 })
 export class DashboardComponent {
   protected readonly summary = httpResource<DashboardSummary>(
-    () => "/fixtures/dashboard-summary.json",
+    () => "/api/v1/dashboard/summary",
   );
 }

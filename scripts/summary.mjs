@@ -41,6 +41,12 @@ export async function summarize(directory) {
       ['Transfer bytes', 'transferBytes'],
       ...(environment.httpCompression ? [['Encoded body bytes', 'encodedBodyBytes'], ['Decoded body bytes', 'decodedBodyBytes']] : []),
       ['Fixture transfer bytes', 'fixtureTransferBytes'],
+      ...(environment.dataSource ? [
+        ['API transfer bytes', 'dataTransferBytes'],
+        ['Primary API TTFB (ms)', 'dataTtfbMs'],
+        ['Primary API response (ms)', 'dataResponseMs'],
+        ['Primary server work (ms)', 'dataServerMs'],
+      ] : []),
       ['JS/CSS transfer bytes', 'jsCssTransferBytes'],
       ['Resources', 'resourceCount'],
       ['Cache hits (zero transfer)', 'cacheHits'],

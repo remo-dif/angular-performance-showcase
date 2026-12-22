@@ -5,7 +5,7 @@
   "packageManager": "pnpm@11.19.0",
   "scripts": {
     "ng": "ng",
-    "start": "node scripts/fixtures.mjs && ng serve",
+    "start": "node scripts/fixtures.mjs && node scripts/dev.mjs",
     "start:msw": "pnpm start --configuration msw",
     "msw": "pnpm start:msw",
     "build": "node scripts/fixtures.mjs && ng build",
