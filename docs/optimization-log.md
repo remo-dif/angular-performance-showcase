@@ -720,6 +720,139 @@ from browser readiness timings.
   The existing Products stylesheet budget and test-only Zone.js warnings
   remain. No Lighthouse measurement or external hosting was included.
 
+## Step 13 — Live SQLite REST API (`sqlite-api`)
+
+- **Change:** The Angular app requests five versioned HTTP endpoints for the
+  Dashboard summary, the product preview and full catalog, Analytics order
+  totals, and Orders pages. `scripts/api.mjs` seeds an in-memory SQLite
+  database from the 5,000 canonical products and 20,000 canonical orders.
+  Prepared SQL statements produce the response on each request. The API
+  computes dashboard aggregates, selects the first 10,000 Analytics totals,
+  and implements 50-order pagination with LIMIT/OFFSET and validated page
+  numbers. Product filtering and virtual scrolling retain the existing
+  behavior. The API is read-only and the database is reset on server start.
+  Development uses the Angular proxy and production preview serves the
+  backend and frontend on one origin.
+- **Method:** [Fixture reference](../results\31-fixture-reference-4fd9832/summary.md),
+  [live API](../results\32-sqlite-api-4fd9832/summary.md),
+  [live API repeat](../results\33-sqlite-api-repeat-4fd9832/summary.md), and
+  [fixture reference repeat](../results\34-fixture-reference-repeat-4fd9832/summary.md) were run
+  in that order on `4fd98324bf72ee6a69e3aa3e603d78ac6af32472`.
+  All four runs used the same Angular bundles, 414 static representation
+  hashes, endpoint URLs, content, validation policy, and Brotli quality 6.
+  Fixture mode maps those URLs to the precomputed JSON. Live mode queries
+  SQLite and serializes and compresses the response on request, including
+  Gzip and Brotli variants for negotiation. Both modes use ETag revalidation.
+  The production build still defaults to Brotli 11 for static assets.
+- **Settings:** `pnpm measure --label <label> --cache --compression br --brotli-quality 6 --data-source <fixtures|api>`.
+  Seven cold/warm pairs per route per run, with CDP CPU throttling at 4×
+  and network throttling at 150 ms latency, 204,800 bytes/s download and
+  84,375 bytes/s upload. The browser starts a new context per pair, and
+  service workers are disabled. All 112 pairs (224 initial visits) and 56
+  full-catalog actions completed. Tables pool the two runs per source
+  descriptively, giving 14 samples per source, scenario and cache state.
+  Individual run distributions remain in the linked summaries.
+
+### Ready frame (ms), median (min–max)
+
+| Scenario | Fixtures cold | API cold | Fixtures warm | API warm |
+| --- | ---: | ---: | ---: | ---: |
+| Dashboard | 1,214.0 (1,197.7–1,375.3) | 1,222.5 (1,197.0–1,326.3) | 569.9 (542.5–634.9) | 583.0 (558.0–630.1) |
+| Products preview | 1,635.3 (1,624.8–1,740.0) | 1,634.9 (1,613.9–1,661.7) | 983.7 (901.9–1,106.2) | 1,013.2 (940.3–1,048.7) |
+| Analytics | 1,617.2 (1,599.9–1,652.6) | 1,609.0 (1,574.8–1,644.1) | 724.5 (696.3–776.1) | 709.6 (695.6–726.1) |
+| Orders | 1,566.0 (1,533.2–1,706.1) | 1,549.8 (1,530.2–1,585.4) | 747.5 (719.4–837.4) | 738.1 (712.7–763.7) |
+| Products full catalog | 450.5 (441.6–461.6) | 449.1 (440.5–456.1) | 227.1 (214.1–250.2) | 226.2 (213.3–238.2) |
+
+### Primary JSON request browser TTFB (ms), median (min–max)
+
+| Scenario | Fixtures cold | API cold | Fixtures warm | API warm |
+| --- | ---: | ---: | ---: | ---: |
+| Dashboard | 2.45 (0.80–4.50) | 2.80 (2.40–4.30) | 0.60 (0.50–1.30) | 1.40 (1.10–2.10) |
+| Products preview | 0.60 (0.40–0.80) | 1.85 (1.60–2.90) | 0.50 (0.40–0.80) | 1.80 (1.50–2.50) |
+| Analytics | 0.70 (0.50–1.00) | 6.70 (5.30–8.60) | 0.75 (0.40–1.00) | 6.10 (5.20–12.40) |
+| Orders | 0.65 (0.50–1.00) | 1.40 (1.20–2.60) | 0.65 (0.40–1.00) | 1.45 (1.20–2.60) |
+| Products full catalog | 0.55 (0.40–1.00) | 30.55 (26.30–45.30) | 0.50 (0.40–0.90) | 28.95 (25.10–38.50) |
+
+### Primary JSON request response duration (ms), median (min–max)
+
+| Scenario | Fixtures cold | API cold | Fixtures warm | API warm |
+| --- | ---: | ---: | ---: | ---: |
+| Dashboard | 159.70 (155.30–163.90) | 163.10 (153.30–172.30) | 167.50 (156.80–178.60) | 163.55 (157.10–179.00) |
+| Products preview | 161.20 (156.90–168.30) | 161.00 (155.50–179.50) | 158.90 (156.40–167.80) | 157.60 (156.70–167.60) |
+| Analytics | 256.35 (246.90–259.70) | 256.00 (249.80–269.40) | 160.10 (157.30–167.40) | 161.10 (156.90–168.60) |
+| Orders | 158.55 (156.60–167.30) | 161.00 (156.80–168.50) | 160.35 (157.30–172.10) | 160.60 (156.90–167.40) |
+| Products full catalog | 402.75 (399.30–407.20) | 403.20 (396.00–411.50) | 162.10 (157.90–172.50) | 163.50 (157.40–178.50) |
+
+TTFB is the browser's Resource Timing `responseStart - requestStart`.
+Response duration is `responseEnd - requestStart`. The emulated delay
+is visible in the response duration even when the reported TTFB is much
+shorter than the configured latency. These are local CDP measurements
+and cannot establish remote-server RTT.
+
+### Primary backend processing (ms), median (min–max)
+
+| Scenario | Fixtures cold | API cold | Fixtures warm | API warm |
+| --- | ---: | ---: | ---: | ---: |
+| Dashboard | 0.15 (0.11–0.70) | 0.79 (0.72–2.19) | 0.13 (0.10–0.28) | 0.75 (0.72–1.23) |
+| Products preview | 0.15 (0.11–0.20) | 1.42 (1.19–2.47) | 0.14 (0.11–0.30) | 1.37 (1.19–1.95) |
+| Analytics | 0.19 (0.11–0.24) | 6.25 (4.90–8.00) | 0.20 (0.11–0.35) | 5.63 (4.69–11.65) |
+| Orders | 0.17 (0.10–0.46) | 0.96 (0.86–1.89) | 0.17 (0.11–0.44) | 0.97 (0.85–1.64) |
+| Products full catalog | 0.16 (0.11–0.23) | 29.89 (25.78–44.53) | 0.12 (0.10–0.22) | 28.50 (24.59–38.07) |
+
+Server processing is the wire `Server-Timing: data;dur=...` value.
+It includes fixture lookup or SQL, JSON serialization and compression
+before sending the response. For the live full catalog, the cold medians
+were 13.42 ms SQL and 16.07 ms serialization/compression. Warm medians
+were 12.00 ms SQL and 15.54 ms serialization/compression. The live backend
+currently performs this work before checking the representation ETag.
+
+### Primary JSON resource sizes, identical in both modes
+
+| Primary endpoint | Decoded bytes | Encoded bytes | Cold transfer bytes | Warm transfer bytes |
+| --- | ---: | ---: | ---: | ---: |
+| Dashboard | 275 | 275 | 575 | 300 |
+| Products preview | 11,906 | 839 | 1,139 | 300 |
+| Analytics | 45,112 | 19,365 | 19,665 | 300 |
+| Orders | 3,037 | 525 | 825 | 300 |
+| Products full catalog | 1,210,756 | 50,314 | 50,614 | 300 |
+
+The 275-byte Dashboard response is intentionally below the compression
+threshold. Every primary endpoint returned HTTP 200 on cold visits and
+HTTP 304 on warm visits, with the same decoded and encoded byte sizes.
+Every warm initial visit transferred zero JS/CSS bytes. The browser
+records 300 transfer bytes for each primary cached JSON response
+revalidation. Initial route transfer varies slightly for Products because
+of offscreen image request completion. Full catalog transfer is identical.
+
+- **Verdict:** Keep the live API to enable subsequent backend performance
+  experiments. No ready-frame improvement or regression was established
+  by this comparison. The pooled readiness ranges overlap for every
+  scenario and cache state, and the per-run summaries remain available.
+  The live API adds measurable server processing, especially for the
+  complete 5,000-product response (29.89 ms cold and 28.50 ms warm median
+  versus 0.16 and 0.12 ms for static lookup). Changing data transport alone
+  leaves the delivered payload and client work equivalent in this test.
+- **Environment:** Node 24.20.0, Chromium 151.0.7922.34, Windows, Intel
+  Core i7-13650HX. AC power was confirmed before all four runs. Brave was
+  closed and six preexisting Node processes were observed. Before the
+  first fixture run, CPU samples were 0%, 3.5%, 1%, 8.4%, 1.8%.
+  Before the first API run, two samples were 19.5% and 25.6% followed
+  by a Windows performance-counter error. The repeat used WMI sampling:
+  16%, 23%, 16%, 0%, 20% (API) and 22%, 24%, 53%, 5%, 27% (fixtures).
+  All runs are retained. Background load varied, so small readiness
+  differences cannot be attributed to the data source. Server startup
+  and database seeding occurred before browser measurements.
+- **Verification:** Four HTTP tests passed, including byte-for-byte JSON
+  parity for all endpoints and first, second and final order pages,
+  validation errors, content negotiation, HEAD and conditional requests.
+  Ten Angular unit tests, 18 end-to-end tests, and all 16 cache benchmark
+  tests passed. The final default Brotli 11 build and HTTP suite were
+  repeated successfully. HTTP regression tests are included in CI.
+  Existing stylesheet budget and test-only Zone.js warnings remain.
+  These experiments cover a local read-only, in-memory database and
+  single-browser-session traffic. Remote database or deployment latency,
+  concurrent users and Lighthouse were outside this measurement.
+
 ## Follow-up — zoneless change detection
 
 Zoneless change detection is active at Reference point 3. To isolate its effect,

@@ -1,0 +1,47 @@
+{
+  "environment": {
+    "gitSha": "4fd98324bf72ee6a69e3aa3e603d78ac6af32472",
+    "date": "2026-12-22T08:39:38.478Z",
+    "node": "v24.20.0",
+    "chrome": "151.0.7922.34",
+    "os": "win32 10.0.26300 x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "cpuCount": 20,
+    "availableParallelism": 20,
+    "interactionCpuThrottlingRate": 4,
+    "cacheBenchmark": true,
+    "httpCompression": "br",
+    "dataSource": "api",
+    "apiBrotliQuality": 6,
+    "buildMs": 6573.828299999999,
+    "brotliQuality": 6,
+    "brotliPreparationMs": 1663.1571,
+    "brotliOriginalBytes": 4192162,
+    "brotliEncodedBytes": 556776,
+    "serverPreparationMs": 159.20550000000003,
+    "brotliBuildHits": 414,
+    "brotliRuntimeFallbacks": 0
+  },
+  "chunks": [
+    {
+      "chunk": "chunk-DJVAsKa_.js",
+      "rawBytes": 464,
+      "gzipBytes": 266
+    },
+    {
+      "chunk": "chunk-M-Ogxjng.js",
+      "rawBytes": 168677,
+      "gzipBytes": 55634
+    },
+    {
+      "chunk": "main-RM3XKABX.js",
+      "rawBytes": 149618,
+      "gzipBytes": 44461
+    },
+    {
+      "chunk": "styles-N6NY6IZS.css",
+      "rawBytes": 3516,
+      "gzipBytes": 1331
+    }
+  ]
+}

@@ -46,7 +46,7 @@ serializes and compresses its responses on request.
 pnpm exec playwright install chromium
 pnpm test --watch=false
 pnpm e2e
-pnpm measure --label baseline
+pnpm measure --label current
 ```
 
 See the [measurement protocol](docs/measurement-protocol.md) for settings, browser
