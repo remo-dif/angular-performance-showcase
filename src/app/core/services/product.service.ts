@@ -12,6 +12,12 @@ export class ProductService {
 
   private readonly productsResource = this.productApi.productsResource;
   private readonly previewResource = this.productApi.previewResource;
+  readonly preview = computed(() => this.previewResource.hasValue() ? this.previewResource.value() : undefined);
+  readonly previewLoading = this.previewResource.isLoading;
+  readonly previewError = this.previewResource.error;
+  retryPreview(): void {
+    this.previewResource.reload();
+  }
   readonly fullCatalogReady = computed(() => this.productsResource.hasValue());
 
   readonly products = computed(() => {

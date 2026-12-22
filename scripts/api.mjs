@@ -45,13 +45,14 @@ async function openCatalog(directory) {
 }
 
 function createQueries(db) {
-  const products = db.prepare('SELECT id, name, category, price, stock, image, description FROM products ORDER BY ordinal LIMIT ?');
+  const products = db.prepare('SELECT id, name, category, price, stock, image, description FROM products ORDER BY ordinal LIMIT ? OFFSET ?');
+  const filterClause = `WHERE (? = 'all' OR category = ?)
+    AND (instr(name_search, ?) > 0 OR instr(category_search, ?) > 0 OR instr(description_search, ?) > 0)`;
   const filteredProducts = db.prepare(`
     SELECT id, name, category, price, stock, image, description FROM products
-    WHERE (? = 'all' OR category = ?)
-      AND (instr(name_search, ?) > 0 OR instr(category_search, ?) > 0 OR instr(description_search, ?) > 0)
-    ORDER BY ordinal
+    ${filterClause} ORDER BY ordinal LIMIT ? OFFSET ?
   `);
+  const filteredCount = db.prepare(`SELECT COUNT(*) AS count FROM products ${filterClause}`);
   const categories = db.prepare('SELECT DISTINCT category FROM products ORDER BY category');
   const productCount = db.prepare('SELECT COUNT(*) AS count FROM products');
   const orderCount = db.prepare('SELECT COUNT(*) AS count FROM orders');
@@ -61,7 +62,10 @@ function createQueries(db) {
   const orderSummary = db.prepare('SELECT COUNT(*) AS count, COALESCE(SUM(total), 0) AS value FROM orders');
 
   const decodeProducts = rows => rows.map(row => ({ ...row, image: JSON.parse(row.image) }));
-  const selectProducts = limit => decodeProducts(products.all(limit));
+  const selectProducts = (limit, offset = 0) => decodeProducts(products.all(limit, offset));
+  const filterArguments = filters => [filters.category, filters.category, filters.query, filters.query, filters.query];
+  const selectFiltered = (filters, limit, offset = 0) =>
+    decodeProducts(filteredProducts.all(...filterArguments(filters), limit, offset));
   return {
     preview: () => ({
       total: productCount.get().count,
@@ -69,8 +73,16 @@ function createQueries(db) {
       products: selectProducts(pageSize),
     }),
     products: filters => filters
-      ? decodeProducts(filteredProducts.all(filters.category, filters.category, filters.query, filters.query, filters.query))
+      ? selectFiltered(filters, -1)
       : selectProducts(-1),
+    productPage: ({ filters, page }) => {
+      const isFiltering = filters.query !== '' || filters.category !== 'all';
+      const total = isFiltering ? filteredCount.get(...filterArguments(filters)).count : productCount.get().count;
+      const offset = (page - 1) * pageSize;
+      if (page > 1 && offset >= total) return undefined;
+      const products = isFiltering ? selectFiltered(filters, pageSize, offset) : selectProducts(pageSize, offset);
+      return { total, page, pageSize, products };
+    },
     orders: page => {
       const total = orderCount.get().count;
       const pageCount = Math.ceil(total / pageSize);
@@ -94,6 +106,7 @@ function createQueries(db) {
 const routes = new Map([
   ['/api/v1/products/preview', { query: 'preview', fixture: 'products-preview.json' }],
   ['/api/v1/products', { query: 'products', fixture: 'products.json' }],
+  ['/api/v1/products/pages', { query: 'productPage', fixture: 'products.json' }],
   ['/api/v1/orders', { query: 'orders' }],
   ['/api/v1/analytics/order-totals', { query: 'analytics', fixture: 'analytics-order-totals.json' }],
   ['/api/v1/dashboard/summary', { query: 'dashboard', fixture: 'dashboard-summary.json' }],
@@ -140,11 +153,22 @@ export async function createApi({ directory, dataSource = 'api', lookupFixture, 
         errorResponse(request, response, 400, 'Invalid page');
         return true;
       }
-    } else if (route.query === 'products' && url.search) {
+    } else if ((route.query === 'products' && url.search) || route.query === 'productPage') {
+      const paged = route.query === 'productPage';
+      if (paged) {
+        const values = url.searchParams.getAll('page');
+        const value = values[0] ?? '1';
+        page = Number(value);
+        if (values.length > 1 || !/^[1-9]\d*$/.test(value) ||
+            !Number.isSafeInteger(page) || !Number.isSafeInteger((page - 1) * pageSize)) {
+          errorResponse(request, response, 400, 'Invalid page');
+          return true;
+        }
+      }
       const query = url.searchParams.getAll('q');
       const category = url.searchParams.getAll('category');
       if (query.length > 1 || category.length > 1 ||
-          [...url.searchParams.keys()].some(key => key !== 'q' && key !== 'category') ||
+          [...url.searchParams.keys()].some(key => key !== 'q' && key !== 'category' && !(paged && key === 'page')) ||
           category[0] === '') {
         errorResponse(request, response, 400, 'Invalid product filters');
         return true;
@@ -160,7 +184,8 @@ export async function createApi({ directory, dataSource = 'api', lookupFixture, 
     let queryMs;
     let encodeMs;
     if (queries) {
-      const result = queries[route.query](route.query === 'products' ? filters : page);
+      const parameters = route.query === 'productPage' ? { filters, page } : route.query === 'products' ? filters : page;
+      const result = queries[route.query](parameters);
       queryMs = performance.now() - started;
       if (result === undefined) {
         errorResponse(request, response, 404, 'Page not found');
@@ -171,7 +196,7 @@ export async function createApi({ directory, dataSource = 'api', lookupFixture, 
       encodeMs = performance.now() - encodingStarted;
       const actionId = request.headers['x-search-benchmark-action'];
       if (observeProductSearch && filters && typeof actionId === 'string') {
-        observeProductSearch({ actionId, ...filters, queryMs, encodeMs, matches: result.length });
+        observeProductSearch({ actionId, ...filters, queryMs, encodeMs, matches: Array.isArray(result) ? result.length : result.total });
       }
     } else {
       const file = route.fixture ?? `orders-pages/${page}.json`;
@@ -182,7 +207,18 @@ export async function createApi({ directory, dataSource = 'api', lookupFixture, 
           (filters.category === 'all' || product.category === filters.category) &&
           [product.name, product.category, product.description].some(value =>
             value.toLowerCase().includes(filters.query)));
-        text = await makeTextRepresentations(Buffer.from(JSON.stringify(matches)));
+        if (route.query === 'productPage') {
+          const offset = (page - 1) * pageSize;
+          if (page > 1 && offset >= matches.length) {
+            errorResponse(request, response, 404, 'Page not found');
+            return true;
+          }
+          text = await makeTextRepresentations(Buffer.from(JSON.stringify({
+            total: matches.length, page, pageSize, products: matches.slice(offset, offset + pageSize),
+          })));
+        } else {
+          text = await makeTextRepresentations(Buffer.from(JSON.stringify(matches)));
+        }
       }
       if (!text) {
         errorResponse(request, response, 404, 'Page not found');

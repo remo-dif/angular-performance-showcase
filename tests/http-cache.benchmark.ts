@@ -149,7 +149,7 @@ async function visit(context: BrowserContext, route: Route, cpuThrottlingRate: n
       };
       requestAnimationFrame(checkFrame);
     }, route);
-    await page.goto(`/${route}`, { waitUntil: "commit", timeout: 30000 });
+    await page.goto(route === "products" ? "/products?catalog-mode=full" : `/${route}`, { waitUntil: "commit", timeout: 30000 });
     await page.waitForFunction(() => Number.isFinite(Reflect.get(window, "cacheReadyMs")), undefined, { timeout: 30000 });
     const readyMs = await page.evaluate(() => Reflect.get(window, "cacheReadyMs") as number);
 

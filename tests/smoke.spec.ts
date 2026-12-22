@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 import { expectedChartPoints } from "./analytics-fixture";
 
 const productCategories = [
@@ -33,7 +34,7 @@ async function openApp(page: Page): Promise<string[]> {
 }
 
 async function visibleProductImages(page: Page) {
-  return page.locator(".product-list-item").evaluateAll(async (items) => {
+  return page.locator(".product-list-item[data-product-index]").evaluateAll(async (items) => {
     const viewport = document.querySelector("cdk-virtual-scroll-viewport")!;
     const viewportRect = viewport.getBoundingClientRect();
     const visibleItems = items.filter((item) => {
@@ -157,21 +158,17 @@ test("loads the dashboard and feature routes", async ({ page }) => {
     .locator("[data-product-index]")
     .last()
     .getAttribute("data-product-index");
-  for (let index = 0; index <= Number(initialLastIndex); index++) {
+  const focusedIndex = () => page.evaluate(() => {
+    const row = document.activeElement?.closest<HTMLElement>("[data-product-index]");
+    return Number(row?.dataset["productIndex"] ?? -1);
+  });
+  let focused = await focusedIndex();
+  while (focused <= Number(initialLastIndex)) {
     await page.keyboard.press("Tab");
+    await expect.poll(focusedIndex).toBeGreaterThan(focused);
+    focused = await focusedIndex();
   }
-  await expect
-    .poll(() =>
-      page.evaluate(() => {
-        const focusedItem = document.activeElement?.closest<HTMLElement>(
-          "[data-product-index]",
-        );
-        return Number(focusedItem?.dataset["productIndex"] ?? -1);
-      }),
-    )
-    .toBeGreaterThan(Number(initialLastIndex));
 
-  await loadRemainingProducts(page);
   await viewport.evaluate((element: HTMLElement) => {
     element.scrollTop = 176 * 100;
   });
@@ -506,9 +503,8 @@ test("opens a lightweight catalog on mobile and searches beyond the preview", as
   });
   await page.goto("/products");
   await expect(page.getByTestId("product-count")).toHaveText("5000 products");
-  await expect(
-    page.getByRole("button", { name: "Load remaining products" }),
-  ).toBeEnabled();
+  await expect(page.getByTestId("product-count")).toHaveAttribute("data-loaded-count", "50");
+  await expect(page.getByRole("button", { name: "Load remaining products" })).toHaveCount(0);
   expect(requests).toEqual(["/api/v1/products/preview"]);
 
   await page
@@ -520,14 +516,14 @@ test("opens a lightweight catalog on mobile and searches beyond the preview", as
   await expect(page.getByTestId("product-count")).toHaveText("1 products");
   expect(requests).toEqual([
     "/api/v1/products/preview",
-    "/api/v1/products?q=product+4999",
+    "/api/v1/products/pages?q=product+4999&page=1",
   ]);
 });
 
-test("loads the full catalog when scrolling nears the end of the preview", async ({
+test("loads the full catalog in the comparison mode when scrolling nears the preview end", async ({
   page,
 }) => {
-  await page.goto("/products");
+  await page.goto("/products?catalog-mode=full");
   const viewport = page.getByRole("list", { name: "Product results" });
   const load = page.getByRole("button", { name: "Load remaining products" });
   await expect(load).toBeEnabled();
@@ -549,6 +545,94 @@ test("loads the full catalog when scrolling nears the end of the preview", async
         .then(Number),
     )
     .toBeGreaterThan(50);
+});
+
+test("loads only the requested distant product pages and reuses them on return", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", request => {
+    const url = new URL(request.url());
+    if (url.pathname.startsWith("/api/v1/products")) requests.push(url.pathname + url.search);
+  });
+  await page.goto("/products");
+  const count = page.getByTestId("product-count");
+  const viewport = page.getByRole("list", { name: "Product results" });
+  await expect(count).toHaveAttribute("data-catalog-mode", "paged");
+  await expect(count).toHaveAttribute("data-loaded-count", "50");
+  const jump = async (index: number) => {
+    await viewport.evaluate((element, row) => { element.scrollTop = row * 176; }, index);
+    const target = viewport.locator(`[data-product-index="${index}"]`);
+    await expect(target.getByRole("heading", { name: `Product ${index + 1}`, exact: true })).toBeVisible();
+    await expect(target).toHaveAttribute("aria-posinset", String(index + 1));
+    await expect(target).toHaveAttribute("aria-setsize", "5000");
+    await expect(page.getByText("Loading...", { exact: true })).toHaveCount(0);
+  };
+  await jump(3070);
+  expect(requests).toContain("/api/v1/products/pages?page=62");
+  expect(requests).not.toContain("/api/v1/products");
+  expect(await count.getAttribute("data-loaded-count")).toBe("100");
+  await jump(0);
+  const numberOfRequests = requests.length;
+  await jump(3070);
+  expect(requests).toHaveLength(numberOfRequests);
+
+  await page.getByRole("combobox", { name: /category/i }).selectOption("Books");
+  await expect(count).toHaveText("1000 products");
+  await expect(count).toHaveAttribute("data-loaded-count", "50");
+  await viewport.evaluate(element => { element.scrollTop = element.scrollHeight; });
+  const last = viewport.locator('[data-product-index="999"]');
+  await expect(last.getByRole("heading", { name: "Product 5000", exact: true })).toBeVisible();
+  await expect(last).toHaveAttribute("aria-setsize", "1000");
+  expect(requests).toContain("/api/v1/products/pages?category=Books&page=20");
+});
+
+test("retries a failed distant page without downloading the full catalog", async ({ page }) => {
+  let attempts = 0;
+  await page.route(url => url.pathname === "/api/v1/products/pages" && url.searchParams.get("page") === "62", route => {
+    attempts++;
+    return attempts === 1 ? route.fulfill({ status: 503 }) : route.continue();
+  });
+  await page.goto("/products");
+  const viewport = page.getByRole("list", { name: "Product results" });
+  await expect(page.getByTestId("product-count")).toHaveAttribute("data-loaded-count", "50");
+  await viewport.evaluate(element => { element.scrollTop = 3070 * 176; });
+  await expect(page.getByRole("alert")).toHaveText("Failed to load products");
+  await expect(viewport.locator('[data-placeholder-index="3070"]')).toHaveAttribute("aria-hidden", "true");
+  await page.getByRole("button", { name: "Retry" }).click();
+  await expect(viewport.getByRole("heading", { name: "Product 3071", exact: true })).toBeVisible();
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  expect(attempts).toBe(2);
+});
+
+test("tab crosses an unloaded page boundary and skips unavailable products", async ({ page }) => {
+  const products: Array<{ stock: number }> = JSON.parse(await readFile("generated/products.json", "utf8"));
+  let previous = 49;
+  while (!products[previous].stock) previous--;
+  let next = 50;
+  while (!products[next].stock) next++;
+  let release!: () => void;
+  const held = new Promise<void>(resolve => { release = resolve; });
+  await page.route(url => url.pathname === "/api/v1/products/pages" && url.searchParams.get("page") === "2", async route => {
+    await held;
+    await route.continue();
+  });
+  try {
+    await page.goto("/products");
+    const viewport = page.getByRole("list", { name: "Product results" });
+    await expect(page.getByTestId("product-count")).toHaveAttribute("data-loaded-count", "50");
+    await viewport.evaluate(element => { element.scrollTop = 46 * 176; });
+    const source = viewport.locator(`[data-product-index="${previous}"] button`);
+    await source.focus();
+    await expect(source).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(source).toBeFocused();
+    release();
+    const target = viewport.locator(`[data-product-index="${next}"] button`);
+    await expect(target).toBeFocused();
+    await page.keyboard.press("Shift+Tab");
+    await expect(source).toBeFocused();
+  } finally {
+    release();
+  }
 });
 
 test("filters the product catalog", async ({ page }) => {
@@ -589,7 +673,6 @@ test("filters the product catalog", async ({ page }) => {
   const viewport = page.getByRole("list", { name: "Product results" });
   await page.getByPlaceholder("Search products...").fill("");
   await expect(page.getByTestId("product-count")).toHaveText("5000 products");
-  await loadRemainingProducts(page);
   await viewport.evaluate((element: HTMLElement) => {
     element.scrollTop = 176 * 3000;
   });
@@ -699,7 +782,7 @@ test("keeps SQL filter failures distinct from empty results and retries the acti
   await expect(page.getByTestId("product-count")).toHaveText("5000 products");
   const search = page.getByRole("textbox", { name: "Search products" });
   let requests = 0;
-  await page.route(url => url.pathname === "/api/v1/products" && url.searchParams.get("q") === "product 4999", route => {
+  await page.route(url => url.pathname === "/api/v1/products/pages" && url.searchParams.get("q") === "product 4999", route => {
     requests++;
     return requests === 1 ? route.fulfill({ status: 503 }) : route.continue();
   });
@@ -726,7 +809,7 @@ test("debounces text, clears pending work, and applies category changes immediat
   const filters: string[] = [];
   page.on("request", request => {
     const url = new URL(request.url());
-    if (url.pathname === "/api/v1/products" && url.search) filters.push(url.search);
+    if (url.pathname === "/api/v1/products/pages" && url.search) filters.push(url.search);
   });
   const setQuery = (value: string) => search.evaluate((element: HTMLInputElement, text) => {
     element.value = text;
@@ -744,14 +827,14 @@ test("debounces text, clears pending work, and applies category changes immediat
   await page.clock.resume();
   await expect(count).toHaveText("1 products");
   await expect(page.getByRole("heading", {name: "Product 4999", exact: true})).toBeVisible();
-  expect(filters).toEqual(["?q=product+4999"]);
+  expect(filters).toEqual(["?q=product+4999&page=1"]);
 
   await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
   await setQuery("obsolete");
   await page.clock.runFor(50);
   await setQuery("");
   await page.clock.runFor(200);
-  expect(filters).toEqual(["?q=product+4999"]);
+  expect(filters).toEqual(["?q=product+4999&page=1"]);
   await page.clock.resume();
   await expect(count).toHaveText("5000 products");
 
@@ -760,7 +843,7 @@ test("debounces text, clears pending work, and applies category changes immediat
   await page.clock.runFor(40);
   const immediate = page.waitForRequest(request => {
     const url = new URL(request.url());
-    return url.pathname === "/api/v1/products" && url.searchParams.get("q") === "product 499" &&
+    return url.pathname === "/api/v1/products/pages" && url.searchParams.get("q") === "product 499" &&
       url.searchParams.get("category") === "Books";
   });
   await category.evaluate((element: HTMLSelectElement) => {
@@ -773,7 +856,7 @@ test("debounces text, clears pending work, and applies category changes immediat
   await page.clock.resume();
   await expect(count).toHaveAttribute("data-applied-query", "Product 499");
   await expect(count).toHaveAttribute("data-applied-category", "Books");
-  expect(filters).toEqual(["?q=product+4999", "?q=product+499&category=Books"]);
+  expect(filters).toEqual(["?q=product+4999&page=1", "?q=product+499&category=Books&page=1"]);
 });
 
 test("keeps product controls inside the viewport on narrow screens", async ({
@@ -821,7 +904,7 @@ test("skips disabled product buttons at both virtual-scroll keyboard boundaries"
   page,
 }) => {
   test.setTimeout(60_000);
-  await page.goto("/products");
+  await page.goto("/products?catalog-mode=full");
   await expect(page.getByTestId("product-count")).toHaveText("5000 products");
 
   const products = (await page.request
@@ -1022,12 +1105,12 @@ test("selects and decodes responsive product image sources and keeps recycled im
       }
 
       const viewport = page.getByRole("list", { name: "Product results" });
-      await loadRemainingProducts(page);
       await viewport.evaluate((element: HTMLElement) => {
         element.scrollTop = 176 * 100;
       });
+      await expect(viewport.locator('[data-product-index="100"]')).toBeAttached();
       const recycledImage = viewport
-        .locator(".product-list-item")
+        .locator(".product-list-item[data-product-index]")
         .first()
         .locator("img");
       await expect

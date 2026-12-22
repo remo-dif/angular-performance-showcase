@@ -33,6 +33,33 @@ function rangeSummary(samples) {
 export async function summarize(directory) {
   const read = async path => JSON.parse(await readFile(`${directory}/${path}`, 'utf8'));
   const { environment, chunks } = await read('bundle.json');
+  if (environment.productPaginationBenchmark) {
+    const rows = [];
+    const coverage = [];
+    const fields = [
+      ['Ready frame (ms)', 'durationMs'], ['API transfer bytes', 'apiTransferBytes'],
+      ['API decoded body bytes', 'apiDecodedBytes'], ['API requests', 'apiRequests'],
+      ['HTTP 304 responses', 'api304'], ['Loaded products', 'loadedProducts'],
+    ];
+    for (const file of (await readdir(`${directory}/pagination`)).filter(name => name.endsWith('.json')).sort()) {
+      const { scenario, repetitions, repetitionsPerScenario, networkConditions, expected } = await read(`pagination/${file}`);
+      const phases = scenario === 'browse' ? ['initial', 'jumpCold', 'jumpWarm'] : ['initial', 'filterCold', 'jumpCold', 'jumpWarm', 'filterWarm'];
+      coverage.push(`- ${scenario}: ${repetitions.filter(run => phases.every(phase => run.full?.[phase] && run.paged?.[phase]) && !run.fullError && !run.pagedError).length}/${repetitionsPerScenario} complete pairs. Target: ${expected.target}. Network: ${JSON.stringify(networkConditions)}.`);
+      for (const mode of ['full', 'paged']) for (const phase of phases) {
+        for (const [label, key] of fields) rows.push(row(`${scenario}-${mode}-${phase}`, label,
+          repetitions.map(run => run[mode]?.[phase]?.[key])));
+      }
+    }
+    await writeFile(`${directory}/summary.md`, [
+      '# Product pagination benchmark', '',
+      ...Object.entries(environment).map(([key, value]) => `- ${key}: ${value}`), '',
+      'Both modes start with the same preview. Cold jump navigates directly to the target index, continuing the old preview scroll after the full download. Warm jump returns to the start and revisits that index in the same document. Search phases apply or reapply the same filter. The ready frame checks the target product, position, total and visibility.',
+      'Product API bytes include page prefetches that complete during the phase, including those finishing after the target-ready frame. Loaded products counts the actual loaded records, excluding placeholders.',
+      '', '| Scenario | Metric | Samples | Median | p75 | Min | Max |', '| --- | --- | ---: | ---: | ---: | ---: | ---: |',
+      ...rows, '', '## Coverage', '', ...coverage, '',
+    ].join('\n'));
+    return;
+  }
   if (environment.productSearchBenchmark) {
     const rows = [];
     const coverage = [];

@@ -150,7 +150,7 @@ async function measureMode(
     await page.addInitScript(() => performance.setResourceTimingBufferSize(1000));
     const searchMode = mode === "client" ? "client" : "server";
     const debounceMs = mode === "debounced" ? 150 : 0;
-    await page.goto(`/products?search-mode=${searchMode}&search-debounce=${debounceMs}`, { waitUntil: "commit" });
+    await page.goto(`/products?search-mode=${searchMode}&search-debounce=${debounceMs}&catalog-mode=full`, { waitUntil: "commit" });
     const badge = page.getByTestId("product-count");
     const search = page.getByRole("textbox", { name: "Search products" });
     const category = page.getByRole("combobox", { name: /category/i });

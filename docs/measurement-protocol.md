@@ -200,8 +200,8 @@ pnpm measure --label search-debounce --search --search-debounce --compression br
 ```
 
 This uses the same paired search harness, with immediate server search
-(`/products?search-mode=server&search-debounce=0`) versus the default
-150 ms text debounce. The previous client/server comparison explicitly
+(`/products?search-mode=server&search-debounce=0&catalog-mode=full`) versus
+150 ms text debounce in the same full-result mode. The previous client/server comparison explicitly
 disables debounce in both modes. Category changes and clearing text
 apply immediately, and the active HTTP resource is canceled when new
 text is pending. Four scenarios cover one pasted query, category selection,
@@ -213,6 +213,35 @@ in `api-observations.json`, including work for canceled browser requests
 that finished on the backend. The header labels the action and has no
 effect on payload, caching or query logic. Summed preparation duration
 is elapsed processing time across requests, not CPU utilization.
+
+For a server pagination comparison:
+
+```sh
+pnpm measure --label product-pagination --pagination --compression br
+```
+
+The previous full-result mode is available at `/products?catalog-mode=full`.
+Both variants use the live SQLite API, the same 50-product initial preview,
+150 ms text debounce, viewport geometry, CPU and network throttling. In paged
+mode the full logical viewport length is known from the count. The CDK
+rendered range requests 50-record SQL pages with a five-row lookahead.
+Already retrieved pages stay in memory for the active filter. Changing
+filters or jumping away from pending viewport pages cancels obsolete
+requests, with keyboard focus requests pinned until their data arrives.
+Placeholder rows are hidden from assistive technology and loaded rows
+carry the full list size and global positions.
+
+Two scenarios compare an unfiltered deep jump and a broad filtered
+catalog search followed by a deep jump. The old preview's first scroll
+is continued to the same target when the full data becomes available.
+The target-ready frame requires the expected visible product and global
+position. Revisit the target in the same document for warm scrolling.
+Fifteen pairs per scenario alternate the full/paged order. The results
+include first-filter and repeated-filter readiness, API transferred and
+decoded bytes, requests, 304s and actual loaded record counts. API bytes
+include prefetches completed during the phase even after target readiness.
+The historical cache/search benchmarks explicitly use full mode to preserve
+their original acquisition model.
 
 For a diagnostic Chrome Performance capture, run the targeted benchmark with
 `--trace`:

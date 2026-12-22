@@ -1,5 +1,5 @@
-@let products = filteredProducts();
-@let resultCount = isFiltering() ? products.length : productService.total();
+@let products = catalog.products();
+@let total = catalog.resultCount();
 
 <div class="products-page">
   <span #rootFontProbe class="root-font-probe" aria-hidden="true"></span>
@@ -19,7 +19,7 @@
         enterkeyhint="search"
         aria-label="Search products"
         placeholder="Search products..."
-        [value]="searchQuery()"
+        [value]="catalog.searchQuery()"
         (input)="updateSearchQuery(searchField.value)"
         class="search-input"
       />
@@ -30,22 +30,22 @@
       <select
         id="category"
         #categorySelect
-        [value]="selectedCategory()"
+        [value]="catalog.selectedCategory()"
         (change)="updateCategory(categorySelect.value)"
         class="category-select"
       >
         <option value="all">All Categories</option>
-        @for (cat of categories(); track cat) {
+        @for (cat of catalog.categories(); track cat) {
           <option [value]="cat">{{ cat }}</option>
         }
       </select>
     </div>
 
     <div class="stats">
-      <span class="stat-badge" data-testid="product-count" [attr.data-search-mode]="searchMode" [attr.data-search-debounce]="searchDebounceMs" [attr.data-applied-query]="!loading() && !error() ? searchQuery() : null" [attr.data-applied-category]="!loading() && !error() ? selectedCategory() : null">
-        {{ resultCount }} products
+      <span class="stat-badge" data-testid="product-count" [attr.data-search-mode]="catalog.searchMode" [attr.data-catalog-mode]="catalog.catalogMode" [attr.data-loaded-count]="catalog.loadedCount()" [attr.data-search-debounce]="catalog.searchDebounceMs" [attr.data-applied-query]="!catalog.loading() && !catalog.error() ? catalog.searchQuery() : null" [attr.data-applied-category]="!catalog.loading() && !catalog.error() ? catalog.selectedCategory() : null">
+        {{ total }} products
       </span>
-      @if (loading()) {
+      @if (catalog.loading()) {
         <span class="stat-badge" role="status">Loading...</span>
       }
     </div>
@@ -56,7 +56,7 @@
       <cdk-virtual-scroll-viewport
         class="products-viewport"
         [itemSize]="productItemSize()"
-        (scrolledIndexChange)="loadMoreOnScroll($event, products.length)"
+        (scrolledIndexChange)="catalog.loadMoreOnScroll($event, products.length)"
         role="list"
         aria-label="Product results"
         tabindex="0"
@@ -65,11 +65,14 @@
           class="product-list-item"
           *cdkVirtualFor="let product of products; trackBy: trackProductById; let index = index"
           [style.--product-item-size]="productItemSize() + 'px'"
-          [attr.data-product-index]="index"
-          role="listitem"
-          [attr.aria-posinset]="index + 1"
-          [attr.aria-setsize]="resultCount"
+          [attr.data-product-index]="product ? index : null"
+          [attr.data-placeholder-index]="product ? null : index"
+          [attr.role]="product ? 'listitem' : null"
+          [attr.aria-hidden]="product ? null : 'true'"
+          [attr.aria-posinset]="product ? index + 1 : null"
+          [attr.aria-setsize]="product ? total : null"
         >
+          @if (product) {
           <div class="product-card" (keydown)="onProductKeydown($event, index)">
             <div class="product-image-wrapper">
               <picture>
@@ -128,25 +131,28 @@
               </button>
             </div>
           </div>
+          } @else {
+            <div class="product-card"></div>
+          }
         </div>
       </cdk-virtual-scroll-viewport>
     }
-    @if (error(); as error) {
+    @if (catalog.error(); as error) {
       <p role="alert">{{ error }}</p>
-      <button type="button" class="catalog-more" (click)="retry()">Retry</button>
-    } @else if (!loading() && products.length === 0) {
+      <button type="button" class="catalog-more" (click)="catalog.retry()">Retry</button>
+    } @else if (!catalog.loading() && products.length === 0) {
       <div class="empty-state">
         <div class="empty-icon">🔍</div>
         <h3>No products found</h3>
-        @if (isFiltering()) {
+        @if (catalog.isFiltering()) {
           <button type="button" class="catalog-more" (click)="clearFilters(); searchField.focus()">
             Clear filters
           </button>
         }
       </div>
     }
-    @if (!isFiltering() && products.length > 0 && products.length < resultCount && !error()) {
-      <button type="button" class="catalog-more" [disabled]="loading()" (click)="productService.loadFullCatalog()">
+    @if (catalog.catalogMode === "full" && !catalog.isFiltering() && products.length > 0 && products.length < total && !catalog.error()) {
+      <button type="button" class="catalog-more" [disabled]="catalog.loading()" (click)="catalog.loadFullCatalog()">
         Load remaining products
       </button>
     }

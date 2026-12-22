@@ -40,7 +40,13 @@ Both modes use identical API URLs, data, browser throttling and readiness
 checks. The fixture mode serves precomputed JSON. The API executes SQL and
 serializes and compresses its responses on request.
 
-Products now defaults to server-side search with a 150 ms text debounce and immediate category filtering.
+Products defaults to server-side pagination (50 records per page), virtual
+scrolling, a 150 ms text debounce and immediate category filtering.
+Open the [full-result comparison](http://localhost:4200/products?catalog-mode=full)
+to use the previous unpaged behavior. Run
+`pnpm measure --label product-pagination --pagination --compression br`
+for the paired throttled pagination benchmark.
+`ProductsFacade` coordinates query state, caching and the catalog services.
 Open [client-side search](http://localhost:4200/products?search-mode=client)
 to compare the original in-memory behavior. Run
 `pnpm measure --label product-search --search --compression br`

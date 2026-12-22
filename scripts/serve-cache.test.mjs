@@ -327,3 +327,43 @@ test('product SQL search returns the exact client-side matches, with literal que
     }
   }
 });
+
+
+test('product pages preserve total count, filter ordering, boundaries and cache validation', async () => {
+  const products = JSON.parse(await readFile(join(buildDirectory, 'browser', 'fixtures', 'products.json')));
+  const cases = [
+    { query: '', category: 'all', page: 1 },
+    { query: '', category: 'all', page: 62 },
+    { query: '', category: 'all', page: 100 },
+    { query: '', category: 'Books', page: 20 },
+    { query: '1', category: 'Books', page: 2 },
+    { query: '499', category: 'all', page: 1 },
+    { query: 'not-found', category: 'all', page: 1 },
+  ];
+  for (const dataSource of ['api', 'fixtures']) {
+    const { server, url } = await serve(0, { dataSource });
+    try {
+      for (const { query, category, page } of cases) {
+        const matches = products.filter(product =>
+          (category === 'all' || product.category === category) &&
+          [product.name, product.category, product.description].some(value => value.toLowerCase().includes(query)));
+        const endpoint = url + '/api/v1/products/pages?' + new URLSearchParams({ q: query, category, page: String(page) });
+        const response = await wireRequest(endpoint, { 'Accept-Encoding': 'identity' });
+        assert.equal(response.status, 200);
+        assert.deepEqual(JSON.parse(response.body), {
+          total: matches.length, page, pageSize: 50, products: matches.slice((page - 1) * 50, page * 50),
+        });
+        const cached = await wireRequest(endpoint, { 'Accept-Encoding': 'identity', 'If-None-Match': response.headers.etag });
+        assert.equal(cached.status, 304);
+      }
+      for (const params of ['page=0', 'page=-1', 'page=1.5', 'page=1&page=2', 'page=99999999999999999', 'limit=5000']) {
+        assert.equal((await wireRequest(url + '/api/v1/products/pages?' + params)).status, 400);
+      }
+      for (const params of ['page=101','category=Books&page=21','q=not-found&page=2']) {
+        assert.equal((await wireRequest(url + '/api/v1/products/pages?' + params)).status, 404);
+      }
+    } finally {
+      await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+    }
+  }
+});
