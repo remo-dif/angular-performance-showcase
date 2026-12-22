@@ -1,0 +1,5311 @@
+{
+  "environment": {
+    "gitSha": "74fcd05a073ce4988a55ea8fe237e82db490bb2d",
+    "date": "2026-12-22T09:20:41.371Z",
+    "node": "v24.20.0",
+    "chrome": "151.0.7922.34",
+    "os": "win32 10.0.26300 x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "cpuCount": 20,
+    "availableParallelism": 20,
+    "interactionCpuThrottlingRate": 4,
+    "productSearchBenchmark": true,
+    "productSearchDebounceBenchmark": true,
+    "searchDebounceMs": 150,
+    "httpCompression": "br",
+    "dataSource": "api",
+    "apiBrotliQuality": 6,
+    "buildMs": 12969.7784,
+    "brotliQuality": 11,
+    "brotliPreparationMs": 7943.0799,
+    "brotliOriginalBytes": 4194295,
+    "brotliEncodedBytes": 469290,
+    "serverPreparationMs": 195.91040000000066,
+    "brotliBuildHits": 415,
+    "brotliRuntimeFallbacks": 0
+  },
+  "scenario": {
+    "name": "category",
+    "query": "",
+    "category": "Books",
+    "typing": false
+  },
+  "expected": {
+    "count": 1000,
+    "first": "Product 5"
+  },
+  "networkConditions": {
+    "urlPattern": "",
+    "latency": 150,
+    "downloadThroughput": 204800,
+    "uploadThroughput": 84375
+  },
+  "repetitionsPerScenario": 15,
+  "repetitions": [
+    {
+      "run": 1,
+      "order": [
+        "immediate",
+        "debounced"
+      ],
+      "immediate": {
+        "cold": {
+          "actionId": "category/1/immediate/cold",
+          "startMs": 1681.199999988079,
+          "readyMs": 1938.699999988079,
+          "durationMs": 257.5,
+          "lastInputToReadyMs": 257.5,
+          "inputTimes": [
+            1681.199999988079
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1687.2999999821186,
+              "duration": 218.80000001192093,
+              "navigationId": 5512,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1687.2999999821186,
+              "domainLookupStart": 1687.2999999821186,
+              "domainLookupEnd": 1687.2999999821186,
+              "connectStart": 1687.2999999821186,
+              "secureConnectionStart": 0,
+              "connectEnd": 1687.2999999821186,
+              "requestStart": 1687.699999988079,
+              "responseStart": 1695.0999999940395,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1695.0999999940395,
+              "responseEnd": 1906.0999999940395,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 6.87,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 3.25,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.61,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=6.87, sql;dur=3.25, encode;dur=3.61",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/1/immediate/warm",
+          "startMs": 2131.199999988079,
+          "readyMs": 2345.7999999821186,
+          "durationMs": 214.59999999403954,
+          "lastInputToReadyMs": 214.59999999403954,
+          "inputTimes": [
+            2131.199999988079
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2135.5999999940395,
+              "duration": 181.80000001192093,
+              "navigationId": 5512,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2135.5999999940395,
+              "domainLookupStart": 2135.5999999940395,
+              "domainLookupEnd": 2135.5999999940395,
+              "connectStart": 2135.5999999940395,
+              "secureConnectionStart": 0,
+              "connectEnd": 2135.5999999940395,
+              "requestStart": 2136.199999988079,
+              "responseStart": 2144.199999988079,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2144.199999988079,
+              "responseEnd": 2317.4000000059605,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 7.56,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 3.32,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.24,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=7.56, sql;dur=3.32, encode;dur=4.24",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      },
+      "debounced": {
+        "cold": {
+          "actionId": "category/1/debounced/cold",
+          "startMs": 1719,
+          "readyMs": 1984.5,
+          "durationMs": 265.5,
+          "lastInputToReadyMs": 265.5,
+          "inputTimes": [
+            1719
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1726.9000000059605,
+              "duration": 224.7000000178814,
+              "navigationId": 3485,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1726.9000000059605,
+              "domainLookupStart": 1726.9000000059605,
+              "domainLookupEnd": 1726.9000000059605,
+              "connectStart": 1726.9000000059605,
+              "secureConnectionStart": 0,
+              "connectEnd": 1726.9000000059605,
+              "requestStart": 1727.4000000059605,
+              "responseStart": 1735.4000000059605,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1735.4000000059605,
+              "responseEnd": 1951.6000000238419,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 7.55,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 3.86,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.69,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=7.55, sql;dur=3.86, encode;dur=3.69",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/1/debounced/warm",
+          "startMs": 2226.600000023842,
+          "readyMs": 2441.2000000178814,
+          "durationMs": 214.59999999403954,
+          "lastInputToReadyMs": 214.59999999403954,
+          "inputTimes": [
+            2226.600000023842
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2230.100000023842,
+              "duration": 179.89999997615814,
+              "navigationId": 3485,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2230.100000023842,
+              "domainLookupStart": 2230.100000023842,
+              "domainLookupEnd": 2230.100000023842,
+              "connectStart": 2230.100000023842,
+              "secureConnectionStart": 0,
+              "connectEnd": 2230.100000023842,
+              "requestStart": 2230.800000011921,
+              "responseStart": 2240.7000000178814,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2240.7000000178814,
+              "responseEnd": 2410,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 9.35,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 4.91,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.44,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=9.35, sql;dur=4.91, encode;dur=4.44",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 2,
+      "order": [
+        "debounced",
+        "immediate"
+      ],
+      "debounced": {
+        "cold": {
+          "actionId": "category/2/debounced/cold",
+          "startMs": 1646.2999999821186,
+          "readyMs": 1905.0999999940395,
+          "durationMs": 258.80000001192093,
+          "lastInputToReadyMs": 258.80000001192093,
+          "inputTimes": [
+            1646.2999999821186
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1653.5,
+              "duration": 219.2999999821186,
+              "navigationId": 6487,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1653.5,
+              "domainLookupStart": 1653.5,
+              "domainLookupEnd": 1653.5,
+              "connectStart": 1653.5,
+              "secureConnectionStart": 0,
+              "connectEnd": 1653.5,
+              "requestStart": 1653.7999999821186,
+              "responseStart": 1660.199999988079,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1660.199999988079,
+              "responseEnd": 1872.7999999821186,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 6.08,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.23,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.84,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=6.08, sql;dur=2.23, encode;dur=3.84",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/2/debounced/warm",
+          "startMs": 2125.0999999940395,
+          "readyMs": 2339.699999988079,
+          "durationMs": 214.59999999403954,
+          "lastInputToReadyMs": 214.59999999403954,
+          "inputTimes": [
+            2125.0999999940395
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2129.4000000059605,
+              "duration": 183.09999999403954,
+              "navigationId": 6487,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2129.4000000059605,
+              "domainLookupStart": 2129.4000000059605,
+              "domainLookupEnd": 2129.4000000059605,
+              "connectStart": 2129.4000000059605,
+              "secureConnectionStart": 0,
+              "connectEnd": 2129.4000000059605,
+              "requestStart": 2129.9000000059605,
+              "responseStart": 2135.9000000059605,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2135.9000000059605,
+              "responseEnd": 2312.5,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 5.62,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.21,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.41,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=5.62, sql;dur=2.21, encode;dur=3.41",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      },
+      "immediate": {
+        "cold": {
+          "actionId": "category/2/immediate/cold",
+          "startMs": 1664,
+          "readyMs": 1929.699999988079,
+          "durationMs": 265.69999998807907,
+          "lastInputToReadyMs": 265.69999998807907,
+          "inputTimes": [
+            1664
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1672.199999988079,
+              "duration": 228.80000001192093,
+              "navigationId": 987,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1672.199999988079,
+              "domainLookupStart": 1672.199999988079,
+              "domainLookupEnd": 1672.199999988079,
+              "connectStart": 1672.199999988079,
+              "secureConnectionStart": 0,
+              "connectEnd": 1672.199999988079,
+              "requestStart": 1672.5999999940395,
+              "responseStart": 1681.5999999940395,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1681.5999999940395,
+              "responseEnd": 1901,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 8.46,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 4.23,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.22,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=8.46, sql;dur=4.23, encode;dur=4.22",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/2/immediate/warm",
+          "startMs": 2163.699999988079,
+          "readyMs": 2381.4000000059605,
+          "durationMs": 217.7000000178814,
+          "lastInputToReadyMs": 217.7000000178814,
+          "inputTimes": [
+            2163.699999988079
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2168,
+              "duration": 174.80000001192093,
+              "navigationId": 987,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2168,
+              "domainLookupStart": 2168,
+              "domainLookupEnd": 2168,
+              "connectStart": 2168,
+              "secureConnectionStart": 0,
+              "connectEnd": 2168,
+              "requestStart": 2168.300000011921,
+              "responseStart": 2175.800000011921,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2175.800000011921,
+              "responseEnd": 2342.800000011921,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 6.94,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.94,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.99,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=6.94, sql;dur=2.94, encode;dur=3.99",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 3,
+      "order": [
+        "immediate",
+        "debounced"
+      ],
+      "immediate": {
+        "cold": {
+          "actionId": "category/3/immediate/cold",
+          "startMs": 1679.7000000178814,
+          "readyMs": 1945.9000000059605,
+          "durationMs": 266.19999998807907,
+          "lastInputToReadyMs": 266.19999998807907,
+          "inputTimes": [
+            1679.7000000178814
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1685.9000000059605,
+              "duration": 228.7000000178814,
+              "navigationId": 6531,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1685.9000000059605,
+              "domainLookupStart": 1685.9000000059605,
+              "domainLookupEnd": 1685.9000000059605,
+              "connectStart": 1685.9000000059605,
+              "secureConnectionStart": 0,
+              "connectEnd": 1685.9000000059605,
+              "requestStart": 1686.4000000059605,
+              "responseStart": 1695.1000000238419,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1695.1000000238419,
+              "responseEnd": 1914.6000000238419,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 8.2,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.33,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 5.86,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=8.20, sql;dur=2.33, encode;dur=5.86",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/3/immediate/warm",
+          "startMs": 2177.600000023842,
+          "readyMs": 2383.2000000178814,
+          "durationMs": 205.59999999403954,
+          "lastInputToReadyMs": 205.59999999403954,
+          "inputTimes": [
+            2177.600000023842
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2182.100000023842,
+              "duration": 175.89999997615814,
+              "navigationId": 6531,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2182.100000023842,
+              "domainLookupStart": 2182.100000023842,
+              "domainLookupEnd": 2182.100000023842,
+              "connectStart": 2182.100000023842,
+              "secureConnectionStart": 0,
+              "connectEnd": 2182.100000023842,
+              "requestStart": 2182.5,
+              "responseStart": 2190,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2190,
+              "responseEnd": 2358,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 6.89,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.31,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.57,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=6.89, sql;dur=2.31, encode;dur=4.57",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      },
+      "debounced": {
+        "cold": {
+          "actionId": "category/3/debounced/cold",
+          "startMs": 1663,
+          "readyMs": 1922.9000000059605,
+          "durationMs": 259.90000000596046,
+          "lastInputToReadyMs": 259.90000000596046,
+          "inputTimes": [
+            1663
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1670.800000011921,
+              "duration": 220.09999999403954,
+              "navigationId": 9141,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1670.800000011921,
+              "domainLookupStart": 1670.800000011921,
+              "domainLookupEnd": 1670.800000011921,
+              "connectStart": 1670.800000011921,
+              "secureConnectionStart": 0,
+              "connectEnd": 1670.800000011921,
+              "requestStart": 1671.300000011921,
+              "responseStart": 1678.699999988079,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1678.699999988079,
+              "responseEnd": 1890.9000000059605,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 7.15,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 3.12,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.02,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=7.15, sql;dur=3.12, encode;dur=4.02",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/3/debounced/warm",
+          "startMs": 2151.5,
+          "readyMs": 2364.300000011921,
+          "durationMs": 212.80000001192093,
+          "lastInputToReadyMs": 212.80000001192093,
+          "inputTimes": [
+            2151.5
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2155.5,
+              "duration": 179.19999998807907,
+              "navigationId": 9141,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2155.5,
+              "domainLookupStart": 2155.5,
+              "domainLookupEnd": 2155.5,
+              "connectStart": 2155.5,
+              "secureConnectionStart": 0,
+              "connectEnd": 2155.5,
+              "requestStart": 2155.9000000059605,
+              "responseStart": 2163.800000011921,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2163.800000011921,
+              "responseEnd": 2334.699999988079,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 7.38,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 3.01,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.35,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=7.38, sql;dur=3.01, encode;dur=4.35",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 4,
+      "order": [
+        "debounced",
+        "immediate"
+      ],
+      "debounced": {
+        "cold": {
+          "actionId": "category/4/debounced/cold",
+          "startMs": 1669.2999999821186,
+          "readyMs": 1931.2999999821186,
+          "durationMs": 262,
+          "lastInputToReadyMs": 262,
+          "inputTimes": [
+            1669.2999999821186
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1677.4000000059605,
+              "duration": 220.09999999403954,
+              "navigationId": 4769,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1677.4000000059605,
+              "domainLookupStart": 1677.4000000059605,
+              "domainLookupEnd": 1677.4000000059605,
+              "connectStart": 1677.4000000059605,
+              "secureConnectionStart": 0,
+              "connectEnd": 1677.4000000059605,
+              "requestStart": 1677.9000000059605,
+              "responseStart": 1684.199999988079,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1684.199999988079,
+              "responseEnd": 1897.5,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 5.84,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.26,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.57,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=5.84, sql;dur=2.26, encode;dur=3.57",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/4/debounced/warm",
+          "startMs": 2147.0999999940395,
+          "readyMs": 2356.5999999940395,
+          "durationMs": 209.5,
+          "lastInputToReadyMs": 209.5,
+          "inputTimes": [
+            2147.0999999940395
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2152.7999999821186,
+              "duration": 170,
+              "navigationId": 4769,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2152.7999999821186,
+              "domainLookupStart": 2152.7999999821186,
+              "domainLookupEnd": 2152.7999999821186,
+              "connectStart": 2152.7999999821186,
+              "secureConnectionStart": 0,
+              "connectEnd": 2152.7999999821186,
+              "requestStart": 2153.2999999821186,
+              "responseStart": 2160.699999988079,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2160.699999988079,
+              "responseEnd": 2322.7999999821186,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 7.08,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.81,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.27,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=7.08, sql;dur=2.81, encode;dur=4.27",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      },
+      "immediate": {
+        "cold": {
+          "actionId": "category/4/immediate/cold",
+          "startMs": 1645.199999988079,
+          "readyMs": 1905.5999999940395,
+          "durationMs": 260.40000000596046,
+          "lastInputToReadyMs": 260.40000000596046,
+          "inputTimes": [
+            1645.199999988079
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1652.0999999940395,
+              "duration": 219.90000000596046,
+              "navigationId": 8022,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1652.0999999940395,
+              "domainLookupStart": 1652.0999999940395,
+              "domainLookupEnd": 1652.0999999940395,
+              "connectStart": 1652.0999999940395,
+              "secureConnectionStart": 0,
+              "connectEnd": 1652.0999999940395,
+              "requestStart": 1652.5,
+              "responseStart": 1661,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1661,
+              "responseEnd": 1872,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 7.96,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 3.74,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.21,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=7.96, sql;dur=3.74, encode;dur=4.21",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/4/immediate/warm",
+          "startMs": 2122,
+          "readyMs": 2321.399999976158,
+          "durationMs": 199.39999997615814,
+          "lastInputToReadyMs": 199.39999997615814,
+          "inputTimes": [
+            2122
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2126.5,
+              "duration": 166.5,
+              "navigationId": 8022,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2126.5,
+              "domainLookupStart": 2126.5,
+              "domainLookupEnd": 2126.5,
+              "connectStart": 2126.5,
+              "secureConnectionStart": 0,
+              "connectEnd": 2126.5,
+              "requestStart": 2126.899999976158,
+              "responseStart": 2135.399999976158,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2135.399999976158,
+              "responseEnd": 2293,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 7.99,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 4.32,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.66,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=7.99, sql;dur=4.32, encode;dur=3.66",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 5,
+      "order": [
+        "immediate",
+        "debounced"
+      ],
+      "immediate": {
+        "cold": {
+          "actionId": "category/5/immediate/cold",
+          "startMs": 1695.2000000178814,
+          "readyMs": 1956.5,
+          "durationMs": 261.2999999821186,
+          "lastInputToReadyMs": 261.2999999821186,
+          "inputTimes": [
+            1695.2000000178814
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1702.300000011921,
+              "duration": 224.2999999821186,
+              "navigationId": 1604,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1702.300000011921,
+              "domainLookupStart": 1702.300000011921,
+              "domainLookupEnd": 1702.300000011921,
+              "connectStart": 1702.300000011921,
+              "secureConnectionStart": 0,
+              "connectEnd": 1702.300000011921,
+              "requestStart": 1702.800000011921,
+              "responseStart": 1712.300000011921,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1712.300000011921,
+              "responseEnd": 1926.5999999940395,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 8.89,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 4.48,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.4,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=8.89, sql;dur=4.48, encode;dur=4.40",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/5/immediate/warm",
+          "startMs": 2191.2000000178814,
+          "readyMs": 2392.5999999940395,
+          "durationMs": 201.39999997615814,
+          "lastInputToReadyMs": 201.39999997615814,
+          "inputTimes": [
+            2191.2000000178814
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2195.4000000059605,
+              "duration": 172.40000000596046,
+              "navigationId": 1604,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2195.4000000059605,
+              "domainLookupStart": 2195.4000000059605,
+              "domainLookupEnd": 2195.4000000059605,
+              "connectStart": 2195.4000000059605,
+              "secureConnectionStart": 0,
+              "connectEnd": 2195.4000000059605,
+              "requestStart": 2195.9000000059605,
+              "responseStart": 2203.4000000059605,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2203.4000000059605,
+              "responseEnd": 2367.800000011921,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 7.04,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.96,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.07,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=7.04, sql;dur=2.96, encode;dur=4.07",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      },
+      "debounced": {
+        "cold": {
+          "actionId": "category/5/debounced/cold",
+          "startMs": 1713.6000000238419,
+          "readyMs": 1972.800000011921,
+          "durationMs": 259.19999998807907,
+          "lastInputToReadyMs": 259.19999998807907,
+          "inputTimes": [
+            1713.6000000238419
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1721.5,
+              "duration": 217.80000001192093,
+              "navigationId": 1048,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1721.5,
+              "domainLookupStart": 1721.5,
+              "domainLookupEnd": 1721.5,
+              "connectStart": 1721.5,
+              "secureConnectionStart": 0,
+              "connectEnd": 1721.5,
+              "requestStart": 1721.9000000059605,
+              "responseStart": 1728.9000000059605,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1728.9000000059605,
+              "responseEnd": 1939.300000011921,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 6.59,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.8,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.79,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=6.59, sql;dur=2.80, encode;dur=3.79",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/5/debounced/warm",
+          "startMs": 2200.800000011921,
+          "readyMs": 2406.7000000178814,
+          "durationMs": 205.90000000596046,
+          "lastInputToReadyMs": 205.90000000596046,
+          "inputTimes": [
+            2200.800000011921
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2205.300000011921,
+              "duration": 175.80000001192093,
+              "navigationId": 1048,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2205.300000011921,
+              "domainLookupStart": 2205.300000011921,
+              "domainLookupEnd": 2205.300000011921,
+              "connectStart": 2205.300000011921,
+              "secureConnectionStart": 0,
+              "connectEnd": 2205.300000011921,
+              "requestStart": 2205.600000023842,
+              "responseStart": 2214.2000000178814,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2214.2000000178814,
+              "responseEnd": 2381.100000023842,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 8.19,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 3.77,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.41,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=8.19, sql;dur=3.77, encode;dur=4.41",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 6,
+      "order": [
+        "debounced",
+        "immediate"
+      ],
+      "debounced": {
+        "cold": {
+          "actionId": "category/6/debounced/cold",
+          "startMs": 1658.3999999761581,
+          "readyMs": 1925.2999999821186,
+          "durationMs": 266.90000000596046,
+          "lastInputToReadyMs": 266.90000000596046,
+          "inputTimes": [
+            1658.3999999761581
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1664.7999999821186,
+              "duration": 222.7000000178814,
+              "navigationId": 8720,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1664.7999999821186,
+              "domainLookupStart": 1664.7999999821186,
+              "domainLookupEnd": 1664.7999999821186,
+              "connectStart": 1664.7999999821186,
+              "secureConnectionStart": 0,
+              "connectEnd": 1664.7999999821186,
+              "requestStart": 1665.3999999761581,
+              "responseStart": 1671.699999988079,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1671.699999988079,
+              "responseEnd": 1887.5,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 5.81,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.27,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.54,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=5.81, sql;dur=2.27, encode;dur=3.54",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/6/debounced/warm",
+          "startMs": 2153.399999976158,
+          "readyMs": 2360,
+          "durationMs": 206.60000002384186,
+          "lastInputToReadyMs": 206.60000002384186,
+          "inputTimes": [
+            2153.399999976158
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2157.399999976158,
+              "duration": 173.30000001192093,
+              "navigationId": 8720,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2157.399999976158,
+              "domainLookupStart": 2157.399999976158,
+              "domainLookupEnd": 2157.399999976158,
+              "connectStart": 2157.399999976158,
+              "secureConnectionStart": 0,
+              "connectEnd": 2157.399999976158,
+              "requestStart": 2157.7999999821186,
+              "responseStart": 2164.699999988079,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2164.699999988079,
+              "responseEnd": 2330.699999988079,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 6.44,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.34,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.09,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=6.44, sql;dur=2.34, encode;dur=4.09",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      },
+      "immediate": {
+        "cold": {
+          "actionId": "category/6/immediate/cold",
+          "startMs": 1676.2999999821186,
+          "readyMs": 1938.9000000059605,
+          "durationMs": 262.60000002384186,
+          "lastInputToReadyMs": 262.60000002384186,
+          "inputTimes": [
+            1676.2999999821186
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1684.199999988079,
+              "duration": 225.2000000178814,
+              "navigationId": 6441,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1684.199999988079,
+              "domainLookupStart": 1684.199999988079,
+              "domainLookupEnd": 1684.199999988079,
+              "connectStart": 1684.199999988079,
+              "secureConnectionStart": 0,
+              "connectEnd": 1684.199999988079,
+              "requestStart": 1684.5999999940395,
+              "responseStart": 1691.699999988079,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1691.699999988079,
+              "responseEnd": 1909.4000000059605,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 6.82,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 3.26,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.55,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=6.82, sql;dur=3.26, encode;dur=3.55",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/6/immediate/warm",
+          "startMs": 2166.699999988079,
+          "readyMs": 2374,
+          "durationMs": 207.30000001192093,
+          "lastInputToReadyMs": 207.30000001192093,
+          "inputTimes": [
+            2166.699999988079
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2171.0999999940395,
+              "duration": 176,
+              "navigationId": 6441,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2171.0999999940395,
+              "domainLookupStart": 2171.0999999940395,
+              "domainLookupEnd": 2171.0999999940395,
+              "connectStart": 2171.0999999940395,
+              "secureConnectionStart": 0,
+              "connectEnd": 2171.0999999940395,
+              "requestStart": 2171.5,
+              "responseStart": 2179.2999999821186,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2179.2999999821186,
+              "responseEnd": 2347.0999999940395,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 7.32,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 3.37,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.95,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=7.32, sql;dur=3.37, encode;dur=3.95",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 7,
+      "order": [
+        "immediate",
+        "debounced"
+      ],
+      "immediate": {
+        "cold": {
+          "actionId": "category/7/immediate/cold",
+          "startMs": 1701.6000000238419,
+          "readyMs": 1961.9000000059605,
+          "durationMs": 260.2999999821186,
+          "lastInputToReadyMs": 260.2999999821186,
+          "inputTimes": [
+            1701.6000000238419
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1708.5,
+              "duration": 221,
+              "navigationId": 461,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1708.5,
+              "domainLookupStart": 1708.5,
+              "domainLookupEnd": 1708.5,
+              "connectStart": 1708.5,
+              "secureConnectionStart": 0,
+              "connectEnd": 1708.5,
+              "requestStart": 1708.9000000059605,
+              "responseStart": 1716.2000000178814,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1716.2000000178814,
+              "responseEnd": 1929.5,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 6.71,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.36,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.35,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=6.71, sql;dur=2.36, encode;dur=4.35",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/7/immediate/warm",
+          "startMs": 2129.9000000059605,
+          "readyMs": 2337.300000011921,
+          "durationMs": 207.40000000596046,
+          "lastInputToReadyMs": 207.40000000596046,
+          "inputTimes": [
+            2129.9000000059605
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2133.9000000059605,
+              "duration": 173.5,
+              "navigationId": 461,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2133.9000000059605,
+              "domainLookupStart": 2133.9000000059605,
+              "domainLookupEnd": 2133.9000000059605,
+              "connectStart": 2133.9000000059605,
+              "secureConnectionStart": 0,
+              "connectEnd": 2133.9000000059605,
+              "requestStart": 2134.300000011921,
+              "responseStart": 2143,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2143,
+              "responseEnd": 2307.4000000059605,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 8.19,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 4.54,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.64,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=8.19, sql;dur=4.54, encode;dur=3.64",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      },
+      "debounced": {
+        "cold": {
+          "actionId": "category/7/debounced/cold",
+          "startMs": 1691.7000000178814,
+          "readyMs": 1960.800000011921,
+          "durationMs": 269.09999999403954,
+          "lastInputToReadyMs": 269.09999999403954,
+          "inputTimes": [
+            1691.7000000178814
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1698.7000000178814,
+              "duration": 228.7999999821186,
+              "navigationId": 7029,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1698.7000000178814,
+              "domainLookupStart": 1698.7000000178814,
+              "domainLookupEnd": 1698.7000000178814,
+              "connectStart": 1698.7000000178814,
+              "secureConnectionStart": 0,
+              "connectEnd": 1698.7000000178814,
+              "requestStart": 1699.1000000238419,
+              "responseStart": 1706.6000000238419,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1706.6000000238419,
+              "responseEnd": 1927.5,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 7.07,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 3.41,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.65,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=7.07, sql;dur=3.41, encode;dur=3.65",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/7/debounced/warm",
+          "startMs": 2131.100000023842,
+          "readyMs": 2334.800000011921,
+          "durationMs": 203.69999998807907,
+          "lastInputToReadyMs": 203.69999998807907,
+          "inputTimes": [
+            2131.100000023842
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2135.5,
+              "duration": 169.30000001192093,
+              "navigationId": 7029,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2135.5,
+              "domainLookupStart": 2135.5,
+              "domainLookupEnd": 2135.5,
+              "connectStart": 2135.5,
+              "secureConnectionStart": 0,
+              "connectEnd": 2135.5,
+              "requestStart": 2136,
+              "responseStart": 2144,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2144,
+              "responseEnd": 2304.800000011921,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 7.35,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 3.51,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.84,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=7.35, sql;dur=3.51, encode;dur=3.84",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 8,
+      "order": [
+        "debounced",
+        "immediate"
+      ],
+      "debounced": {
+        "cold": {
+          "actionId": "category/8/debounced/cold",
+          "startMs": 1692.5,
+          "readyMs": 1962.800000011921,
+          "durationMs": 270.30000001192093,
+          "lastInputToReadyMs": 270.30000001192093,
+          "inputTimes": [
+            1692.5
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1699.4000000059605,
+              "duration": 220.30000001192093,
+              "navigationId": 9575,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1699.4000000059605,
+              "domainLookupStart": 1699.4000000059605,
+              "domainLookupEnd": 1699.4000000059605,
+              "connectStart": 1699.4000000059605,
+              "secureConnectionStart": 0,
+              "connectEnd": 1699.4000000059605,
+              "requestStart": 1699.800000011921,
+              "responseStart": 1706.7000000178814,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1706.7000000178814,
+              "responseEnd": 1919.7000000178814,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 6.53,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.25,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.27,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=6.53, sql;dur=2.25, encode;dur=4.27",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/8/debounced/warm",
+          "startMs": 2206.4000000059605,
+          "readyMs": 2422.9000000059605,
+          "durationMs": 216.5,
+          "lastInputToReadyMs": 216.5,
+          "inputTimes": [
+            2206.4000000059605
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2210.800000011921,
+              "duration": 180.09999999403954,
+              "navigationId": 9575,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2210.800000011921,
+              "domainLookupStart": 2210.800000011921,
+              "domainLookupEnd": 2210.800000011921,
+              "connectStart": 2210.800000011921,
+              "secureConnectionStart": 0,
+              "connectEnd": 2210.800000011921,
+              "requestStart": 2211.300000011921,
+              "responseStart": 2218.300000011921,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2218.300000011921,
+              "responseEnd": 2390.9000000059605,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 6.66,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.79,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.86,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=6.66, sql;dur=2.79, encode;dur=3.86",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      },
+      "immediate": {
+        "cold": {
+          "actionId": "category/8/immediate/cold",
+          "startMs": 1668,
+          "readyMs": 1929.2999999821186,
+          "durationMs": 261.2999999821186,
+          "lastInputToReadyMs": 261.2999999821186,
+          "inputTimes": [
+            1668
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1675.699999988079,
+              "duration": 221.59999999403954,
+              "navigationId": 9873,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1675.699999988079,
+              "domainLookupStart": 1675.699999988079,
+              "domainLookupEnd": 1675.699999988079,
+              "connectStart": 1675.699999988079,
+              "secureConnectionStart": 0,
+              "connectEnd": 1675.699999988079,
+              "requestStart": 1676.199999988079,
+              "responseStart": 1682.8999999761581,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1682.8999999761581,
+              "responseEnd": 1897.2999999821186,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 6.24,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.8,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.44,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=6.24, sql;dur=2.80, encode;dur=3.44",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/8/immediate/warm",
+          "startMs": 2152.7999999821186,
+          "readyMs": 2360.399999976158,
+          "durationMs": 207.59999999403954,
+          "lastInputToReadyMs": 207.59999999403954,
+          "inputTimes": [
+            2152.7999999821186
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2157.5999999940395,
+              "duration": 175.59999999403954,
+              "navigationId": 9873,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2157.5999999940395,
+              "domainLookupStart": 2157.5999999940395,
+              "domainLookupEnd": 2157.5999999940395,
+              "connectStart": 2157.5999999940395,
+              "secureConnectionStart": 0,
+              "connectEnd": 2157.5999999940395,
+              "requestStart": 2158,
+              "responseStart": 2165,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2165,
+              "responseEnd": 2333.199999988079,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 6.55,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.99,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.56,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=6.55, sql;dur=2.99, encode;dur=3.56",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 9,
+      "order": [
+        "immediate",
+        "debounced"
+      ],
+      "immediate": {
+        "cold": {
+          "actionId": "category/9/immediate/cold",
+          "startMs": 1644.699999988079,
+          "readyMs": 1900.2999999821186,
+          "durationMs": 255.59999999403954,
+          "lastInputToReadyMs": 255.59999999403954,
+          "inputTimes": [
+            1644.699999988079
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1651.199999988079,
+              "duration": 216.30000001192093,
+              "navigationId": 1908,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1651.199999988079,
+              "domainLookupStart": 1651.199999988079,
+              "domainLookupEnd": 1651.199999988079,
+              "connectStart": 1651.199999988079,
+              "secureConnectionStart": 0,
+              "connectEnd": 1651.199999988079,
+              "requestStart": 1651.5,
+              "responseStart": 1659.9000000059605,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1659.9000000059605,
+              "responseEnd": 1867.5,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 7.74,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 3.43,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.3,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=7.74, sql;dur=3.43, encode;dur=4.30",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/9/immediate/warm",
+          "startMs": 2111.699999988079,
+          "readyMs": 2318.699999988079,
+          "durationMs": 207,
+          "lastInputToReadyMs": 207,
+          "inputTimes": [
+            2111.699999988079
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2116.0999999940395,
+              "duration": 176,
+              "navigationId": 1908,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2116.0999999940395,
+              "domainLookupStart": 2116.0999999940395,
+              "domainLookupEnd": 2116.0999999940395,
+              "connectStart": 2116.0999999940395,
+              "secureConnectionStart": 0,
+              "connectEnd": 2116.0999999940395,
+              "requestStart": 2116.4000000059605,
+              "responseStart": 2123.5999999940395,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2123.5999999940395,
+              "responseEnd": 2292.0999999940395,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 6.68,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.65,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.03,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=6.68, sql;dur=2.65, encode;dur=4.03",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      },
+      "debounced": {
+        "cold": {
+          "actionId": "category/9/debounced/cold",
+          "startMs": 1657.199999988079,
+          "readyMs": 1930.199999988079,
+          "durationMs": 273,
+          "lastInputToReadyMs": 273,
+          "inputTimes": [
+            1657.199999988079
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1664.2999999821186,
+              "duration": 225.40000000596046,
+              "navigationId": 6763,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1664.2999999821186,
+              "domainLookupStart": 1664.2999999821186,
+              "domainLookupEnd": 1664.2999999821186,
+              "connectStart": 1664.2999999821186,
+              "secureConnectionStart": 0,
+              "connectEnd": 1664.2999999821186,
+              "requestStart": 1664.7999999821186,
+              "responseStart": 1673,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1673,
+              "responseEnd": 1889.699999988079,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 7.71,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 3.3,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.4,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=7.71, sql;dur=3.30, encode;dur=4.40",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/9/debounced/warm",
+          "startMs": 2167.5,
+          "readyMs": 2374.2999999821186,
+          "durationMs": 206.7999999821186,
+          "lastInputToReadyMs": 206.7999999821186,
+          "inputTimes": [
+            2167.5
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2171.699999988079,
+              "duration": 175.80000001192093,
+              "navigationId": 6763,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2171.699999988079,
+              "domainLookupStart": 2171.699999988079,
+              "domainLookupEnd": 2171.699999988079,
+              "connectStart": 2171.699999988079,
+              "secureConnectionStart": 0,
+              "connectEnd": 2171.699999988079,
+              "requestStart": 2172.199999988079,
+              "responseStart": 2179.9000000059605,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2179.9000000059605,
+              "responseEnd": 2347.5,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 7.24,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.45,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.77,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=7.24, sql;dur=2.45, encode;dur=4.77",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 10,
+      "order": [
+        "debounced",
+        "immediate"
+      ],
+      "debounced": {
+        "cold": {
+          "actionId": "category/10/debounced/cold",
+          "startMs": 1643.4000000059605,
+          "readyMs": 1898.5999999940395,
+          "durationMs": 255.19999998807907,
+          "lastInputToReadyMs": 255.19999998807907,
+          "inputTimes": [
+            1643.4000000059605
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1653.199999988079,
+              "duration": 217.09999999403954,
+              "navigationId": 141,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1653.199999988079,
+              "domainLookupStart": 1653.199999988079,
+              "domainLookupEnd": 1653.199999988079,
+              "connectStart": 1653.199999988079,
+              "secureConnectionStart": 0,
+              "connectEnd": 1653.199999988079,
+              "requestStart": 1653.5,
+              "responseStart": 1661.5,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1661.5,
+              "responseEnd": 1870.2999999821186,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 7.62,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.86,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.75,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=7.62, sql;dur=2.86, encode;dur=4.75",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/10/debounced/warm",
+          "startMs": 2082.7999999821186,
+          "readyMs": 2292,
+          "durationMs": 209.2000000178814,
+          "lastInputToReadyMs": 209.2000000178814,
+          "inputTimes": [
+            2082.7999999821186
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2087.2999999821186,
+              "duration": 173.5,
+              "navigationId": 141,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2087.2999999821186,
+              "domainLookupStart": 2087.2999999821186,
+              "domainLookupEnd": 2087.2999999821186,
+              "connectStart": 2087.2999999821186,
+              "secureConnectionStart": 0,
+              "connectEnd": 2087.2999999821186,
+              "requestStart": 2087.7999999821186,
+              "responseStart": 2094.4000000059605,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2094.4000000059605,
+              "responseEnd": 2260.7999999821186,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 6.21,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.38,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.82,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=6.21, sql;dur=2.38, encode;dur=3.82",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      },
+      "immediate": {
+        "cold": {
+          "actionId": "category/10/immediate/cold",
+          "startMs": 1648.0999999940395,
+          "readyMs": 1911.300000011921,
+          "durationMs": 263.2000000178814,
+          "lastInputToReadyMs": 263.2000000178814,
+          "inputTimes": [
+            1648.0999999940395
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1653.800000011921,
+              "duration": 224.39999997615814,
+              "navigationId": 7595,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1653.800000011921,
+              "domainLookupStart": 1653.800000011921,
+              "domainLookupEnd": 1653.800000011921,
+              "connectStart": 1653.800000011921,
+              "secureConnectionStart": 0,
+              "connectEnd": 1653.800000011921,
+              "requestStart": 1654.300000011921,
+              "responseStart": 1661.5999999940395,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1661.5999999940395,
+              "responseEnd": 1878.199999988079,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 6.93,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.34,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.59,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=6.93, sql;dur=2.34, encode;dur=4.59",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/10/immediate/warm",
+          "startMs": 2129.0999999940395,
+          "readyMs": 2333.5999999940395,
+          "durationMs": 204.5,
+          "lastInputToReadyMs": 204.5,
+          "inputTimes": [
+            2129.0999999940395
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2134.199999988079,
+              "duration": 168.7000000178814,
+              "navigationId": 7595,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2134.199999988079,
+              "domainLookupStart": 2134.199999988079,
+              "domainLookupEnd": 2134.199999988079,
+              "connectStart": 2134.199999988079,
+              "secureConnectionStart": 0,
+              "connectEnd": 2134.199999988079,
+              "requestStart": 2134.699999988079,
+              "responseStart": 2141.699999988079,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2141.699999988079,
+              "responseEnd": 2302.9000000059605,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 6.63,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.31,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.31,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=6.63, sql;dur=2.31, encode;dur=4.31",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 11,
+      "order": [
+        "immediate",
+        "debounced"
+      ],
+      "immediate": {
+        "cold": {
+          "actionId": "category/11/immediate/cold",
+          "startMs": 1774.9000000059605,
+          "readyMs": 2043.5999999940395,
+          "durationMs": 268.69999998807907,
+          "lastInputToReadyMs": 268.69999998807907,
+          "inputTimes": [
+            1774.9000000059605
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1782.5999999940395,
+              "duration": 218,
+              "navigationId": 4234,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1782.5999999940395,
+              "domainLookupStart": 1782.5999999940395,
+              "domainLookupEnd": 1782.5999999940395,
+              "connectStart": 1782.5999999940395,
+              "secureConnectionStart": 0,
+              "connectEnd": 1782.5999999940395,
+              "requestStart": 1783.2000000178814,
+              "responseStart": 1791.4000000059605,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1791.4000000059605,
+              "responseEnd": 2000.5999999940395,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 7.84,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.75,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 5.08,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=7.84, sql;dur=2.75, encode;dur=5.08",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/11/immediate/warm",
+          "startMs": 2242.5999999940395,
+          "readyMs": 2456.7000000178814,
+          "durationMs": 214.10000002384186,
+          "lastInputToReadyMs": 214.10000002384186,
+          "inputTimes": [
+            2242.5999999940395
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2249.300000011921,
+              "duration": 174,
+              "navigationId": 4234,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2249.300000011921,
+              "domainLookupStart": 2249.300000011921,
+              "domainLookupEnd": 2249.300000011921,
+              "connectStart": 2249.300000011921,
+              "secureConnectionStart": 0,
+              "connectEnd": 2249.300000011921,
+              "requestStart": 2250.2000000178814,
+              "responseStart": 2262.0999999940395,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2262.0999999940395,
+              "responseEnd": 2423.300000011921,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 11.21,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 4.36,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 6.84,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=11.21, sql;dur=4.36, encode;dur=6.84",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      },
+      "debounced": {
+        "cold": {
+          "actionId": "category/11/debounced/cold",
+          "startMs": 1665.2999999821186,
+          "readyMs": 1926.7999999821186,
+          "durationMs": 261.5,
+          "lastInputToReadyMs": 261.5,
+          "inputTimes": [
+            1665.2999999821186
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1671.7999999821186,
+              "duration": 222.5,
+              "navigationId": 7790,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1671.7999999821186,
+              "domainLookupStart": 1671.7999999821186,
+              "domainLookupEnd": 1671.7999999821186,
+              "connectStart": 1671.7999999821186,
+              "secureConnectionStart": 0,
+              "connectEnd": 1671.7999999821186,
+              "requestStart": 1672.3999999761581,
+              "responseStart": 1682.7999999821186,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1682.7999999821186,
+              "responseEnd": 1894.2999999821186,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 9.93,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 5.42,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.49,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=9.93, sql;dur=5.42, encode;dur=4.49",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/11/debounced/warm",
+          "startMs": 2140.399999976158,
+          "readyMs": 2346.199999988079,
+          "durationMs": 205.80000001192093,
+          "lastInputToReadyMs": 205.80000001192093,
+          "inputTimes": [
+            2140.399999976158
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2144.199999988079,
+              "duration": 174.30000001192093,
+              "navigationId": 7790,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2144.199999988079,
+              "domainLookupStart": 2144.199999988079,
+              "domainLookupEnd": 2144.199999988079,
+              "connectStart": 2144.199999988079,
+              "secureConnectionStart": 0,
+              "connectEnd": 2144.199999988079,
+              "requestStart": 2144.5,
+              "responseStart": 2153,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2153,
+              "responseEnd": 2318.5,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 8.06,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 4.06,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.99,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=8.06, sql;dur=4.06, encode;dur=3.99",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 12,
+      "order": [
+        "debounced",
+        "immediate"
+      ],
+      "debounced": {
+        "cold": {
+          "actionId": "category/12/debounced/cold",
+          "startMs": 1817.4000000059605,
+          "readyMs": 2080.9000000059605,
+          "durationMs": 263.5,
+          "lastInputToReadyMs": 263.5,
+          "inputTimes": [
+            1817.4000000059605
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1823.7000000178814,
+              "duration": 220,
+              "navigationId": 9131,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1823.7000000178814,
+              "domainLookupStart": 1823.7000000178814,
+              "domainLookupEnd": 1823.7000000178814,
+              "connectStart": 1823.7000000178814,
+              "secureConnectionStart": 0,
+              "connectEnd": 1823.7000000178814,
+              "requestStart": 1824.5,
+              "responseStart": 1830.7000000178814,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1830.7000000178814,
+              "responseEnd": 2043.7000000178814,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 5.7,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.38,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.32,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=5.70, sql;dur=2.38, encode;dur=3.32",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/12/debounced/warm",
+          "startMs": 2334.300000011921,
+          "readyMs": 2551.5999999940395,
+          "durationMs": 217.2999999821186,
+          "lastInputToReadyMs": 217.2999999821186,
+          "inputTimes": [
+            2334.300000011921
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2338.800000011921,
+              "duration": 177.09999999403954,
+              "navigationId": 9131,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2338.800000011921,
+              "domainLookupStart": 2338.800000011921,
+              "domainLookupEnd": 2338.800000011921,
+              "connectStart": 2338.800000011921,
+              "secureConnectionStart": 0,
+              "connectEnd": 2338.800000011921,
+              "requestStart": 2339.300000011921,
+              "responseStart": 2346.5999999940395,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2346.5999999940395,
+              "responseEnd": 2515.9000000059605,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 6.84,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.2,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.63,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=6.84, sql;dur=2.20, encode;dur=4.63",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      },
+      "immediate": {
+        "cold": {
+          "actionId": "category/12/immediate/cold",
+          "startMs": 1668.699999988079,
+          "readyMs": 1935.3999999761581,
+          "durationMs": 266.69999998807907,
+          "lastInputToReadyMs": 266.69999998807907,
+          "inputTimes": [
+            1668.699999988079
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1678.5999999940395,
+              "duration": 225,
+              "navigationId": 4285,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1678.5999999940395,
+              "domainLookupStart": 1678.5999999940395,
+              "domainLookupEnd": 1678.5999999940395,
+              "connectStart": 1678.5999999940395,
+              "secureConnectionStart": 0,
+              "connectEnd": 1678.5999999940395,
+              "requestStart": 1679,
+              "responseStart": 1685.5,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1685.5,
+              "responseEnd": 1903.5999999940395,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 6.03,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.23,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.8,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=6.03, sql;dur=2.23, encode;dur=3.80",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/12/immediate/warm",
+          "startMs": 2143.199999988079,
+          "readyMs": 2353.199999988079,
+          "durationMs": 210,
+          "lastInputToReadyMs": 210,
+          "inputTimes": [
+            2143.199999988079
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2146.699999988079,
+              "duration": 178.80000001192093,
+              "navigationId": 4285,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2146.699999988079,
+              "domainLookupStart": 2146.699999988079,
+              "domainLookupEnd": 2146.699999988079,
+              "connectStart": 2146.699999988079,
+              "secureConnectionStart": 0,
+              "connectEnd": 2146.699999988079,
+              "requestStart": 2147.399999976158,
+              "responseStart": 2154.2999999821186,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2154.2999999821186,
+              "responseEnd": 2325.5,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 6.38,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.4,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.97,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=6.38, sql;dur=2.40, encode;dur=3.97",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 13,
+      "order": [
+        "immediate",
+        "debounced"
+      ],
+      "immediate": {
+        "cold": {
+          "actionId": "category/13/immediate/cold",
+          "startMs": 1639.7999999821186,
+          "readyMs": 1916.5,
+          "durationMs": 276.7000000178814,
+          "lastInputToReadyMs": 276.7000000178814,
+          "inputTimes": [
+            1639.7999999821186
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1648.8999999761581,
+              "duration": 224.7000000178814,
+              "navigationId": 7292,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1648.8999999761581,
+              "domainLookupStart": 1648.8999999761581,
+              "domainLookupEnd": 1648.8999999761581,
+              "connectStart": 1648.8999999761581,
+              "secureConnectionStart": 0,
+              "connectEnd": 1648.8999999761581,
+              "requestStart": 1649.5,
+              "responseStart": 1658.7999999821186,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1658.7999999821186,
+              "responseEnd": 1873.5999999940395,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 8.82,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 5.2,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.61,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=8.82, sql;dur=5.20, encode;dur=3.61",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/13/immediate/warm",
+          "startMs": 2154.199999988079,
+          "readyMs": 2361.899999976158,
+          "durationMs": 207.69999998807907,
+          "lastInputToReadyMs": 207.69999998807907,
+          "inputTimes": [
+            2154.199999988079
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2159.199999988079,
+              "duration": 170.30000001192093,
+              "navigationId": 7292,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2159.199999988079,
+              "domainLookupStart": 2159.199999988079,
+              "domainLookupEnd": 2159.199999988079,
+              "connectStart": 2159.199999988079,
+              "secureConnectionStart": 0,
+              "connectEnd": 2159.199999988079,
+              "requestStart": 2159.5999999940395,
+              "responseStart": 2167.2999999821186,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2167.2999999821186,
+              "responseEnd": 2329.5,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 7.34,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.61,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.73,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=7.34, sql;dur=2.61, encode;dur=4.73",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      },
+      "debounced": {
+        "cold": {
+          "actionId": "category/13/debounced/cold",
+          "startMs": 1679.4000000059605,
+          "readyMs": 1939.2000000178814,
+          "durationMs": 259.80000001192093,
+          "lastInputToReadyMs": 259.80000001192093,
+          "inputTimes": [
+            1679.4000000059605
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1686.300000011921,
+              "duration": 221.2999999821186,
+              "navigationId": 3402,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1686.300000011921,
+              "domainLookupStart": 1686.300000011921,
+              "domainLookupEnd": 1686.300000011921,
+              "connectStart": 1686.300000011921,
+              "secureConnectionStart": 0,
+              "connectEnd": 1686.300000011921,
+              "requestStart": 1686.7000000178814,
+              "responseStart": 1697.0999999940395,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1697.0999999940395,
+              "responseEnd": 1907.5999999940395,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 10,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 5.27,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.72,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=10.00, sql;dur=5.27, encode;dur=4.72",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/13/debounced/warm",
+          "startMs": 2136.9000000059605,
+          "readyMs": 2343.9000000059605,
+          "durationMs": 207,
+          "lastInputToReadyMs": 207,
+          "inputTimes": [
+            2136.9000000059605
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2141.4000000059605,
+              "duration": 176.90000000596046,
+              "navigationId": 3402,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2141.4000000059605,
+              "domainLookupStart": 2141.4000000059605,
+              "domainLookupEnd": 2141.4000000059605,
+              "connectStart": 2141.4000000059605,
+              "secureConnectionStart": 0,
+              "connectEnd": 2141.4000000059605,
+              "requestStart": 2141.800000011921,
+              "responseStart": 2149.5999999940395,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2149.5999999940395,
+              "responseEnd": 2318.300000011921,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 7.35,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 3.07,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.28,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=7.35, sql;dur=3.07, encode;dur=4.28",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 14,
+      "order": [
+        "debounced",
+        "immediate"
+      ],
+      "debounced": {
+        "cold": {
+          "actionId": "category/14/debounced/cold",
+          "startMs": 1699.699999988079,
+          "readyMs": 1959.5,
+          "durationMs": 259.80000001192093,
+          "lastInputToReadyMs": 259.80000001192093,
+          "inputTimes": [
+            1699.699999988079
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1706.5,
+              "duration": 220.90000000596046,
+              "navigationId": 1803,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1706.5,
+              "domainLookupStart": 1706.5,
+              "domainLookupEnd": 1706.5,
+              "connectStart": 1706.5,
+              "secureConnectionStart": 0,
+              "connectEnd": 1706.5,
+              "requestStart": 1707.0999999940395,
+              "responseStart": 1715.199999988079,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1715.199999988079,
+              "responseEnd": 1927.4000000059605,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 7.68,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.37,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 5.3,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=7.68, sql;dur=2.37, encode;dur=5.30",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/14/debounced/warm",
+          "startMs": 2199.5999999940395,
+          "readyMs": 2415.5,
+          "durationMs": 215.90000000596046,
+          "lastInputToReadyMs": 215.90000000596046,
+          "inputTimes": [
+            2199.5999999940395
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2203.4000000059605,
+              "duration": 181.59999999403954,
+              "navigationId": 1803,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2203.4000000059605,
+              "domainLookupStart": 2203.4000000059605,
+              "domainLookupEnd": 2203.4000000059605,
+              "connectStart": 2203.4000000059605,
+              "secureConnectionStart": 0,
+              "connectEnd": 2203.4000000059605,
+              "requestStart": 2203.800000011921,
+              "responseStart": 2211,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2211,
+              "responseEnd": 2385,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 6.68,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.19,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.48,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=6.68, sql;dur=2.19, encode;dur=4.48",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      },
+      "immediate": {
+        "cold": {
+          "actionId": "category/14/immediate/cold",
+          "startMs": 1680.9000000059605,
+          "readyMs": 1936.699999988079,
+          "durationMs": 255.7999999821186,
+          "lastInputToReadyMs": 255.7999999821186,
+          "inputTimes": [
+            1680.9000000059605
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1688.4000000059605,
+              "duration": 215.2999999821186,
+              "navigationId": 2924,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1688.4000000059605,
+              "domainLookupStart": 1688.4000000059605,
+              "domainLookupEnd": 1688.4000000059605,
+              "connectStart": 1688.4000000059605,
+              "secureConnectionStart": 0,
+              "connectEnd": 1688.4000000059605,
+              "requestStart": 1688.699999988079,
+              "responseStart": 1694.7999999821186,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1694.7999999821186,
+              "responseEnd": 1903.699999988079,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 5.7,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.16,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.53,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=5.70, sql;dur=2.16, encode;dur=3.53",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/14/immediate/warm",
+          "startMs": 2166.5999999940395,
+          "readyMs": 2372.0999999940395,
+          "durationMs": 205.5,
+          "lastInputToReadyMs": 205.5,
+          "inputTimes": [
+            2166.5999999940395
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2171.199999988079,
+              "duration": 174.7000000178814,
+              "navigationId": 2924,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2171.199999988079,
+              "domainLookupStart": 2171.199999988079,
+              "domainLookupEnd": 2171.199999988079,
+              "connectStart": 2171.199999988079,
+              "secureConnectionStart": 0,
+              "connectEnd": 2171.199999988079,
+              "requestStart": 2171.5999999940395,
+              "responseStart": 2178.2999999821186,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2178.2999999821186,
+              "responseEnd": 2345.9000000059605,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 6.32,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.32,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=6.32, sql;dur=2.32, encode;dur=4.00",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 15,
+      "order": [
+        "immediate",
+        "debounced"
+      ],
+      "immediate": {
+        "cold": {
+          "actionId": "category/15/immediate/cold",
+          "startMs": 1730.3999999761581,
+          "readyMs": 1995.2999999821186,
+          "durationMs": 264.90000000596046,
+          "lastInputToReadyMs": 264.90000000596046,
+          "inputTimes": [
+            1730.3999999761581
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1738.3999999761581,
+              "duration": 220.40000000596046,
+              "navigationId": 1924,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1738.3999999761581,
+              "domainLookupStart": 1738.3999999761581,
+              "domainLookupEnd": 1738.3999999761581,
+              "connectStart": 1738.3999999761581,
+              "secureConnectionStart": 0,
+              "connectEnd": 1738.3999999761581,
+              "requestStart": 1738.8999999761581,
+              "responseStart": 1745.8999999761581,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1745.8999999761581,
+              "responseEnd": 1958.7999999821186,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 6.47,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.23,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.24,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=6.47, sql;dur=2.23, encode;dur=4.24",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/15/immediate/warm",
+          "startMs": 2196.699999988079,
+          "readyMs": 2409.5,
+          "durationMs": 212.80000001192093,
+          "lastInputToReadyMs": 212.80000001192093,
+          "inputTimes": [
+            2196.699999988079
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2201.0999999940395,
+              "duration": 182,
+              "navigationId": 1924,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2201.0999999940395,
+              "domainLookupStart": 2201.0999999940395,
+              "domainLookupEnd": 2201.0999999940395,
+              "connectStart": 2201.0999999940395,
+              "secureConnectionStart": 0,
+              "connectEnd": 2201.0999999940395,
+              "requestStart": 2201.5,
+              "responseStart": 2210.2999999821186,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2210.2999999821186,
+              "responseEnd": 2383.0999999940395,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 8.49,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.69,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 5.79,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=8.49, sql;dur=2.69, encode;dur=5.79",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      },
+      "debounced": {
+        "cold": {
+          "actionId": "category/15/debounced/cold",
+          "startMs": 1701,
+          "readyMs": 1959.699999988079,
+          "durationMs": 258.69999998807907,
+          "lastInputToReadyMs": 258.69999998807907,
+          "inputTimes": [
+            1701
+          ],
+          "apiTransferBytes": 10459,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 1713,
+              "duration": 214.2999999821186,
+              "navigationId": 375,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1713,
+              "domainLookupStart": 1713,
+              "domainLookupEnd": 1713,
+              "connectStart": 1713,
+              "secureConnectionStart": 0,
+              "connectEnd": 1713,
+              "requestStart": 1713.3999999761581,
+              "responseStart": 1721,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1721,
+              "responseEnd": 1927.2999999821186,
+              "transferSize": 10459,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 7.13,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 3.07,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 4.06,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 10159,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 10159,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=7.13, sql;dur=3.07, encode;dur=4.06",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "actionId": "category/15/debounced/warm",
+          "startMs": 2128.5999999940395,
+          "readyMs": 2328.899999976158,
+          "durationMs": 200.2999999821186,
+          "lastInputToReadyMs": 200.2999999821186,
+          "inputTimes": [
+            2128.5999999940395
+          ],
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 10159,
+          "apiDecodedBytes": 233171,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "entryType": "resource",
+              "startTime": 2132.5999999940395,
+              "duration": 171.7999999821186,
+              "navigationId": 375,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2132.5999999940395,
+              "domainLookupStart": 2132.5999999940395,
+              "domainLookupEnd": 2132.5999999940395,
+              "connectStart": 2132.5999999940395,
+              "secureConnectionStart": 0,
+              "connectEnd": 2132.5999999940395,
+              "requestStart": 2133,
+              "responseStart": 2141.7999999821186,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2141.7999999821186,
+              "responseEnd": 2304.399999976158,
+              "transferSize": 300,
+              "encodedBodySize": 10159,
+              "decodedBodySize": 233171,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 8.32,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 4.78,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 3.54,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:47351/api/v1/products?category=Books",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=8.32, sql;dur=4.78, encode;dur=3.54",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

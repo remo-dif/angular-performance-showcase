@@ -1,0 +1,54 @@
+{
+  "environment": {
+    "gitSha": "74fcd05a073ce4988a55ea8fe237e82db490bb2d",
+    "date": "2026-12-22T09:20:41.371Z",
+    "node": "v24.20.0",
+    "chrome": "151.0.7922.34",
+    "os": "win32 10.0.26300 x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "cpuCount": 20,
+    "availableParallelism": 20,
+    "interactionCpuThrottlingRate": 4,
+    "productSearchBenchmark": true,
+    "productSearchDebounceBenchmark": true,
+    "searchDebounceMs": 150,
+    "httpCompression": "br",
+    "dataSource": "api",
+    "apiBrotliQuality": 6,
+    "buildMs": 12969.7784,
+    "brotliQuality": 11,
+    "brotliPreparationMs": 7943.0799,
+    "brotliOriginalBytes": 4194295,
+    "brotliEncodedBytes": 469290,
+    "serverPreparationMs": 195.91040000000066,
+    "brotliBuildHits": 415,
+    "brotliRuntimeFallbacks": 0
+  },
+  "chunks": [
+    {
+      "chunk": "chunk-By-GCCDi.js",
+      "rawBytes": 26624,
+      "gzipBytes": 9417
+    },
+    {
+      "chunk": "chunk-DJVAsKa_.js",
+      "rawBytes": 464,
+      "gzipBytes": 266
+    },
+    {
+      "chunk": "chunk-M-Ogxjng.js",
+      "rawBytes": 168677,
+      "gzipBytes": 55634
+    },
+    {
+      "chunk": "main-CLDEZUJW.js",
+      "rawBytes": 123018,
+      "gzipBytes": 35680
+    },
+    {
+      "chunk": "styles-N6NY6IZS.css",
+      "rawBytes": 3516,
+      "gzipBytes": 1331
+    }
+  ]
+}

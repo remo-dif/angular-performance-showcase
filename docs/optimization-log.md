@@ -953,6 +953,125 @@ No action-window long tasks or blocking were observed in the 240 actions.
   latency or concurrent-user throughput was measured. The ready-frame
   endpoint is a DOM readiness proxy and does not include subsequent paint.
 
+## Step 15 — Server search debounce (`search-debounce`)
+
+- **Change:** Server text search now waits 150 ms after the last
+  normalized query change before starting its HTTP request. While text
+  is pending, the component cancels the previous HTTP resource, shows
+  loading and avoids presenting stale results as the new query's matches.
+  Clearing text and selecting a category apply immediately, including
+  a category change during a pending text delay. The timer is cleared on
+  component destruction. Retrying an error does not add a debounce delay.
+  `/products?search-mode=server&search-debounce=0` selects immediate
+  search, while the existing client search remains selectable.
+- **Method:** [Paired debounce results](../results\36-search-debounce-74fcd05/summary.md)
+  measure `74fcd05a073ce4988a55ea8fe237e82db490bb2d`. The command was
+  `pnpm measure --label search-debounce --search --search-debounce --compression br`.
+  Both modes used the same production build, live SQLite API, matching
+  rules, cache policy, CPU 4× and CDP network conditions (150 ms latency,
+  204,800 bytes/s download, 84,375 bytes/s upload). Static assets use
+  Brotli 11 and dynamic API responses use Brotli 6. The four scenarios
+  include a single selective text input, immediate category selection,
+  and three-key sequences `cat` and `499` with 50 ms key pacing.
+  The evaluator checks the independently derived count, first visible
+  row, applied query/category and ARIA list size. The first action
+  starts from the preview in a fresh context. The repeat action clears
+  and reapplies the same filter in that document. Mode order alternates.
+  All 60 paired repetitions (120 contexts, 240 actions) completed.
+  The browser reports both first-input-to-ready and last-input-to-ready
+  intervals, including debounce and network time.
+
+### Action to ready frame (ms), median (min–max)
+
+| Scenario | Immediate cold | Debounced cold | Immediate warm | Debounced warm |
+| --- | ---: | ---: | ---: | ---: |
+| Single query (1 match) | 206.3 (193.6–217.1) | 356.7 (344.1–364.1) | 197.2 (186.4–205.7) | 351.2 (339.1–360.5) |
+| Books category (1,000 matches) | 262.6 (255.6–276.7) | 261.5 (255.2–273.0) | 207.4 (199.4–217.7) | 209.2 (200.3–217.3) |
+| Three keys cat (5,000 matches) | 600.1 (581.9–622.9) | 748.9 (727.5–774.4) | 371.7 (348.6–387.6) | 535.3 (494.1–559.3) |
+| Three keys 499 (15 matches) | 333.6 (315.4–340.6) | 483.3 (470.1–502.0) | 329.4 (322.6–340.5) | 478.7 (469.9–490.5) |
+
+### Last input to ready frame (ms), median (min–max)
+
+| Scenario | Immediate cold | Debounced cold | Immediate warm | Debounced warm |
+| --- | ---: | ---: | ---: | ---: |
+| Single query (1 match) | 206.3 (193.6–217.1) | 356.7 (344.1–364.1) | 197.2 (186.4–205.7) | 351.2 (339.1–360.5) |
+| Books category (1,000 matches) | 262.6 (255.6–276.7) | 261.5 (255.2–273.0) | 207.4 (199.4–217.7) | 209.2 (200.3–217.3) |
+| Three keys cat (5,000 matches) | 477.8 (456.3–488.8) | 620.4 (607.3–649.9) | 248.9 (232.2–259.9) | 409.3 (378.5–434.8) |
+| Three keys 499 (15 matches) | 207.8 (193.6–217.3) | 353.8 (348.0–368.9) | 206.2 (191.8–213.5) | 351.2 (346.1–365.0) |
+
+### Completed backend searches per action, median (min–max)
+
+| Scenario | Immediate cold | Debounced cold | Immediate warm | Debounced warm |
+| --- | ---: | ---: | ---: | ---: |
+| Single query (1 match) | 1 (1–1) | 1 (1–1) | 1 (1–1) | 1 (1–1) |
+| Books category (1,000 matches) | 1 (1–1) | 1 (1–1) | 1 (1–1) | 1 (1–1) |
+| Three keys cat (5,000 matches) | 3 (3–3) | 1 (1–1) | 3 (3–3) | 1 (1–1) |
+| Three keys 499 (15 matches) | 3 (3–3) | 1 (1–1) | 3 (3–3) | 1 (1–1) |
+
+### Summed backend preparation per action (ms), median (min–max)
+
+| Scenario | Immediate cold | Debounced cold | Immediate warm | Debounced warm |
+| --- | ---: | ---: | ---: | ---: |
+| Single query (1 match) | 0.65 (0.62–1.99) | 0.72 (0.60–2.31) | 0.72 (0.61–2.05) | 0.71 (0.60–2.08) |
+| Books category (1,000 matches) | 6.93 (5.70–8.88) | 7.13 (5.70–9.99) | 7.03 (6.32–11.20) | 7.22 (5.62–9.34) |
+| Three keys cat (5,000 matches) | 101.53 (87.95–137.87) | 35.89 (23.96–42.73) | 99.90 (89.99–138.72) | 34.04 (24.47–45.17) |
+| Three keys 499 (15 matches) | 19.48 (16.79–29.58) | 1.52 (1.28–3.01) | 19.05 (14.99–24.43) | 1.49 (1.35–2.12) |
+
+The benchmark-only observer tags each filtered API request with its action
+ID and records completed SQL and JSON serialization/compression elapsed
+durations in [api-observations.json](../results\36-search-debounce-74fcd05/api-observations.json).
+We verified all 240 action IDs and all 360 completed backend
+preparations against the browser request records. All three requests
+in each immediate three-key action completed backend preparation, even
+though the browser canceled two. With debounce, each such action
+completed one request. Across these four equally weighted scenarios,
+immediate search completed 240 backend searches
+and debounced search completed 120.
+The summed elapsed duration measures work across the requests and is not
+CPU time or a throughput benchmark.
+
+### API transfer bytes, median
+
+| Scenario | Immediate cold | Debounced cold | Immediate warm | Debounced warm |
+| --- | ---: | ---: | ---: | ---: |
+| Single query (1 match) | 540 | 540 | 300 | 300 |
+| Books category (1,000 matches) | 10,459 | 10,459 | 300 | 300 |
+| Three keys cat (5,000 matches) | 50,614 | 50,614 | 300 | 300 |
+| Three keys 499 (15 matches) | 713 | 713 | 300 | 300 |
+
+Every mode and scenario transfers the same bytes at each cache state.
+The canceled intermediate responses did not deliver response-body bytes
+according to CDP. All warm final requests returned HTTP 304. There were
+3 action samples with observed long tasks and the maximum
+action-window blocking was 4.0 ms. No consistent long-task
+improvement was established.
+
+- **Verdict:** Keep the requested 150 ms text debounce to reduce backend
+  work during rapid input. Both three-key scenarios consistently reduced
+  completed searches from three to one (66.7%). Median summed backend
+  preparation fell by 64.7% cold and
+  65.9% warm for `cat`, and by
+  92.2% cold and
+  92.2% warm for `499`.
+  The trade-off is slower text-result readiness by roughly the
+  configured delay, including the single-query scenario which saves
+  no request. Category readiness ranges overlap because the category
+  path bypasses the timer. The measured benefit is reduced backend
+  work and request count. Browser transfer bytes were unchanged.
+- **Verification:** Five HTTP tests, 11 Angular unit tests, 20 E2E tests
+  and all four paired benchmark tests passed. A browser-clock test
+  verified the 150 ms timer, reset on new text, immediate clearing,
+  immediate category changes and the pending loading state. Production
+  build passed. Existing stylesheet budget and test-only Zone.js
+  warnings remain.
+- **Environment:** Node 24.20.0, Chromium 151.0.7922.34, Windows, Intel
+  Core i7-13650HX. AC power confirmed. Brave and TiWorker were absent
+  and six Node processes were observed. Five WMI CPU samples before
+  the run were 0%, 0%, 7%, 18%, 19%. Paired alternating order controls
+  part of the run-order effect. The timings are local lab results
+  and the ready-frame proxy precedes paint. No Lighthouse, field INP,
+  remote backend or concurrent load measurement was performed.
+
 ## Follow-up — zoneless change detection
 
 Zoneless change detection is active at Reference point 3. To isolate its effect,

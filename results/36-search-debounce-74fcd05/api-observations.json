@@ -1,0 +1,2909 @@
+{
+  "environment": {
+    "gitSha": "74fcd05a073ce4988a55ea8fe237e82db490bb2d",
+    "date": "2026-12-22T09:20:41.371Z",
+    "node": "v24.20.0",
+    "chrome": "151.0.7922.34",
+    "os": "win32 10.0.26300 x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "cpuCount": 20,
+    "availableParallelism": 20,
+    "interactionCpuThrottlingRate": 4,
+    "productSearchBenchmark": true,
+    "productSearchDebounceBenchmark": true,
+    "searchDebounceMs": 150,
+    "httpCompression": "br",
+    "dataSource": "api",
+    "apiBrotliQuality": 6,
+    "buildMs": 12969.7784,
+    "brotliQuality": 11,
+    "brotliPreparationMs": 7943.0799,
+    "brotliOriginalBytes": 4194295,
+    "brotliEncodedBytes": 469290,
+    "serverPreparationMs": 195.91040000000066,
+    "brotliBuildHits": 415,
+    "brotliRuntimeFallbacks": 0
+  },
+  "observations": [
+    {
+      "actionId": "narrow-search/1/immediate/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5675999999984924,
+      "encodeMs": 0.0845999999983178,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/1/immediate/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5485000000007858,
+      "encodeMs": 0.07909999999901629,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/1/debounced/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 1.386899999997695,
+      "encodeMs": 0.09809999999924912,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/1/debounced/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 1.3525000000008731,
+      "encodeMs": 0.16189999999915017,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/2/debounced/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 2.1863999999986845,
+      "encodeMs": 0.12199999999938882,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/2/debounced/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5493999999998778,
+      "encodeMs": 0.06959999999889988,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/2/immediate/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5516999999999825,
+      "encodeMs": 0.07409999999799766,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/2/immediate/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.538300000000163,
+      "encodeMs": 0.07010000000082073,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/3/immediate/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.569100000000617,
+      "encodeMs": 0.07279999999809661,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/3/immediate/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5915999999997439,
+      "encodeMs": 0.07439999999769498,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/3/debounced/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5889999999999418,
+      "encodeMs": 0.07740000000194414,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/3/debounced/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.620599999994738,
+      "encodeMs": 0.0808000000033644,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/4/debounced/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5227000000013504,
+      "encodeMs": 0.07630000000062864,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/4/debounced/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.605199999998149,
+      "encodeMs": 0.075700000001234,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/4/immediate/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.6256999999968684,
+      "encodeMs": 0.07650000000285218,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/4/immediate/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 1.218300000000454,
+      "encodeMs": 0.09029999999620486,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/5/immediate/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 1.8773999999975786,
+      "encodeMs": 0.11270000000513392,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/5/immediate/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 1.2604999999966822,
+      "encodeMs": 0.09180000000196742,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/5/debounced/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 1.1949000000022352,
+      "encodeMs": 0.09389999999984866,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/5/debounced/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5305000000007567,
+      "encodeMs": 0.07360000000335276,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/6/debounced/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5630000000019209,
+      "encodeMs": 0.06869999999616994,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/6/debounced/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5777000000016415,
+      "encodeMs": 0.08699999999953434,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/6/immediate/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5521999999982654,
+      "encodeMs": 0.06990000000223517,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/6/immediate/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.646999999997206,
+      "encodeMs": 0.07439999999769498,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/7/immediate/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.6073000000033062,
+      "encodeMs": 0.09399999999732245,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/7/immediate/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.6180000000022119,
+      "encodeMs": 0.19160000000556465,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/7/debounced/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5705999999991036,
+      "encodeMs": 0.08800000000337604,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/7/debounced/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.8270999999949709,
+      "encodeMs": 0.06069999999454012,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/8/debounced/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5682999999989988,
+      "encodeMs": 0.07549999999901047,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/8/debounced/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.6345000000001164,
+      "encodeMs": 0.09100000000034925,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/8/immediate/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5715000000054715,
+      "encodeMs": 0.07519999999931315,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/8/immediate/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.8990999999950873,
+      "encodeMs": 0.07839999999850988,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/9/immediate/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.578799999995681,
+      "encodeMs": 0.06970000000001164,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/9/immediate/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5519999999960419,
+      "encodeMs": 0.07050000000162981,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/9/debounced/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.6563999999925727,
+      "encodeMs": 0.06729999999515712,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/9/debounced/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.7868000000016764,
+      "encodeMs": 0.09419999999227002,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/10/debounced/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 1.3332999999984168,
+      "encodeMs": 0.10210000000370201,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/10/debounced/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.627200000002631,
+      "encodeMs": 0.07300000000395812,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/10/immediate/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5648000000073807,
+      "encodeMs": 0.06789999999455176,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/10/immediate/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5369000000064261,
+      "encodeMs": 0.07540000000153668,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/11/immediate/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.608699999997043,
+      "encodeMs": 0.0717000000004191,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/11/immediate/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5412999999971362,
+      "encodeMs": 0.06810000000405125,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/11/debounced/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5850999999966007,
+      "encodeMs": 0.06949999999778811,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/11/debounced/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5568999999959487,
+      "encodeMs": 0.07200000000011642,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/12/debounced/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.6358000000036554,
+      "encodeMs": 0.09020000000600703,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/12/debounced/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.6257000000041444,
+      "encodeMs": 0.08699999999953434,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/12/immediate/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.6398000000044703,
+      "encodeMs": 0.08719999999448191,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/12/immediate/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 1.7834000000002561,
+      "encodeMs": 0.09379999998782296,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/13/immediate/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5913000000000466,
+      "encodeMs": 0.08120000000053551,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/13/immediate/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 1.949800000002142,
+      "encodeMs": 0.07129999999597203,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/13/debounced/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.592000000004191,
+      "encodeMs": 0.06710000000020955,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/13/debounced/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.8634000000020023,
+      "encodeMs": 0.07749999999941792,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/14/debounced/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 1.4214000000065425,
+      "encodeMs": 0.1422000000020489,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/14/debounced/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 1.959900000001653,
+      "encodeMs": 0.11609999999927823,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/14/immediate/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5543999999936204,
+      "encodeMs": 0.07499999999708962,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/14/immediate/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 1.9333999999944353,
+      "encodeMs": 0.11290000000735745,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/15/immediate/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5576000000000931,
+      "encodeMs": 0.07080000000132713,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/15/immediate/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.5798000000067987,
+      "encodeMs": 0.06689999999071006,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/15/debounced/cold",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 0.6846999999979744,
+      "encodeMs": 0.07880000000295695,
+      "matches": 1
+    },
+    {
+      "actionId": "narrow-search/15/debounced/warm",
+      "query": "product 4999",
+      "category": "all",
+      "queryMs": 1.1687999999994645,
+      "encodeMs": 0.10670000000391155,
+      "matches": 1
+    },
+    {
+      "actionId": "category/1/immediate/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 3.2489999999961583,
+      "encodeMs": 3.613100000002305,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/1/immediate/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 3.3153000000020256,
+      "encodeMs": 4.242900000012014,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/1/debounced/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 3.8594999999913853,
+      "encodeMs": 3.6889000000082888,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/1/debounced/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 4.908599999995204,
+      "encodeMs": 4.435799999992014,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/2/debounced/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.232000000003609,
+      "encodeMs": 3.839399999997113,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/2/debounced/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.2111000000004424,
+      "encodeMs": 3.40669999999227,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/2/immediate/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 4.228900000001886,
+      "encodeMs": 4.223899999997229,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/2/immediate/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.9364000000059605,
+      "encodeMs": 3.993499999996857,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/3/immediate/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.330900000000838,
+      "encodeMs": 5.857900000002701,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/3/immediate/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.310200000007171,
+      "encodeMs": 4.573499999998603,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/3/debounced/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 3.124600000010105,
+      "encodeMs": 4.0178000000014435,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/3/debounced/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 3.014500000004773,
+      "encodeMs": 4.353600000002189,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/4/debounced/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.2638000000006286,
+      "encodeMs": 3.567399999999907,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/4/debounced/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.812400000009802,
+      "encodeMs": 4.266799999997602,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/4/immediate/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 3.7449999999953434,
+      "encodeMs": 4.2093000000022585,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/4/immediate/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 4.322899999999208,
+      "encodeMs": 3.664099999994505,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/5/immediate/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 4.480100000000675,
+      "encodeMs": 4.401400000002468,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/5/immediate/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.9606999999959953,
+      "encodeMs": 4.070999999996275,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/5/debounced/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.801999999996042,
+      "encodeMs": 3.7866999999969266,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/5/debounced/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 3.7712999999930616,
+      "encodeMs": 4.412100000001374,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/6/debounced/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.273300000000745,
+      "encodeMs": 3.5358000000123866,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/6/debounced/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.342399999994086,
+      "encodeMs": 4.087999999988824,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/6/immediate/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 3.261499999993248,
+      "encodeMs": 3.5513999999966472,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/6/immediate/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 3.3659999999799766,
+      "encodeMs": 3.948499999998603,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/7/immediate/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.355600000009872,
+      "encodeMs": 4.348700000002282,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/7/immediate/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 4.540500000002794,
+      "encodeMs": 3.6416000000026543,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/7/debounced/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 3.413399999990361,
+      "encodeMs": 3.6508000000030734,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/7/debounced/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 3.5077000000164844,
+      "encodeMs": 3.839800000016112,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/8/debounced/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.249599999981001,
+      "encodeMs": 4.274199999985285,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/8/debounced/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.7932999999902677,
+      "encodeMs": 3.8557000000146218,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/8/immediate/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.797099999996135,
+      "encodeMs": 3.4421999999904074,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/8/immediate/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.9888000000210013,
+      "encodeMs": 3.5552000000025146,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/9/immediate/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 3.4280999999900814,
+      "encodeMs": 4.298000000009779,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/9/immediate/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.6454999999841675,
+      "encodeMs": 4.028900000004796,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/9/debounced/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 3.30460000000312,
+      "encodeMs": 4.404600000008941,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/9/debounced/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.4513000000151806,
+      "encodeMs": 4.770500000013271,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/10/debounced/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.8576999999932013,
+      "encodeMs": 4.748099999997066,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/10/debounced/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.380799999984447,
+      "encodeMs": 3.8185000000230502,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/10/immediate/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.336799999990035,
+      "encodeMs": 4.592299999989336,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/10/immediate/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.312099999981001,
+      "encodeMs": 4.310299999982817,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/11/immediate/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.7527999999874737,
+      "encodeMs": 5.0768000000098255,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/11/immediate/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 4.364999999990687,
+      "encodeMs": 6.838499999983469,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/11/debounced/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 5.424700000003213,
+      "encodeMs": 4.4945000000006985,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/11/debounced/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 4.06239999999525,
+      "encodeMs": 3.9886999999871477,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/12/debounced/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.3760999999940395,
+      "encodeMs": 3.31950000001234,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/12/debounced/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.1964000000152737,
+      "encodeMs": 4.633200000011129,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/12/immediate/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.2272999999986496,
+      "encodeMs": 3.795299999997951,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/12/immediate/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.404399999999441,
+      "encodeMs": 3.9729000000224914,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/13/immediate/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 5.204499999992549,
+      "encodeMs": 3.608600000006845,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/13/immediate/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.605299999995623,
+      "encodeMs": 4.734000000025844,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/13/debounced/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 5.27379999999539,
+      "encodeMs": 4.719699999986915,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/13/debounced/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 3.067800000018906,
+      "encodeMs": 4.275099999998929,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/14/debounced/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.3673000000126194,
+      "encodeMs": 5.303400000004331,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/14/debounced/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.189799999992829,
+      "encodeMs": 4.480999999999767,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/14/immediate/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.1642000000283588,
+      "encodeMs": 3.5335999999952037,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/14/immediate/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.3179999999993015,
+      "encodeMs": 3.9989000000059605,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/15/immediate/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.2250999999814667,
+      "encodeMs": 4.241599999979371,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/15/immediate/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 2.692800000018906,
+      "encodeMs": 5.789400000008754,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/15/debounced/cold",
+      "query": "",
+      "category": "Books",
+      "queryMs": 3.065200000011828,
+      "encodeMs": 4.059800000017276,
+      "matches": 1000
+    },
+    {
+      "actionId": "category/15/debounced/warm",
+      "query": "",
+      "category": "Books",
+      "queryMs": 4.779199999989942,
+      "encodeMs": 3.5377000000153203,
+      "matches": 1000
+    },
+    {
+      "actionId": "three-keys/1/immediate/cold",
+      "query": "c",
+      "category": "all",
+      "queryMs": 13.494399999995949,
+      "encodeMs": 18.736300000018673,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/1/immediate/cold",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 12.412799999990966,
+      "encodeMs": 19.156700000021374,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/1/immediate/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 17.785800000012387,
+      "encodeMs": 17.789199999999255,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/1/immediate/warm",
+      "query": "c",
+      "category": "all",
+      "queryMs": 13.478000000002794,
+      "encodeMs": 21.267800000001444,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/1/immediate/warm",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 23.23369999998249,
+      "encodeMs": 16.8179999999993,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/1/immediate/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 11.812699999980396,
+      "encodeMs": 26.07039999999688,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/1/debounced/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 12.0394999999844,
+      "encodeMs": 17.245699999999488,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/1/debounced/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 19.028800000000047,
+      "encodeMs": 20.180999999982305,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/2/debounced/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 22.791700000001583,
+      "encodeMs": 19.942800000018906,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/2/debounced/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 24.110899999999674,
+      "encodeMs": 17.69639999998617,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/2/immediate/cold",
+      "query": "c",
+      "category": "all",
+      "queryMs": 19.824499999987893,
+      "encodeMs": 26.406099999992875,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/2/immediate/cold",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 24.001000000018394,
+      "encodeMs": 25.89130000001751,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/2/immediate/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 17.36370000001625,
+      "encodeMs": 24.383600000001024,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/2/immediate/warm",
+      "query": "c",
+      "category": "all",
+      "queryMs": 13.96020000000135,
+      "encodeMs": 17.618900000001304,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/2/immediate/warm",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 18.798800000018673,
+      "encodeMs": 16.145099999994272,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/2/immediate/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 11.737800000002608,
+      "encodeMs": 16.949400000012247,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/3/immediate/cold",
+      "query": "c",
+      "category": "all",
+      "queryMs": 19.41370000000461,
+      "encodeMs": 22.200599999981932,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/3/immediate/cold",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 23.383800000010524,
+      "encodeMs": 16.0567999999912,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/3/immediate/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 10.673899999994319,
+      "encodeMs": 18.33719999997993,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/3/immediate/warm",
+      "query": "c",
+      "category": "all",
+      "queryMs": 20.627899999992223,
+      "encodeMs": 29.328699999983655,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/3/immediate/warm",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 19.152100000006612,
+      "encodeMs": 25.254099999991013,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/3/immediate/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 21.058100000023842,
+      "encodeMs": 23.304000000003725,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/3/debounced/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 17.95209999999497,
+      "encodeMs": 20.79529999999795,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/3/debounced/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 11.807000000000698,
+      "encodeMs": 15.498400000011316,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/4/debounced/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 12.536099999997532,
+      "encodeMs": 28.05580000000191,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/4/debounced/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 18.472000000008848,
+      "encodeMs": 26.70219999999972,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/4/immediate/cold",
+      "query": "c",
+      "category": "all",
+      "queryMs": 14.824300000007497,
+      "encodeMs": 14.407200000016019,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/4/immediate/cold",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 10.892200000002049,
+      "encodeMs": 14.737299999978859,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/4/immediate/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 17.98469999997178,
+      "encodeMs": 18.73300000000745,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/4/immediate/warm",
+      "query": "c",
+      "category": "all",
+      "queryMs": 13.96249999999418,
+      "encodeMs": 16.136899999983143,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/4/immediate/warm",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 16.409699999989243,
+      "encodeMs": 23.245999999984633,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/4/immediate/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 13.500700000004144,
+      "encodeMs": 20.441900000005262,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/5/immediate/cold",
+      "query": "c",
+      "category": "all",
+      "queryMs": 17.557399999990594,
+      "encodeMs": 21.195599999977276,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/5/immediate/cold",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 22.689400000002934,
+      "encodeMs": 24.524399999994785,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/5/immediate/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 18.707699999999022,
+      "encodeMs": 25.993699999991804,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/5/immediate/warm",
+      "query": "c",
+      "category": "all",
+      "queryMs": 14.826499999995576,
+      "encodeMs": 22.718900000007125,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/5/immediate/warm",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 11.346900000004098,
+      "encodeMs": 19.926199999987148,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/5/immediate/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 23.264200000005076,
+      "encodeMs": 20.934900000022026,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/5/debounced/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 11.665299999993294,
+      "encodeMs": 24.222799999988638,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/5/debounced/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 17.03299999999581,
+      "encodeMs": 22.11160000000382,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/6/debounced/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 10.723599999997532,
+      "encodeMs": 25.00460000001476,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/6/debounced/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 15.190899999986868,
+      "encodeMs": 21.79099999999744,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/6/immediate/cold",
+      "query": "c",
+      "category": "all",
+      "queryMs": 15.64100000000326,
+      "encodeMs": 17.433799999998882,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/6/immediate/cold",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 10.97729999999865,
+      "encodeMs": 15.157099999982165,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/6/immediate/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 12.212300000013784,
+      "encodeMs": 19.105899999995017,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/6/immediate/warm",
+      "query": "c",
+      "category": "all",
+      "queryMs": 11.100199999986216,
+      "encodeMs": 23.75690000000759,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/6/immediate/warm",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 17.820100000011735,
+      "encodeMs": 17.304100000008475,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/6/immediate/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 11.291200000006938,
+      "encodeMs": 17.937300000019604,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/7/immediate/cold",
+      "query": "c",
+      "category": "all",
+      "queryMs": 12.401400000002468,
+      "encodeMs": 17.265500000008615,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/7/immediate/cold",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 13.56280000001425,
+      "encodeMs": 14.725499999971362,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/7/immediate/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 12.586799999990035,
+      "encodeMs": 24.219799999991665,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/7/immediate/warm",
+      "query": "c",
+      "category": "all",
+      "queryMs": 15.822299999999814,
+      "encodeMs": 15.860600000014529,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/7/immediate/warm",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 11.635799999989104,
+      "encodeMs": 25.48649999999907,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/7/immediate/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 10.867599999997765,
+      "encodeMs": 14.814199999993434,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/7/debounced/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 12.220999999990454,
+      "encodeMs": 16.364399999991292,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/7/debounced/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 12.55669999998645,
+      "encodeMs": 21.484399999986636,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/8/debounced/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 12.97599999999511,
+      "encodeMs": 28.83290000000852,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/8/debounced/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 10.567500000004657,
+      "encodeMs": 14.409899999998743,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/8/immediate/cold",
+      "query": "c",
+      "category": "all",
+      "queryMs": 14.73479999997653,
+      "encodeMs": 15.550900000002002,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/8/immediate/cold",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 12.463900000002468,
+      "encodeMs": 21.447199999995064,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/8/immediate/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 16.45309999998426,
+      "encodeMs": 15.687200000014855,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/8/immediate/warm",
+      "query": "c",
+      "category": "all",
+      "queryMs": 13.418800000014016,
+      "encodeMs": 14.92139999999199,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/8/immediate/warm",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 12.454700000002049,
+      "encodeMs": 21.448200000013458,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/8/immediate/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 12.637900000001537,
+      "encodeMs": 15.110799999994924,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/9/immediate/cold",
+      "query": "c",
+      "category": "all",
+      "queryMs": 22.449200000002747,
+      "encodeMs": 23.5223999999871,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/9/immediate/cold",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 19.07400000002235,
+      "encodeMs": 17.010499999974854,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/9/immediate/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 20.35339999999269,
+      "encodeMs": 24.88650000002235,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/9/immediate/warm",
+      "query": "c",
+      "category": "all",
+      "queryMs": 16.086899999994785,
+      "encodeMs": 20.875599999999395,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/9/immediate/warm",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 11.105999999999767,
+      "encodeMs": 15.341000000014901,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/9/immediate/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 11.803899999998976,
+      "encodeMs": 19.709600000001956,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/9/debounced/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 10.921000000002095,
+      "encodeMs": 13.534400000004098,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/9/debounced/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 11.440899999986868,
+      "encodeMs": 14.168200000014622,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/10/debounced/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 10.463800000026822,
+      "encodeMs": 19.919199999974808,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/10/debounced/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 12.88990000000922,
+      "encodeMs": 23.46280000000843,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/10/immediate/cold",
+      "query": "c",
+      "category": "all",
+      "queryMs": 13.971100000024308,
+      "encodeMs": 26.309800000017276,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/10/immediate/cold",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 17.199699999997392,
+      "encodeMs": 20.925399999978254,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/10/immediate/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 11.335000000020955,
+      "encodeMs": 18.22380000000703,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/10/immediate/warm",
+      "query": "c",
+      "category": "all",
+      "queryMs": 17.73180000000866,
+      "encodeMs": 23.485499999980675,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/10/immediate/warm",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 11.688099999999395,
+      "encodeMs": 21.73970000000554,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/10/immediate/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 23.011100000003353,
+      "encodeMs": 15.972999999998137,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/11/immediate/cold",
+      "query": "c",
+      "category": "all",
+      "queryMs": 11.063999999983935,
+      "encodeMs": 15.004599999985658,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/11/immediate/cold",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 11.637400000006892,
+      "encodeMs": 21.13060000000405,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/11/immediate/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 10.943499999993946,
+      "encodeMs": 18.16950000001816,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/11/immediate/warm",
+      "query": "c",
+      "category": "all",
+      "queryMs": 11.962700000003679,
+      "encodeMs": 24.06160000001546,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/11/immediate/warm",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 14.324000000022352,
+      "encodeMs": 24.136599999997998,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/11/immediate/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 11.34299999999348,
+      "encodeMs": 15.912899999995716,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/11/debounced/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 25.252400000026682,
+      "encodeMs": 14.271199999988312,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/11/debounced/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 11.244000000006054,
+      "encodeMs": 13.973499999992782,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/12/debounced/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 17.205500000010943,
+      "encodeMs": 19.425400000007357,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/12/debounced/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 18.14089999999851,
+      "encodeMs": 16.89030000002822,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/12/immediate/cold",
+      "query": "c",
+      "category": "all",
+      "queryMs": 11.064000000013039,
+      "encodeMs": 16.291000000026543,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/12/immediate/cold",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 12.074000000022352,
+      "encodeMs": 14.584100000036415,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/12/immediate/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 15.887300000002142,
+      "encodeMs": 25.21929999999702,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/12/immediate/warm",
+      "query": "c",
+      "category": "all",
+      "queryMs": 13.972100000013597,
+      "encodeMs": 22.344200000050478,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/12/immediate/warm",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 13.178500000038184,
+      "encodeMs": 16.9491000000271,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/12/immediate/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 11.326899999985471,
+      "encodeMs": 15.209099999978207,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/13/immediate/cold",
+      "query": "c",
+      "category": "all",
+      "queryMs": 13.056299999996554,
+      "encodeMs": 15.121999999973923,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/13/immediate/cold",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 12.20350000000326,
+      "encodeMs": 15.241900000022724,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/13/immediate/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 18.746299999998882,
+      "encodeMs": 27.15909999998985,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/13/immediate/warm",
+      "query": "c",
+      "category": "all",
+      "queryMs": 14.708200000051875,
+      "encodeMs": 15.624399999971502,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/13/immediate/warm",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 17.425099999993108,
+      "encodeMs": 22.67599999997765,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/13/immediate/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 13.198199999984354,
+      "encodeMs": 14.515499999979511,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/13/debounced/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 18.28019999997923,
+      "encodeMs": 17.802100000029895,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/13/debounced/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 10.589000000036322,
+      "encodeMs": 21.801500000001397,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/14/debounced/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 9.900499999988824,
+      "encodeMs": 14.055899999977555,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/14/debounced/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 11.89059999998426,
+      "encodeMs": 21.025900000007823,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/14/immediate/cold",
+      "query": "c",
+      "category": "all",
+      "queryMs": 12.813900000008289,
+      "encodeMs": 17.73200000001816,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/14/immediate/cold",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 18.289900000032503,
+      "encodeMs": 22.962200000009034,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/14/immediate/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 22.493599999987055,
+      "encodeMs": 23.07850000000326,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/14/immediate/warm",
+      "query": "c",
+      "category": "all",
+      "queryMs": 11.410300000046846,
+      "encodeMs": 21.96830000000773,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/14/immediate/warm",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 17.088899999973364,
+      "encodeMs": 23.87579999997979,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/14/immediate/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 11.519000000029337,
+      "encodeMs": 15.977300000027753,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/15/immediate/cold",
+      "query": "c",
+      "category": "all",
+      "queryMs": 14.820699999982025,
+      "encodeMs": 21.427500000048894,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/15/immediate/cold",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 11.461100000014994,
+      "encodeMs": 16.45030000002589,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/15/immediate/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 17.613800000050105,
+      "encodeMs": 22.03100000001723,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/15/immediate/warm",
+      "query": "c",
+      "category": "all",
+      "queryMs": 11.534600000013597,
+      "encodeMs": 15.148200000054203,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/15/immediate/warm",
+      "query": "ca",
+      "category": "all",
+      "queryMs": 21.64409999997588,
+      "encodeMs": 15.931800000020303,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/15/immediate/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 11.187200000043958,
+      "encodeMs": 24.45529999997234,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/15/debounced/cold",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 10.286800000001676,
+      "encodeMs": 14.74890000000596,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys/15/debounced/warm",
+      "query": "cat",
+      "category": "all",
+      "queryMs": 10.39059999998426,
+      "encodeMs": 14.074899999948684,
+      "matches": 5000
+    },
+    {
+      "actionId": "three-keys-selective/1/immediate/cold",
+      "query": "4",
+      "category": "all",
+      "queryMs": 10.054100000008475,
+      "encodeMs": 8.073600000003353,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/1/immediate/cold",
+      "query": "49",
+      "category": "all",
+      "queryMs": 2.2516000000177883,
+      "encodeMs": 2.338500000012573,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/1/immediate/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6541999999899417,
+      "encodeMs": 0.6538999999756925,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/1/immediate/warm",
+      "query": "4",
+      "category": "all",
+      "queryMs": 5.764499999990221,
+      "encodeMs": 6.848100000002887,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/1/immediate/warm",
+      "query": "49",
+      "category": "all",
+      "queryMs": 3.500400000018999,
+      "encodeMs": 1.8242999999783933,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/1/immediate/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6600000000325963,
+      "encodeMs": 0.5904999999911524,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/1/debounced/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6725999999907799,
+      "encodeMs": 0.777799999981653,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/1/debounced/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.8442999999970198,
+      "encodeMs": 0.6798999999882653,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/2/debounced/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6897999999928288,
+      "encodeMs": 0.9099999999743886,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/2/debounced/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6634999999660067,
+      "encodeMs": 0.9609000000054948,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/2/immediate/cold",
+      "query": "4",
+      "category": "all",
+      "queryMs": 13.723899999982677,
+      "encodeMs": 9.988200000021607,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/2/immediate/cold",
+      "query": "49",
+      "category": "all",
+      "queryMs": 2.3610999999800697,
+      "encodeMs": 1.8316999999806285,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/2/immediate/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6466999999829568,
+      "encodeMs": 1.0266999999876134,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/2/immediate/warm",
+      "query": "4",
+      "category": "all",
+      "queryMs": 5.355999999970663,
+      "encodeMs": 6.075499999977183,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/2/immediate/warm",
+      "query": "49",
+      "category": "all",
+      "queryMs": 1.026899999997113,
+      "encodeMs": 1.570499999972526,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/2/immediate/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.632999999972526,
+      "encodeMs": 0.8092000000178814,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/3/immediate/cold",
+      "query": "4",
+      "category": "all",
+      "queryMs": 5.285199999983888,
+      "encodeMs": 8.777799999981653,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/3/immediate/cold",
+      "query": "49",
+      "category": "all",
+      "queryMs": 1.1132999999681488,
+      "encodeMs": 1.8414999999804422,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/3/immediate/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.7800999999744818,
+      "encodeMs": 0.8091000000131316,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/3/immediate/warm",
+      "query": "4",
+      "category": "all",
+      "queryMs": 6.789800000027753,
+      "encodeMs": 6.957699999969918,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/3/immediate/warm",
+      "query": "49",
+      "category": "all",
+      "queryMs": 1.2324000000371598,
+      "encodeMs": 1.6285999999963678,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/3/immediate/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6146999999764375,
+      "encodeMs": 0.7804999999934807,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/3/debounced/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.7560999999986961,
+      "encodeMs": 0.7119999999995343,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/3/debounced/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6577999999863096,
+      "encodeMs": 0.6894000000320375,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/4/debounced/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.8376000000280328,
+      "encodeMs": 0.8365000000339933,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/4/debounced/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 1.0790000000270084,
+      "encodeMs": 1.0398999999742955,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/4/immediate/cold",
+      "query": "4",
+      "category": "all",
+      "queryMs": 5.927399999985937,
+      "encodeMs": 7.65570000000298,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/4/immediate/cold",
+      "query": "49",
+      "category": "all",
+      "queryMs": 1.0393000000040047,
+      "encodeMs": 1.6107999999658205,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/4/immediate/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6505999999935739,
+      "encodeMs": 0.6953000000212342,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/4/immediate/warm",
+      "query": "4",
+      "category": "all",
+      "queryMs": 10.015999999945052,
+      "encodeMs": 6.881400000012945,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/4/immediate/warm",
+      "query": "49",
+      "category": "all",
+      "queryMs": 3.5742000000318512,
+      "encodeMs": 2.2903999999980442,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/4/immediate/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.7543000000296161,
+      "encodeMs": 0.9103999999933876,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/5/immediate/cold",
+      "query": "4",
+      "category": "all",
+      "queryMs": 6.512400000006892,
+      "encodeMs": 6.510999999998603,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/5/immediate/cold",
+      "query": "49",
+      "category": "all",
+      "queryMs": 1.0365000000456348,
+      "encodeMs": 3.206700000038836,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/5/immediate/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 1.2115000000339933,
+      "encodeMs": 1.0038000000058673,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/5/immediate/warm",
+      "query": "4",
+      "category": "all",
+      "queryMs": 5.1116999999503605,
+      "encodeMs": 6.79749999998603,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/5/immediate/warm",
+      "query": "49",
+      "category": "all",
+      "queryMs": 1.0288999999756925,
+      "encodeMs": 2.205499999981839,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/5/immediate/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6524999999674037,
+      "encodeMs": 0.9846999999717809,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/5/debounced/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.7203999999910593,
+      "encodeMs": 0.6818000000203028,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/5/debounced/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.7477000000071712,
+      "encodeMs": 0.9592999999877065,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/6/debounced/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.7066999999806285,
+      "encodeMs": 0.6534000000101514,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/6/debounced/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.7597999999998137,
+      "encodeMs": 1.0434000000241213,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/6/immediate/cold",
+      "query": "4",
+      "category": "all",
+      "queryMs": 4.696600000024773,
+      "encodeMs": 6.96840000001248,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/6/immediate/cold",
+      "query": "49",
+      "category": "all",
+      "queryMs": 1.1274999999441206,
+      "encodeMs": 2.447900000028312,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/6/immediate/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.645299999974668,
+      "encodeMs": 0.9024999999674037,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/6/immediate/warm",
+      "query": "4",
+      "category": "all",
+      "queryMs": 6.166400000045542,
+      "encodeMs": 7.662399999971967,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/6/immediate/warm",
+      "query": "49",
+      "category": "all",
+      "queryMs": 1.7572999999974854,
+      "encodeMs": 1.7163999999756925,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/6/immediate/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.760100000014063,
+      "encodeMs": 0.9918000000179745,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/7/immediate/cold",
+      "query": "4",
+      "category": "all",
+      "queryMs": 12.741800000017975,
+      "encodeMs": 7.665600000007544,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/7/immediate/cold",
+      "query": "49",
+      "category": "all",
+      "queryMs": 1.0716999999713153,
+      "encodeMs": 2.3520999999600463,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/7/immediate/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6361000000033528,
+      "encodeMs": 0.7722000000067055,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/7/immediate/warm",
+      "query": "4",
+      "category": "all",
+      "queryMs": 7.949800000002142,
+      "encodeMs": 7.450699999986682,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/7/immediate/warm",
+      "query": "49",
+      "category": "all",
+      "queryMs": 1.0173000000067987,
+      "encodeMs": 1.5613000000012107,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/7/immediate/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.7380000000121072,
+      "encodeMs": 0.7033999999985099,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/7/debounced/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 1.3008000000263564,
+      "encodeMs": 1.0856999999959953,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/7/debounced/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.667699999990873,
+      "encodeMs": 1.1559000000124797,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/8/debounced/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.7344000000157394,
+      "encodeMs": 0.6406999999890104,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/8/debounced/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6736999999848194,
+      "encodeMs": 0.6893000000272878,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/8/immediate/cold",
+      "query": "4",
+      "category": "all",
+      "queryMs": 9.45429999998305,
+      "encodeMs": 8.581899999990128,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/8/immediate/cold",
+      "query": "49",
+      "category": "all",
+      "queryMs": 3.2435999999870546,
+      "encodeMs": 1.6269999999785796,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/8/immediate/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6730000000097789,
+      "encodeMs": 0.6630000000004657,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/8/immediate/warm",
+      "query": "4",
+      "category": "all",
+      "queryMs": 5.735900000028778,
+      "encodeMs": 6.68929999996908,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/8/immediate/warm",
+      "query": "49",
+      "category": "all",
+      "queryMs": 1.119200000015553,
+      "encodeMs": 1.4368999999715015,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/8/immediate/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.8474999999743886,
+      "encodeMs": 0.9536000000080094,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/9/immediate/cold",
+      "query": "4",
+      "category": "all",
+      "queryMs": 6.023799999966286,
+      "encodeMs": 7.916499999992084,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/9/immediate/cold",
+      "query": "49",
+      "category": "all",
+      "queryMs": 1.079100000031758,
+      "encodeMs": 1.8241999999736436,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/9/immediate/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6880000000237487,
+      "encodeMs": 0.9703999999910593,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/9/immediate/warm",
+      "query": "4",
+      "category": "all",
+      "queryMs": 8.217699999979232,
+      "encodeMs": 7.65679999999702,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/9/immediate/warm",
+      "query": "49",
+      "category": "all",
+      "queryMs": 1.0803999999770895,
+      "encodeMs": 1.7784999999566935,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/9/immediate/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.7779999999911524,
+      "encodeMs": 0.7269000000087544,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/9/debounced/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6622000000206754,
+      "encodeMs": 0.7232000000076368,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/9/debounced/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.7629999999771826,
+      "encodeMs": 0.6912000000011176,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/10/debounced/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6551999999792315,
+      "encodeMs": 0.6208999999798834,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/10/debounced/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6574999999720603,
+      "encodeMs": 0.6916999999666587,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/10/immediate/cold",
+      "query": "4",
+      "category": "all",
+      "queryMs": 5.2075000000186265,
+      "encodeMs": 11.711899999994785,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/10/immediate/cold",
+      "query": "49",
+      "category": "all",
+      "queryMs": 1.0473000000347383,
+      "encodeMs": 1.423700000043027,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/10/immediate/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.7458000000333413,
+      "encodeMs": 0.7318000000086613,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/10/immediate/warm",
+      "query": "4",
+      "category": "all",
+      "queryMs": 5.033300000010058,
+      "encodeMs": 6.163300000014715,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/10/immediate/warm",
+      "query": "49",
+      "category": "all",
+      "queryMs": 1.0890000000363216,
+      "encodeMs": 1.3173999999999069,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/10/immediate/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6878000000142492,
+      "encodeMs": 0.6977999999653548,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/11/immediate/cold",
+      "query": "4",
+      "category": "all",
+      "queryMs": 7.437199999985751,
+      "encodeMs": 6.190600000030827,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/11/immediate/cold",
+      "query": "49",
+      "category": "all",
+      "queryMs": 1.9837999999872409,
+      "encodeMs": 1.7278000000515021,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/11/immediate/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6564999999827705,
+      "encodeMs": 0.8302000000257976,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/11/immediate/warm",
+      "query": "4",
+      "category": "all",
+      "queryMs": 6.770400000037625,
+      "encodeMs": 6.228400000021793,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/11/immediate/warm",
+      "query": "49",
+      "category": "all",
+      "queryMs": 1.1087000000406988,
+      "encodeMs": 1.298700000043027,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/11/immediate/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6999000000068918,
+      "encodeMs": 0.6832999999751337,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/11/debounced/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.8007000000216067,
+      "encodeMs": 0.7782000000006519,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/11/debounced/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.7360999999800697,
+      "encodeMs": 1.0742999999783933,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/12/debounced/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 1.170299999997951,
+      "encodeMs": 1.4180000000051223,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/12/debounced/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6222999999881722,
+      "encodeMs": 0.8123999999952503,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/12/immediate/cold",
+      "query": "4",
+      "category": "all",
+      "queryMs": 6.5625,
+      "encodeMs": 6.537599999981467,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/12/immediate/cold",
+      "query": "49",
+      "category": "all",
+      "queryMs": 3.98509999999078,
+      "encodeMs": 3.724899999971967,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/12/immediate/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6673999999766238,
+      "encodeMs": 0.7050999999628402,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/12/immediate/warm",
+      "query": "4",
+      "category": "all",
+      "queryMs": 10.256499999959487,
+      "encodeMs": 8.61019999999553,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/12/immediate/warm",
+      "query": "49",
+      "category": "all",
+      "queryMs": 1.0434999999706633,
+      "encodeMs": 2.6573000000207685,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/12/immediate/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6596999999601394,
+      "encodeMs": 0.65669999999227,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/13/immediate/cold",
+      "query": "4",
+      "category": "all",
+      "queryMs": 6.190100000007078,
+      "encodeMs": 6.868699999991804,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/13/immediate/cold",
+      "query": "49",
+      "category": "all",
+      "queryMs": 1.0455999999539927,
+      "encodeMs": 1.90490000002319,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/13/immediate/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6272000000462867,
+      "encodeMs": 0.6008000000147149,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/13/immediate/warm",
+      "query": "4",
+      "category": "all",
+      "queryMs": 8.219900000025518,
+      "encodeMs": 10.76559999998426,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/13/immediate/warm",
+      "query": "49",
+      "category": "all",
+      "queryMs": 1.2348999999812804,
+      "encodeMs": 2.1107999999658205,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/13/immediate/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.6906999999773689,
+      "encodeMs": 0.6414999999688007,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/13/debounced/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.7067000000388362,
+      "encodeMs": 0.8144000000320375,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/13/debounced/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.7023000000044703,
+      "encodeMs": 0.6647000000230037,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/14/debounced/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 2.059799999988172,
+      "encodeMs": 0.946300000010524,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/14/debounced/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.7430000000167638,
+      "encodeMs": 0.7519999999785796,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/14/immediate/cold",
+      "query": "4",
+      "category": "all",
+      "queryMs": 9.478800000040792,
+      "encodeMs": 7.955300000030547,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/14/immediate/cold",
+      "query": "49",
+      "category": "all",
+      "queryMs": 2.2290999999968335,
+      "encodeMs": 3.712999999988824,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/14/immediate/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.9472999999998137,
+      "encodeMs": 1.311699999962002,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/14/immediate/warm",
+      "query": "4",
+      "category": "all",
+      "queryMs": 5.699199999973644,
+      "encodeMs": 7.621700000017881,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/14/immediate/warm",
+      "query": "49",
+      "category": "all",
+      "queryMs": 1.0350999999791384,
+      "encodeMs": 2.8267999999807216,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/14/immediate/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 2.433100000023842,
+      "encodeMs": 0.9004999999888241,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/15/immediate/cold",
+      "query": "4",
+      "category": "all",
+      "queryMs": 7.162700000044424,
+      "encodeMs": 7.908899999980349,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/15/immediate/cold",
+      "query": "49",
+      "category": "all",
+      "queryMs": 1.1829999999608845,
+      "encodeMs": 1.651499999978114,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/15/immediate/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.615700000023935,
+      "encodeMs": 0.8931999999913387,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/15/immediate/warm",
+      "query": "4",
+      "category": "all",
+      "queryMs": 5.722000000008848,
+      "encodeMs": 5.566800000029616,
+      "matches": 2084
+    },
+    {
+      "actionId": "three-keys-selective/15/immediate/warm",
+      "query": "49",
+      "category": "all",
+      "queryMs": 0.9796000000205822,
+      "encodeMs": 1.4588000000221655,
+      "matches": 199
+    },
+    {
+      "actionId": "three-keys-selective/15/immediate/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.8249000000068918,
+      "encodeMs": 0.8703000000095926,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/15/debounced/cold",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.7950999999884516,
+      "encodeMs": 1.1224999999976717,
+      "matches": 15
+    },
+    {
+      "actionId": "three-keys-selective/15/debounced/warm",
+      "query": "499",
+      "category": "all",
+      "queryMs": 0.7810999999637716,
+      "encodeMs": 0.6949000000022352,
+      "matches": 15
+    }
+  ]
+}
