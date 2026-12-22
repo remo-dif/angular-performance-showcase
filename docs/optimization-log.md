@@ -1072,6 +1072,140 @@ improvement was established.
   and the ready-frame proxy precedes paint. No Lighthouse, field INP,
   remote backend or concurrent load measurement was performed.
 
+## Step 16 — Server-paginated virtual catalog and Products facade (`product-pagination`)
+
+- **Change:** The read-only `GET /api/v1/products/pages` accepts
+  page, query and category, and returns total, page, pageSize and up to
+  50 matching products. SQLite computes the filtered count and uses
+  stable ordinal ordering with LIMIT/OFFSET. The first unfiltered page
+  is seeded from the existing 50-product preview. The virtual viewport
+  maintains the total logical row count while the page store loads the
+  rendered range and a five-row lookahead. Pending offscreen and
+  obsolete filter requests are canceled, duplicate page requests are
+  coalesced and loaded pages are retained for the active filter. A
+  filter change resets the page cache. Unloaded rows use fixed-size
+  placeholders hidden from assistive technology. Loaded rows have
+  stable product IDs, global ARIA positions and the full result count.
+  Keyboard navigation can fetch an unloaded page and skip unavailable
+  items before focusing the target button. A failed page has a retry
+  action.
+- **Architecture:** A component-scoped `ProductsFacade` exposes
+  read-only search and category signals, result state, debounce,
+  navigation-independent pagination actions and error recovery. It
+  delegates to the existing ProductService and ProductPageStore. The
+  component handles only viewport, rendering and focus, following the
+  [Angular Facade Pattern](https://angular.love/angular-facade-pattern)
+  described in the linked article. The full-result and client modes
+  remain available for controlled comparisons.
+- **Method:** [Paired product pagination results](../results\37-product-pagination-7754319/summary.md)
+  measure `77543197309d4557c27ae9a5f87b59ff84a00293`. The command was
+  `pnpm measure --label product-pagination --pagination --compression br`.
+  Both modes used the same build, live backend, 50-product preview,
+  150 ms text debounce, viewport geometry, CPU 4× and CDP network
+  conditions (150 ms latency, 204,800 bytes/s download, 84,375 bytes/s
+  upload). Two scenarios cover an unfiltered deep jump to index 3,070,
+  and search query `1` (2,084 matches) followed by a jump to index 1,370
+  within those results. The old preview's scroll is continued to the
+  intended target after the full download. The warm jump goes back to
+  the first row and then revisits the same index in the same document.
+  The warm search clears and reapplies the same query. The evaluator
+  checks visible target product identity, index and ARIA result count
+  before the next animation-frame callback. API transfer includes
+  completed page prefetches belonging to each phase, even those finishing
+  after the ready frame. Each scenario alternated the full/paged order
+  across 15 pairs. All 30 pairs, 60 browser contexts and 240 recorded
+  phases completed.
+
+### Ready frame (ms), median (min–max)
+
+| Scenario | Full-result mode | Paged mode |
+| --- | ---: | ---: |
+| Browse initial preview | 1,511.0 (1,458.1–1,586.2) | 1,500.8 (1,460.2–1,581.5) |
+| Browse cold jump to Product 3071 | 560.6 (548.3–571.6) | 207.5 (202.0–229.8) |
+| Browse repeat jump | 16.9 (12.0–22.1) | 18.7 (12.6–29.8) |
+| Search initial preview | 1,484.5 (1,455.0–1,540.5) | 1,475.7 (1,434.2–1,541.9) |
+| First search (2,084 matches) | 471.2 (458.9–497.0) | 351.5 (342.1–365.7) |
+| First filtered jump to Product 2180 | 22.7 (19.4–27.3) | 201.2 (190.3–217.5) |
+| Filtered repeat jump | 14.2 (11.3–21.7) | 15.9 (13.8–20.3) |
+| Repeat search after clearing | 358.3 (345.2–375.3) | 339.7 (331.7–350.3) |
+
+### Product API transfer bytes, median
+
+| Scenario | Full-result mode | Paged mode |
+| --- | ---: | ---: |
+| Browse initial preview | 1,139 | 1,139 |
+| Browse cold jump to Product 3071 | 50,614 | 1,096 |
+| Browse repeat jump | 0 | 0 |
+| Search initial preview | 1,139 | 1,139 |
+| First search (2,084 matches) | 22,434 | 1,134 |
+| First filtered jump to Product 2180 | 0 | 1,152 |
+| Filtered repeat jump | 0 | 0 |
+| Repeat search after clearing | 300 | 300 |
+
+### Actual loaded product objects after the phase, median
+
+| Scenario | Full-result mode | Paged mode |
+| --- | ---: | ---: |
+| Browse initial preview | 50 | 50 |
+| Browse cold jump to Product 3071 | 5,000 | 100 |
+| Browse repeat jump | 5,000 | 100 |
+| Search initial preview | 50 | 50 |
+| First search (2,084 matches) | 2,084 | 50 |
+| First filtered jump to Product 2180 | 2,084 | 100 |
+| Filtered repeat jump | 2,084 | 100 |
+| Repeat search after clearing | 2,084 | 50 |
+
+Loaded object count excludes placeholder slots and is not a heap-memory
+measurement. The cold unfiltered jump reduces transferred product bytes
+by 97.8% and readiness by
+63.0%. The first filter reduces
+transfer by 94.9% and
+readiness by 25.4%.
+Its decoded API body falls from 511,934 to 12,156 bytes. Every repeat
+jump issues zero product requests in both modes. Reapplying the same
+filter produces one HTTP 304 in each mode, with 300 estimated transfer
+bytes and the corresponding cached decoded body.
+
+The first filtered jump needs one additional page request in paged mode.
+The sum of first-filter and first-filtered-jump action intervals is
+492.8 ms full and
+550.4 ms paged. Their summed
+transfers are 22,434 and
+2,286 bytes. These sums
+exclude time between the separately measured actions.
+
+- **Verdict:** Keep on-demand pagination as the normal server mode.
+  The first unfiltered deep jump and broad first-filter readiness have
+  disjoint observed ranges in favor of pagination. The initial preview
+  and already-loaded repeat-jump ranges overlap. The full-result mode
+  reaches a previously unloaded filtered index sooner because it
+  previously loaded the entire filtered response. Pagination defers
+  that cost and substantially reduces delivered data and resident
+  product objects. The measured combined filter-plus-first-jump time
+  is higher for the paged mode, with substantially lower transfer.
+  Full-result comparison mode remains available using
+  `/products?catalog-mode=full`. There is no universal timing gain.
+- **Verification:** Six HTTP tests include page count, ordering, page
+  boundaries, empty responses, validation and ETag revalidation.
+  Thirteen unit tests include deduplication, cancellation of superseded
+  ranges and retry. The final 23-test E2E suite passed, including
+  distant jumps, page cache reuse, filtered last row, page failure
+  recovery, keyboard navigation across an unloaded page and disabled
+  rows, root text sizing, image recycling and debounce.
+  Earlier E2E attempts found the last-row test positioned before the
+  end and a rapid sequential Tab test racing the asynchronous focus
+  transition. The final tests explicitly scroll to the end and await
+  each focus transition. Production build and both pagination benchmark
+  tests passed. Existing stylesheet budget and test-only Zone.js warnings
+  remain.
+- **Environment:** Node 24.20.0, Chromium 151.0.7922.34, Windows, Intel
+  Core i7-13650HX. AC power confirmed. Seventeen Brave processes and seven
+  Node processes were observed before measurement. WMI CPU samples were
+  6%, 18%, 3%, 20%, 5%. The paired alternating order limits ordering bias
+  but interactive browser activity and background load were not
+  eliminated. These are local desktop-browser lab results with throttling.
+  Remote backend latency, field metrics and concurrent load were not measured.
+
 ## Follow-up — zoneless change detection
 
 Zoneless change detection is active at Reference point 3. To isolate its effect,
