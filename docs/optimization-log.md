@@ -853,6 +853,106 @@ of offscreen image request completion. Full catalog transfer is identical.
   single-browser-session traffic. Remote database or deployment latency,
   concurrent users and Lighthouse were outside this measurement.
 
+## Step 14 — Server-side product search and filtering (`product-search`)
+
+- **Change:** `GET /api/v1/products` accepts optional `q` and
+  `category` parameters. SQLite binds the parameters in a prepared statement,
+  uses literal substring matching against normalized name, description and
+  category fields, intersects the selected category, and preserves catalog
+  ordering. The API returns all matching products to the existing virtual
+  list. Angular uses a component-owned reactive HTTP resource for the server
+  mode, cancelling obsolete browser requests as the criteria change.
+  Search results, retry, no-match state, category options, image rendering
+  and focus behavior were checked. Clearing server filters restores the
+  preview if the full catalog has not been explicitly requested.
+  `/products?search-mode=client` retains the previous client-side filtering
+  model and the normal default uses server search. The existing interaction
+  benchmark explicitly selects the client mode for historical comparisons.
+- **Method:** [Paired product search results](../results\35-product-search-7b8c9cb/summary.md)
+  measure `7b8c9cb4dae52a3a71d7d86ae942f150e82d4f82`. The command was
+  `pnpm measure --label product-search --search --compression br`.
+  Both modes used the same build, live SQLite backend, products, cache
+  policy, CPU 4× and network settings (150 ms latency, 204,800 bytes/s
+  download and 84,375 bytes/s upload). Static assets use Brotli 11 while
+  live API responses use Brotli 6. The first action starts from the loaded
+  50-product preview in a fresh browser context. The repeat action clears
+  and then reapplies the same filter in that document. Client mode retains
+  the complete catalog in memory and server mode uses HTTP revalidation.
+  The evaluator checks the independently derived count, first visible
+  row, applied query/category and ARIA list size, and records the next
+  animation-frame callback from the first input/change event. No debounce
+  was introduced in either mode. The `cat` scenario types each of three
+  keys with 50 ms pacing, and its final query matches all 5,000 products.
+  Mode order alternates per repetition, with 15 pairs per scenario.
+  All 60 paired repetitions (120 fresh contexts and 240 actions) completed.
+
+### Action to ready frame (ms), median (min–max)
+
+| Scenario | Client cold | Server cold | Client warm | Server warm |
+| --- | ---: | ---: | ---: | ---: |
+| Narrow query | 472.9 (457.6–480.3) | 207.6 (195.8–226.1) | 16.0 (13.2–21.3) | 197.2 (185.4–208.0) |
+| Broad query | 485.6 (463.3–493.9) | 333.2 (309.5–343.8) | 18.2 (15.3–21.5) | 214.4 (195.0–224.1) |
+| Books category | 483.7 (466.0–500.5) | 263.5 (250.2–274.2) | 16.9 (16.1–21.8) | 210.4 (198.2–224.6) |
+| Three-key query | 470.5 (459.5–486.3) | 601.3 (579.0–628.8) | 138.6 (131.0–145.2) | 369.9 (341.2–378.5) |
+
+### First-filter API transfer (bytes), median
+
+| Scenario | Match count | Client cold transfer | Server cold transfer | Reduction |
+| --- | ---: | ---: | ---: | ---: |
+| Narrow query | 1 | 50,614 | 540 | 98.9% |
+| Broad query | 2,084 | 50,614 | 22,434 | 55.7% |
+| Books category | 1,000 | 50,614 | 10,459 | 79.3% |
+| Three-key query | 5,000 | 50,614 | 50,614 | 0.0% |
+
+### API decoded body bytes, median
+
+| Scenario | Client cold | Server cold | Client warm | Server warm |
+| --- | ---: | ---: | ---: | ---: |
+| Narrow query | 1,210,756 | 240 | 0 | 240 |
+| Broad query | 1,210,756 | 511,934 | 0 | 511,934 |
+| Books category | 1,210,756 | 233,171 | 0 | 233,171 |
+| Three-key query | 1,210,756 | 1,210,756 | 0 | 1,210,756 |
+
+All client-mode initial actions request the full catalog once and transfer
+50,614 bytes, while repeat actions issue no API request and transfer
+zero bytes. The three selective server scenarios issue one request each
+time. All server warm final requests return 304, transferring 300 bytes
+per action (header estimate in Resource Timing) and no newly received
+response body bytes in CDP. The server still returns cached decoded
+JSON to Angular for parsing. The three-key server scenario issues three
+requests and cancels two per action, with 30 canceled requests across
+15 cold actions and 30 across 15 warm actions. CDP reports no received
+body bytes for the canceled intermediate requests in these samples.
+A browser cancellation does not establish that SQLite work was interrupted.
+No action-window long tasks or blocking were observed in the 240 actions.
+
+- **Verdict:** The first selective filters show non-overlapping ready-frame
+  ranges in favor of server search. The narrow, broad and Books scenarios
+  cut median duration by 56.1%,
+  31.4% and 45.5% respectively.
+  The three-key query shows a regression in both cache states and the
+  same cold payload because all 5,000 products match. Client repeat
+  actions are faster in every scenario once the complete data is resident
+  in memory. Keep the requested server default for selective cold
+  searches and retain the explicit client control. There is no general
+  speedup across all interactions. The measurements expose the cost of
+  repeated network access and of queries with very broad matches.
+- **Verification:** Five HTTP tests passed, including client-vs-SQL equality
+  for narrow, broad, category, intersection, no-result, case-insensitive
+  matching of the fixture text, and literal percent/underscore and
+  SQL-like inputs. Eleven Angular unit tests (including cancellation),
+  19 end-to-end tests, four paired benchmark tests and the production
+  build passed. Existing stylesheet budget and test-only Zone.js warnings
+  remain.
+- **Environment:** Node 24.20.0, Chromium 151.0.7922.34, Windows, Intel
+  Core i7-13650HX. AC power confirmed. Brave and TiWorker were absent,
+  and six Node processes were observed. Before the run the CPU samples
+  were 16.1%, 17.2%, and 23.1%, followed by a Windows performance-counter
+  error. The paired alternating order limits ordering bias but does not
+  control background load. No Lighthouse, field INP, remote database
+  latency or concurrent-user throughput was measured. The ready-frame
+  endpoint is a DOM readiness proxy and does not include subsequent paint.
+
 ## Follow-up — zoneless change detection
 
 Zoneless change detection is active at Reference point 3. To isolate its effect,

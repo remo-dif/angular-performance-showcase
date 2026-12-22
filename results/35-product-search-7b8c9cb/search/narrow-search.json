@@ -1,0 +1,4064 @@
+{
+  "environment": {
+    "gitSha": "7b8c9cb4dae52a3a71d7d86ae942f150e82d4f82",
+    "date": "2026-12-22T09:04:44.579Z",
+    "node": "v24.20.0",
+    "chrome": "151.0.7922.34",
+    "os": "win32 10.0.26300 x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "cpuCount": 20,
+    "availableParallelism": 20,
+    "interactionCpuThrottlingRate": 4,
+    "productSearchBenchmark": true,
+    "httpCompression": "br",
+    "dataSource": "api",
+    "apiBrotliQuality": 6,
+    "buildMs": 12371.314,
+    "brotliQuality": 11,
+    "brotliPreparationMs": 7630.161700000001,
+    "brotliOriginalBytes": 4193537,
+    "brotliEncodedBytes": 469148,
+    "serverPreparationMs": 171.39429999999993,
+    "brotliBuildHits": 415,
+    "brotliRuntimeFallbacks": 0
+  },
+  "scenario": {
+    "name": "narrow-search",
+    "query": "Product 4999",
+    "category": "all",
+    "typing": false
+  },
+  "expected": {
+    "count": 1,
+    "first": "Product 4999"
+  },
+  "networkConditions": {
+    "urlPattern": "",
+    "latency": 150,
+    "downloadThroughput": 204800,
+    "uploadThroughput": 84375
+  },
+  "repetitionsPerScenario": 15,
+  "repetitions": [
+    {
+      "run": 1,
+      "order": [
+        "client",
+        "server"
+      ],
+      "client": {
+        "cold": {
+          "startMs": 1671.1000000238419,
+          "readyMs": 2133.4000000059605,
+          "durationMs": 462.2999999821186,
+          "apiTransferBytes": 50614,
+          "apiEncodedBytes": 50314,
+          "apiDecodedBytes": 1210756,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products",
+              "entryType": "resource",
+              "startTime": 1677.2000000178814,
+              "duration": 401.90000000596046,
+              "navigationId": 1444,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1677.2000000178814,
+              "domainLookupStart": 1677.2000000178814,
+              "domainLookupEnd": 1677.2000000178814,
+              "connectStart": 1677.2000000178814,
+              "secureConnectionStart": 0,
+              "connectEnd": 1677.2000000178814,
+              "requestStart": 1677.6000000238419,
+              "responseStart": 1718,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1718,
+              "responseEnd": 2079.100000023842,
+              "transferSize": 50614,
+              "encodedBodySize": 50314,
+              "decodedBodySize": 1210756,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 39.74,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 14.8,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 24.94,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 50314,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products",
+              "receivedBodyBytes": 50314,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=39.74, sql;dur=14.80, encode;dur=24.94",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2345.100000023842,
+          "readyMs": 2360.2000000178814,
+          "durationMs": 15.099999994039536,
+          "apiTransferBytes": 0,
+          "apiEncodedBytes": 0,
+          "apiDecodedBytes": 0,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [],
+          "apiRequests": 0,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 0,
+          "requests": []
+        }
+      },
+      "server": {
+        "cold": {
+          "startMs": 1737.5,
+          "readyMs": 1954.4000000059605,
+          "durationMs": 216.90000000596046,
+          "apiTransferBytes": 540,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 1746.9000000059605,
+              "duration": 190.2999999821186,
+              "navigationId": 5498,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1746.9000000059605,
+              "domainLookupStart": 1746.9000000059605,
+              "domainLookupEnd": 1746.9000000059605,
+              "connectStart": 1746.9000000059605,
+              "secureConnectionStart": 0,
+              "connectEnd": 1746.9000000059605,
+              "requestStart": 1747.4000000059605,
+              "responseStart": 1751.4000000059605,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1751.4000000059605,
+              "responseEnd": 1937.199999988079,
+              "transferSize": 540,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 2.17,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 2.03,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.13,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 240,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 240,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=2.17, sql;dur=2.03, encode;dur=0.13",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2174.699999988079,
+          "readyMs": 2371.300000011921,
+          "durationMs": 196.60000002384186,
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 2178.800000011921,
+              "duration": 172.39999997615814,
+              "navigationId": 5498,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2178.800000011921,
+              "domainLookupStart": 2178.800000011921,
+              "domainLookupEnd": 2178.800000011921,
+              "connectStart": 2178.800000011921,
+              "secureConnectionStart": 0,
+              "connectEnd": 2178.800000011921,
+              "requestStart": 2179.199999988079,
+              "responseStart": 2181.300000011921,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2181.300000011921,
+              "responseEnd": 2351.199999988079,
+              "transferSize": 300,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 1.42,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 1.32,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.1,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=1.42, sql;dur=1.32, encode;dur=0.10",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 2,
+      "order": [
+        "server",
+        "client"
+      ],
+      "server": {
+        "cold": {
+          "startMs": 1671,
+          "readyMs": 1884.5999999940395,
+          "durationMs": 213.59999999403954,
+          "apiTransferBytes": 540,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 1678,
+              "duration": 178.80000001192093,
+              "navigationId": 385,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1678,
+              "domainLookupStart": 1678,
+              "domainLookupEnd": 1678,
+              "connectStart": 1678,
+              "secureConnectionStart": 0,
+              "connectEnd": 1678,
+              "requestStart": 1678.5,
+              "responseStart": 1679.5999999940395,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1679.5999999940395,
+              "responseEnd": 1856.800000011921,
+              "transferSize": 540,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 0.7,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 0.63,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.07,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 240,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 240,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=0.70, sql;dur=0.63, encode;dur=0.07",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2124.0999999940395,
+          "readyMs": 2316.9000000059605,
+          "durationMs": 192.80000001192093,
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 2127.699999988079,
+              "duration": 168,
+              "navigationId": 385,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2127.699999988079,
+              "domainLookupStart": 2127.699999988079,
+              "domainLookupEnd": 2127.699999988079,
+              "connectStart": 2127.699999988079,
+              "secureConnectionStart": 0,
+              "connectEnd": 2127.699999988079,
+              "requestStart": 2128.199999988079,
+              "responseStart": 2129.4000000059605,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2129.4000000059605,
+              "responseEnd": 2295.699999988079,
+              "transferSize": 300,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 0.65,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 0.59,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.07,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=0.65, sql;dur=0.59, encode;dur=0.07",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      },
+      "client": {
+        "cold": {
+          "startMs": 1726.5999999940395,
+          "readyMs": 2206.9000000059605,
+          "durationMs": 480.30000001192093,
+          "apiTransferBytes": 50614,
+          "apiEncodedBytes": 50314,
+          "apiDecodedBytes": 1210756,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products",
+              "entryType": "resource",
+              "startTime": 1732.9000000059605,
+              "duration": 408.09999999403954,
+              "navigationId": 1532,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1732.9000000059605,
+              "domainLookupStart": 1732.9000000059605,
+              "domainLookupEnd": 1732.9000000059605,
+              "connectStart": 1732.9000000059605,
+              "secureConnectionStart": 0,
+              "connectEnd": 1732.9000000059605,
+              "requestStart": 1733.5,
+              "responseStart": 1778.5999999940395,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1778.5999999940395,
+              "responseEnd": 2141,
+              "transferSize": 50614,
+              "encodedBodySize": 50314,
+              "decodedBodySize": 1210756,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 44.39,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 18.2,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 26.19,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 50314,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products",
+              "receivedBodyBytes": 50314,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=44.39, sql;dur=18.20, encode;dur=26.19",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2436,
+          "readyMs": 2449.2000000178814,
+          "durationMs": 13.200000017881393,
+          "apiTransferBytes": 0,
+          "apiEncodedBytes": 0,
+          "apiDecodedBytes": 0,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [],
+          "apiRequests": 0,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 0,
+          "requests": []
+        }
+      }
+    },
+    {
+      "run": 3,
+      "order": [
+        "client",
+        "server"
+      ],
+      "client": {
+        "cold": {
+          "startMs": 1653.800000011921,
+          "readyMs": 2127.300000011921,
+          "durationMs": 473.5,
+          "apiTransferBytes": 50614,
+          "apiEncodedBytes": 50314,
+          "apiDecodedBytes": 1210756,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products",
+              "entryType": "resource",
+              "startTime": 1659.800000011921,
+              "duration": 414.5,
+              "navigationId": 8679,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1659.800000011921,
+              "domainLookupStart": 1659.800000011921,
+              "domainLookupEnd": 1659.800000011921,
+              "connectStart": 1659.800000011921,
+              "secureConnectionStart": 0,
+              "connectEnd": 1659.800000011921,
+              "requestStart": 1660.4000000059605,
+              "responseStart": 1698.4000000059605,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1698.4000000059605,
+              "responseEnd": 2074.300000011921,
+              "transferSize": 50614,
+              "encodedBodySize": 50314,
+              "decodedBodySize": 1210756,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 37.51,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 12.76,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 24.74,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 50314,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products",
+              "receivedBodyBytes": 50314,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=37.51, sql;dur=12.76, encode;dur=24.74",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2342.199999988079,
+          "readyMs": 2360.9000000059605,
+          "durationMs": 18.700000017881393,
+          "apiTransferBytes": 0,
+          "apiEncodedBytes": 0,
+          "apiDecodedBytes": 0,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [],
+          "apiRequests": 0,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 0,
+          "requests": []
+        }
+      },
+      "server": {
+        "cold": {
+          "startMs": 1674.3999999761581,
+          "readyMs": 1878.7999999821186,
+          "durationMs": 204.40000000596046,
+          "apiTransferBytes": 540,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 1686.8999999761581,
+              "duration": 172.2000000178814,
+              "navigationId": 6347,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1686.8999999761581,
+              "domainLookupStart": 1686.8999999761581,
+              "domainLookupEnd": 1686.8999999761581,
+              "connectStart": 1686.8999999761581,
+              "secureConnectionStart": 0,
+              "connectEnd": 1686.8999999761581,
+              "requestStart": 1687.699999988079,
+              "responseStart": 1690.699999988079,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1690.699999988079,
+              "responseEnd": 1859.0999999940395,
+              "transferSize": 540,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 2.12,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 1.99,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.13,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 240,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 240,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=2.12, sql;dur=1.99, encode;dur=0.13",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2319.699999988079,
+          "readyMs": 2516.899999976158,
+          "durationMs": 197.19999998807907,
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 2323.5999999940395,
+              "duration": 178.40000000596046,
+              "navigationId": 6347,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2323.5999999940395,
+              "domainLookupStart": 2323.5999999940395,
+              "domainLookupEnd": 2323.5999999940395,
+              "connectStart": 2323.5999999940395,
+              "secureConnectionStart": 0,
+              "connectEnd": 2323.5999999940395,
+              "requestStart": 2324.2999999821186,
+              "responseStart": 2326.5999999940395,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2326.5999999940395,
+              "responseEnd": 2502,
+              "transferSize": 300,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 1.61,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 1.5,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.1,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=1.61, sql;dur=1.50, encode;dur=0.10",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 4,
+      "order": [
+        "server",
+        "client"
+      ],
+      "server": {
+        "cold": {
+          "startMs": 1687.7000000178814,
+          "readyMs": 1895.800000011921,
+          "durationMs": 208.09999999403954,
+          "apiTransferBytes": 540,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 1699.800000011921,
+              "duration": 179.59999999403954,
+              "navigationId": 5692,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1699.800000011921,
+              "domainLookupStart": 1699.800000011921,
+              "domainLookupEnd": 1699.800000011921,
+              "connectStart": 1699.800000011921,
+              "secureConnectionStart": 0,
+              "connectEnd": 1699.800000011921,
+              "requestStart": 1700.4000000059605,
+              "responseStart": 1701.7000000178814,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1701.7000000178814,
+              "responseEnd": 1879.4000000059605,
+              "transferSize": 540,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 0.67,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 0.6,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.07,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 240,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 240,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=0.67, sql;dur=0.60, encode;dur=0.07",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2312.9000000059605,
+          "readyMs": 2499.4000000059605,
+          "durationMs": 186.5,
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 2316.5999999940395,
+              "duration": 168.80000001192093,
+              "navigationId": 5692,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2316.5999999940395,
+              "domainLookupStart": 2316.5999999940395,
+              "domainLookupEnd": 2316.5999999940395,
+              "connectStart": 2316.5999999940395,
+              "secureConnectionStart": 0,
+              "connectEnd": 2316.5999999940395,
+              "requestStart": 2317,
+              "responseStart": 2318.5,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2318.5,
+              "responseEnd": 2485.4000000059605,
+              "transferSize": 300,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 1.04,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 0.88,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.16,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=1.04, sql;dur=0.88, encode;dur=0.16",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      },
+      "client": {
+        "cold": {
+          "startMs": 1690.199999988079,
+          "readyMs": 2155.199999988079,
+          "durationMs": 465,
+          "apiTransferBytes": 50614,
+          "apiEncodedBytes": 50314,
+          "apiDecodedBytes": 1210756,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products",
+              "entryType": "resource",
+              "startTime": 1698.199999988079,
+              "duration": 407.80000001192093,
+              "navigationId": 6565,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1698.199999988079,
+              "domainLookupStart": 1698.199999988079,
+              "domainLookupEnd": 1698.199999988079,
+              "connectStart": 1698.199999988079,
+              "secureConnectionStart": 0,
+              "connectEnd": 1698.199999988079,
+              "requestStart": 1698.699999988079,
+              "responseStart": 1734.8999999761581,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1734.8999999761581,
+              "responseEnd": 2106,
+              "transferSize": 50614,
+              "encodedBodySize": 50314,
+              "decodedBodySize": 1210756,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 35.79,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 17.55,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 18.23,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 50314,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products",
+              "receivedBodyBytes": 50314,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=35.79, sql;dur=17.55, encode;dur=18.23",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2387.0999999940395,
+          "readyMs": 2400.899999976158,
+          "durationMs": 13.799999982118607,
+          "apiTransferBytes": 0,
+          "apiEncodedBytes": 0,
+          "apiDecodedBytes": 0,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [],
+          "apiRequests": 0,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 0,
+          "requests": []
+        }
+      }
+    },
+    {
+      "run": 5,
+      "order": [
+        "client",
+        "server"
+      ],
+      "client": {
+        "cold": {
+          "startMs": 1678.0999999940395,
+          "readyMs": 2152,
+          "durationMs": 473.90000000596046,
+          "apiTransferBytes": 50614,
+          "apiEncodedBytes": 50314,
+          "apiDecodedBytes": 1210756,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products",
+              "entryType": "resource",
+              "startTime": 1686.0999999940395,
+              "duration": 416.40000000596046,
+              "navigationId": 2993,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1686.0999999940395,
+              "domainLookupStart": 1686.0999999940395,
+              "domainLookupEnd": 1686.0999999940395,
+              "connectStart": 1686.0999999940395,
+              "secureConnectionStart": 0,
+              "connectEnd": 1686.0999999940395,
+              "requestStart": 1686.5,
+              "responseStart": 1721.4000000059605,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1721.4000000059605,
+              "responseEnd": 2102.5,
+              "transferSize": 50614,
+              "encodedBodySize": 50314,
+              "decodedBodySize": 1210756,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 34.45,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 15.65,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 18.8,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 50314,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products",
+              "receivedBodyBytes": 50314,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=34.45, sql;dur=15.65, encode;dur=18.80",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2391.9000000059605,
+          "readyMs": 2407.4000000059605,
+          "durationMs": 15.5,
+          "apiTransferBytes": 0,
+          "apiEncodedBytes": 0,
+          "apiDecodedBytes": 0,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [],
+          "apiRequests": 0,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 0,
+          "requests": []
+        }
+      },
+      "server": {
+        "cold": {
+          "startMs": 1679.8999999761581,
+          "readyMs": 1886.0999999940395,
+          "durationMs": 206.2000000178814,
+          "apiTransferBytes": 540,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 1690.8999999761581,
+              "duration": 178.90000000596046,
+              "navigationId": 6024,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1690.8999999761581,
+              "domainLookupStart": 1690.8999999761581,
+              "domainLookupEnd": 1690.8999999761581,
+              "connectStart": 1690.8999999761581,
+              "secureConnectionStart": 0,
+              "connectEnd": 1690.8999999761581,
+              "requestStart": 1691.5999999940395,
+              "responseStart": 1693.5999999940395,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1693.5999999940395,
+              "responseEnd": 1869.7999999821186,
+              "transferSize": 540,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 1.38,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 1.29,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.09,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 240,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 240,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=1.38, sql;dur=1.29, encode;dur=0.09",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2079.699999988079,
+          "readyMs": 2278,
+          "durationMs": 198.30000001192093,
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 2083.5,
+              "duration": 178.59999999403954,
+              "navigationId": 6024,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2083.5,
+              "domainLookupStart": 2083.5,
+              "domainLookupEnd": 2083.5,
+              "connectStart": 2083.5,
+              "secureConnectionStart": 0,
+              "connectEnd": 2083.5,
+              "requestStart": 2084.0999999940395,
+              "responseStart": 2085.399999976158,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2085.399999976158,
+              "responseEnd": 2262.0999999940395,
+              "transferSize": 300,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 0.84,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 0.77,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.06,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=0.84, sql;dur=0.77, encode;dur=0.06",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 6,
+      "order": [
+        "server",
+        "client"
+      ],
+      "server": {
+        "cold": {
+          "startMs": 1641.300000011921,
+          "readyMs": 1850.300000011921,
+          "durationMs": 209,
+          "apiTransferBytes": 540,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 1649.300000011921,
+              "duration": 182.19999998807907,
+              "navigationId": 5087,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1649.300000011921,
+              "domainLookupStart": 1649.300000011921,
+              "domainLookupEnd": 1649.300000011921,
+              "connectStart": 1649.300000011921,
+              "secureConnectionStart": 0,
+              "connectEnd": 1649.300000011921,
+              "requestStart": 1649.9000000059605,
+              "responseStart": 1651.1000000238419,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1651.1000000238419,
+              "responseEnd": 1831.5,
+              "transferSize": 540,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 0.58,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 0.51,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.07,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 240,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 240,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=0.58, sql;dur=0.51, encode;dur=0.07",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2264.800000011921,
+          "readyMs": 2461.9000000059605,
+          "durationMs": 197.09999999403954,
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 2269.300000011921,
+              "duration": 173,
+              "navigationId": 5087,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2269.300000011921,
+              "domainLookupStart": 2269.300000011921,
+              "domainLookupEnd": 2269.300000011921,
+              "connectStart": 2269.300000011921,
+              "secureConnectionStart": 0,
+              "connectEnd": 2269.300000011921,
+              "requestStart": 2269.9000000059605,
+              "responseStart": 2271.800000011921,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2271.800000011921,
+              "responseEnd": 2442.300000011921,
+              "transferSize": 300,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 1.36,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 1.27,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.09,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=1.36, sql;dur=1.27, encode;dur=0.09",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      },
+      "client": {
+        "cold": {
+          "startMs": 1656.7000000178814,
+          "readyMs": 2129.5999999940395,
+          "durationMs": 472.89999997615814,
+          "apiTransferBytes": 50614,
+          "apiEncodedBytes": 50314,
+          "apiDecodedBytes": 1210756,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products",
+              "entryType": "resource",
+              "startTime": 1664.800000011921,
+              "duration": 411.7999999821186,
+              "navigationId": 556,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1664.800000011921,
+              "domainLookupStart": 1664.800000011921,
+              "domainLookupEnd": 1664.800000011921,
+              "connectStart": 1664.800000011921,
+              "secureConnectionStart": 0,
+              "connectEnd": 1664.800000011921,
+              "requestStart": 1665.2000000178814,
+              "responseStart": 1700.800000011921,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1700.800000011921,
+              "responseEnd": 2076.5999999940395,
+              "transferSize": 50614,
+              "encodedBodySize": 50314,
+              "decodedBodySize": 1210756,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 34.99,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 10.83,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 24.16,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 50314,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products",
+              "receivedBodyBytes": 50314,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=34.99, sql;dur=10.83, encode;dur=24.16",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2309,
+          "readyMs": 2325,
+          "durationMs": 16,
+          "apiTransferBytes": 0,
+          "apiEncodedBytes": 0,
+          "apiDecodedBytes": 0,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [],
+          "apiRequests": 0,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 0,
+          "requests": []
+        }
+      }
+    },
+    {
+      "run": 7,
+      "order": [
+        "client",
+        "server"
+      ],
+      "client": {
+        "cold": {
+          "startMs": 1804.699999988079,
+          "readyMs": 2265.300000011921,
+          "durationMs": 460.60000002384186,
+          "apiTransferBytes": 50614,
+          "apiEncodedBytes": 50314,
+          "apiDecodedBytes": 1210756,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products",
+              "entryType": "resource",
+              "startTime": 1809.800000011921,
+              "duration": 403.7999999821186,
+              "navigationId": 4603,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1809.800000011921,
+              "domainLookupStart": 1809.800000011921,
+              "domainLookupEnd": 1809.800000011921,
+              "connectStart": 1809.800000011921,
+              "secureConnectionStart": 0,
+              "connectEnd": 1809.800000011921,
+              "requestStart": 1810.5,
+              "responseStart": 1845,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1845,
+              "responseEnd": 2213.5999999940395,
+              "transferSize": 50614,
+              "encodedBodySize": 50314,
+              "decodedBodySize": 1210756,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 33.98,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 12.11,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 21.87,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 50314,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products",
+              "receivedBodyBytes": 50314,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=33.98, sql;dur=12.11, encode;dur=21.87",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2431.699999988079,
+          "readyMs": 2448.300000011921,
+          "durationMs": 16.600000023841858,
+          "apiTransferBytes": 0,
+          "apiEncodedBytes": 0,
+          "apiDecodedBytes": 0,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [],
+          "apiRequests": 0,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 0,
+          "requests": []
+        }
+      },
+      "server": {
+        "cold": {
+          "startMs": 1657.199999988079,
+          "readyMs": 1864.5,
+          "durationMs": 207.30000001192093,
+          "apiTransferBytes": 540,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 1666.800000011921,
+              "duration": 181.39999997615814,
+              "navigationId": 7150,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1666.800000011921,
+              "domainLookupStart": 1666.800000011921,
+              "domainLookupEnd": 1666.800000011921,
+              "connectStart": 1666.800000011921,
+              "secureConnectionStart": 0,
+              "connectEnd": 1666.800000011921,
+              "requestStart": 1667.199999988079,
+              "responseStart": 1668.199999988079,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1668.199999988079,
+              "responseEnd": 1848.199999988079,
+              "transferSize": 540,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 0.62,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 0.55,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.07,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 240,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 240,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=0.62, sql;dur=0.55, encode;dur=0.07",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2250.5,
+          "readyMs": 2449.5999999940395,
+          "durationMs": 199.09999999403954,
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 2254.5,
+              "duration": 179.90000000596046,
+              "navigationId": 7150,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2254.5,
+              "domainLookupStart": 2254.5,
+              "domainLookupEnd": 2254.5,
+              "connectStart": 2254.5,
+              "secureConnectionStart": 0,
+              "connectEnd": 2254.5,
+              "requestStart": 2255,
+              "responseStart": 2256.0999999940395,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2256.0999999940395,
+              "responseEnd": 2434.4000000059605,
+              "transferSize": 300,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 0.73,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 0.66,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.07,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=0.73, sql;dur=0.66, encode;dur=0.07",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 8,
+      "order": [
+        "server",
+        "client"
+      ],
+      "server": {
+        "cold": {
+          "startMs": 1801.5999999940395,
+          "readyMs": 2007,
+          "durationMs": 205.40000000596046,
+          "apiTransferBytes": 540,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 1809.5999999940395,
+              "duration": 176.69999998807907,
+              "navigationId": 7512,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1809.5999999940395,
+              "domainLookupStart": 1809.5999999940395,
+              "domainLookupEnd": 1809.5999999940395,
+              "connectStart": 1809.5999999940395,
+              "secureConnectionStart": 0,
+              "connectEnd": 1809.5999999940395,
+              "requestStart": 1810,
+              "responseStart": 1812.5,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1812.5,
+              "responseEnd": 1986.2999999821186,
+              "transferSize": 540,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 1.74,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 1.64,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.11,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 240,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 240,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=1.74, sql;dur=1.64, encode;dur=0.11",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2337.5999999940395,
+          "readyMs": 2545.5999999940395,
+          "durationMs": 208,
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 2341.699999988079,
+              "duration": 177.40000000596046,
+              "navigationId": 7512,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2341.699999988079,
+              "domainLookupStart": 2341.699999988079,
+              "domainLookupEnd": 2341.699999988079,
+              "connectStart": 2341.699999988079,
+              "secureConnectionStart": 0,
+              "connectEnd": 2341.699999988079,
+              "requestStart": 2342.199999988079,
+              "responseStart": 2344,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2344,
+              "responseEnd": 2519.0999999940395,
+              "transferSize": 300,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 1.22,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 1.14,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.08,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=1.22, sql;dur=1.14, encode;dur=0.08",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      },
+      "client": {
+        "cold": {
+          "startMs": 1718.0999999940395,
+          "readyMs": 2189.4000000059605,
+          "durationMs": 471.30000001192093,
+          "apiTransferBytes": 50614,
+          "apiEncodedBytes": 50314,
+          "apiDecodedBytes": 1210756,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products",
+              "entryType": "resource",
+              "startTime": 1726.5999999940395,
+              "duration": 411.10000002384186,
+              "navigationId": 8309,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1726.5999999940395,
+              "domainLookupStart": 1726.5999999940395,
+              "domainLookupEnd": 1726.5999999940395,
+              "connectStart": 1726.5999999940395,
+              "secureConnectionStart": 0,
+              "connectEnd": 1726.5999999940395,
+              "requestStart": 1727,
+              "responseStart": 1762.0999999940395,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1762.0999999940395,
+              "responseEnd": 2137.7000000178814,
+              "transferSize": 50614,
+              "encodedBodySize": 50314,
+              "decodedBodySize": 1210756,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 34.56,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 16.47,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 18.09,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 50314,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products",
+              "receivedBodyBytes": 50314,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=34.56, sql;dur=16.47, encode;dur=18.09",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2505.7000000178814,
+          "readyMs": 2523.0999999940395,
+          "durationMs": 17.399999976158142,
+          "apiTransferBytes": 0,
+          "apiEncodedBytes": 0,
+          "apiDecodedBytes": 0,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [],
+          "apiRequests": 0,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 0,
+          "requests": []
+        }
+      }
+    },
+    {
+      "run": 9,
+      "order": [
+        "client",
+        "server"
+      ],
+      "client": {
+        "cold": {
+          "startMs": 1669.9000000059605,
+          "readyMs": 2145.7000000178814,
+          "durationMs": 475.80000001192093,
+          "apiTransferBytes": 50614,
+          "apiEncodedBytes": 50314,
+          "apiDecodedBytes": 1210756,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products",
+              "entryType": "resource",
+              "startTime": 1678.300000011921,
+              "duration": 413.2999999821186,
+              "navigationId": 4721,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1678.300000011921,
+              "domainLookupStart": 1678.300000011921,
+              "domainLookupEnd": 1678.300000011921,
+              "connectStart": 1678.300000011921,
+              "secureConnectionStart": 0,
+              "connectEnd": 1678.300000011921,
+              "requestStart": 1678.7000000178814,
+              "responseStart": 1722.9000000059605,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1722.9000000059605,
+              "responseEnd": 2091.5999999940395,
+              "transferSize": 50614,
+              "encodedBodySize": 50314,
+              "decodedBodySize": 1210756,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 43.53,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 18.99,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 24.54,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 50314,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products",
+              "receivedBodyBytes": 50314,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=43.53, sql;dur=18.99, encode;dur=24.54",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2367.300000011921,
+          "readyMs": 2385.9000000059605,
+          "durationMs": 18.599999994039536,
+          "apiTransferBytes": 0,
+          "apiEncodedBytes": 0,
+          "apiDecodedBytes": 0,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [],
+          "apiRequests": 0,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 0,
+          "requests": []
+        }
+      },
+      "server": {
+        "cold": {
+          "startMs": 1672.9000000059605,
+          "readyMs": 1879.5,
+          "durationMs": 206.59999999403954,
+          "apiTransferBytes": 540,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 1680.4000000059605,
+              "duration": 173.90000000596046,
+              "navigationId": 8378,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1680.4000000059605,
+              "domainLookupStart": 1680.4000000059605,
+              "domainLookupEnd": 1680.4000000059605,
+              "connectStart": 1680.4000000059605,
+              "secureConnectionStart": 0,
+              "connectEnd": 1680.4000000059605,
+              "requestStart": 1681,
+              "responseStart": 1682.2000000178814,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1682.2000000178814,
+              "responseEnd": 1854.300000011921,
+              "transferSize": 540,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 0.71,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 0.63,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.08,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 240,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 240,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=0.71, sql;dur=0.63, encode;dur=0.08",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2126.4000000059605,
+          "readyMs": 2333.9000000059605,
+          "durationMs": 207.5,
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 2130.5,
+              "duration": 181.80000001192093,
+              "navigationId": 8378,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2130.5,
+              "domainLookupStart": 2130.5,
+              "domainLookupEnd": 2130.5,
+              "connectStart": 2130.5,
+              "secureConnectionStart": 0,
+              "connectEnd": 2130.5,
+              "requestStart": 2130.9000000059605,
+              "responseStart": 2132.300000011921,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2132.300000011921,
+              "responseEnd": 2312.300000011921,
+              "transferSize": 300,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 0.98,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 0.9,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.09,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=0.98, sql;dur=0.90, encode;dur=0.09",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 10,
+      "order": [
+        "server",
+        "client"
+      ],
+      "server": {
+        "cold": {
+          "startMs": 1719.5,
+          "readyMs": 1927.0999999940395,
+          "durationMs": 207.59999999403954,
+          "apiTransferBytes": 540,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 1728.800000011921,
+              "duration": 177.59999999403954,
+              "navigationId": 451,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1728.800000011921,
+              "domainLookupStart": 1728.800000011921,
+              "domainLookupEnd": 1728.800000011921,
+              "connectStart": 1728.800000011921,
+              "secureConnectionStart": 0,
+              "connectEnd": 1728.800000011921,
+              "requestStart": 1729.300000011921,
+              "responseStart": 1730.7000000178814,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1730.7000000178814,
+              "responseEnd": 1906.4000000059605,
+              "transferSize": 540,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 0.63,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 0.56,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.07,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 240,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 240,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=0.63, sql;dur=0.56, encode;dur=0.07",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2152.5,
+          "readyMs": 2351,
+          "durationMs": 198.5,
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 2156,
+              "duration": 176.80000001192093,
+              "navigationId": 451,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2156,
+              "domainLookupStart": 2156,
+              "domainLookupEnd": 2156,
+              "connectStart": 2156,
+              "secureConnectionStart": 0,
+              "connectEnd": 2156,
+              "requestStart": 2156.5,
+              "responseStart": 2157.5,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2157.5,
+              "responseEnd": 2332.800000011921,
+              "transferSize": 300,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 0.61,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 0.55,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.07,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=0.61, sql;dur=0.55, encode;dur=0.07",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      },
+      "client": {
+        "cold": {
+          "startMs": 1677.0999999940395,
+          "readyMs": 2134.699999988079,
+          "durationMs": 457.59999999403954,
+          "apiTransferBytes": 50614,
+          "apiEncodedBytes": 50314,
+          "apiDecodedBytes": 1210756,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products",
+              "entryType": "resource",
+              "startTime": 1682.0999999940395,
+              "duration": 407.19999998807907,
+              "navigationId": 9831,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1682.0999999940395,
+              "domainLookupStart": 1682.0999999940395,
+              "domainLookupEnd": 1682.0999999940395,
+              "connectStart": 1682.0999999940395,
+              "secureConnectionStart": 0,
+              "connectEnd": 1682.0999999940395,
+              "requestStart": 1682.5,
+              "responseStart": 1708.0999999940395,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1708.0999999940395,
+              "responseEnd": 2089.2999999821186,
+              "transferSize": 50614,
+              "encodedBodySize": 50314,
+              "decodedBodySize": 1210756,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 25.18,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 10.53,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 14.64,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 50314,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products",
+              "receivedBodyBytes": 50314,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=25.18, sql;dur=10.53, encode;dur=14.64",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2363.5999999940395,
+          "readyMs": 2384.899999976158,
+          "durationMs": 21.299999982118607,
+          "apiTransferBytes": 0,
+          "apiEncodedBytes": 0,
+          "apiDecodedBytes": 0,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [],
+          "apiRequests": 0,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 0,
+          "requests": []
+        }
+      }
+    },
+    {
+      "run": 11,
+      "order": [
+        "client",
+        "server"
+      ],
+      "client": {
+        "cold": {
+          "startMs": 1629.5,
+          "readyMs": 2100.800000011921,
+          "durationMs": 471.30000001192093,
+          "apiTransferBytes": 50614,
+          "apiEncodedBytes": 50314,
+          "apiDecodedBytes": 1210756,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products",
+              "entryType": "resource",
+              "startTime": 1636.5999999940395,
+              "duration": 406.30000001192093,
+              "navigationId": 8954,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1636.5999999940395,
+              "domainLookupStart": 1636.5999999940395,
+              "domainLookupEnd": 1636.5999999940395,
+              "connectStart": 1636.5999999940395,
+              "secureConnectionStart": 0,
+              "connectEnd": 1636.5999999940395,
+              "requestStart": 1637.0999999940395,
+              "responseStart": 1669,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1669,
+              "responseEnd": 2042.9000000059605,
+              "transferSize": 50614,
+              "encodedBodySize": 50314,
+              "decodedBodySize": 1210756,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 31.41,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 10.22,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 21.19,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 50314,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products",
+              "receivedBodyBytes": 50314,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=31.41, sql;dur=10.22, encode;dur=21.19",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2280.5,
+          "readyMs": 2295.300000011921,
+          "durationMs": 14.800000011920929,
+          "apiTransferBytes": 0,
+          "apiEncodedBytes": 0,
+          "apiDecodedBytes": 0,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [],
+          "apiRequests": 0,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 0,
+          "requests": []
+        }
+      },
+      "server": {
+        "cold": {
+          "startMs": 1677.5999999940395,
+          "readyMs": 1873.4000000059605,
+          "durationMs": 195.80000001192093,
+          "apiTransferBytes": 540,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 1684.5,
+              "duration": 172.7000000178814,
+              "navigationId": 8970,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1684.5,
+              "domainLookupStart": 1684.5,
+              "domainLookupEnd": 1684.5,
+              "connectStart": 1684.5,
+              "secureConnectionStart": 0,
+              "connectEnd": 1684.5,
+              "requestStart": 1685.0999999940395,
+              "responseStart": 1686.2000000178814,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1686.2000000178814,
+              "responseEnd": 1857.2000000178814,
+              "transferSize": 540,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 0.66,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 0.59,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.07,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 240,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 240,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=0.66, sql;dur=0.59, encode;dur=0.07",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2053.5999999940395,
+          "readyMs": 2256.5999999940395,
+          "durationMs": 203,
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 2057.5,
+              "duration": 178.5,
+              "navigationId": 8970,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2057.5,
+              "domainLookupStart": 2057.5,
+              "domainLookupEnd": 2057.5,
+              "connectStart": 2057.5,
+              "secureConnectionStart": 0,
+              "connectEnd": 2057.5,
+              "requestStart": 2058,
+              "responseStart": 2059,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2059,
+              "responseEnd": 2236,
+              "transferSize": 300,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 0.59,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 0.53,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.06,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=0.59, sql;dur=0.53, encode;dur=0.06",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 12,
+      "order": [
+        "server",
+        "client"
+      ],
+      "server": {
+        "cold": {
+          "startMs": 1722.0999999940395,
+          "readyMs": 1936.5,
+          "durationMs": 214.40000000596046,
+          "apiTransferBytes": 540,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 1731,
+              "duration": 180.69999998807907,
+              "navigationId": 1063,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1731,
+              "domainLookupStart": 1731,
+              "domainLookupEnd": 1731,
+              "connectStart": 1731,
+              "secureConnectionStart": 0,
+              "connectEnd": 1731,
+              "requestStart": 1731.699999988079,
+              "responseStart": 1733.699999988079,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1733.699999988079,
+              "responseEnd": 1911.699999988079,
+              "transferSize": 540,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 1.45,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 1.31,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.09,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 240,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 240,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=1.45, sql;dur=1.31, encode;dur=0.09",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2171.9000000059605,
+          "readyMs": 2367,
+          "durationMs": 195.09999999403954,
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 2175.5,
+              "duration": 177.59999999403954,
+              "navigationId": 1063,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2175.5,
+              "domainLookupStart": 2175.5,
+              "domainLookupEnd": 2175.5,
+              "connectStart": 2175.5,
+              "secureConnectionStart": 0,
+              "connectEnd": 2175.5,
+              "requestStart": 2176.0999999940395,
+              "responseStart": 2178.699999988079,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2178.699999988079,
+              "responseEnd": 2353.0999999940395,
+              "transferSize": 300,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 1.86,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 1.75,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.11,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=1.86, sql;dur=1.75, encode;dur=0.11",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      },
+      "client": {
+        "cold": {
+          "startMs": 1698.8999999761581,
+          "readyMs": 2169.699999988079,
+          "durationMs": 470.80000001192093,
+          "apiTransferBytes": 50614,
+          "apiEncodedBytes": 50314,
+          "apiDecodedBytes": 1210756,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products",
+              "entryType": "resource",
+              "startTime": 1705.7999999821186,
+              "duration": 404.7000000178814,
+              "navigationId": 9169,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1705.7999999821186,
+              "domainLookupStart": 1705.7999999821186,
+              "domainLookupEnd": 1705.7999999821186,
+              "connectStart": 1705.7999999821186,
+              "secureConnectionStart": 0,
+              "connectEnd": 1705.7999999821186,
+              "requestStart": 1706.3999999761581,
+              "responseStart": 1743.7999999821186,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1743.7999999821186,
+              "responseEnd": 2110.5,
+              "transferSize": 50614,
+              "encodedBodySize": 50314,
+              "decodedBodySize": 1210756,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 36.82,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 11.69,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 25.12,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 50314,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products",
+              "receivedBodyBytes": 50314,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=36.82, sql;dur=11.69, encode;dur=25.12",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2349.5,
+          "readyMs": 2363.5999999940395,
+          "durationMs": 14.099999994039536,
+          "apiTransferBytes": 0,
+          "apiEncodedBytes": 0,
+          "apiDecodedBytes": 0,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [],
+          "apiRequests": 0,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 0,
+          "requests": []
+        }
+      }
+    },
+    {
+      "run": 13,
+      "order": [
+        "client",
+        "server"
+      ],
+      "client": {
+        "cold": {
+          "startMs": 1703.199999988079,
+          "readyMs": 2182,
+          "durationMs": 478.80000001192093,
+          "apiTransferBytes": 50614,
+          "apiEncodedBytes": 50314,
+          "apiDecodedBytes": 1210756,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products",
+              "entryType": "resource",
+              "startTime": 1708.699999988079,
+              "duration": 414.90000000596046,
+              "navigationId": 4777,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1708.699999988079,
+              "domainLookupStart": 1708.699999988079,
+              "domainLookupEnd": 1708.699999988079,
+              "connectStart": 1708.699999988079,
+              "secureConnectionStart": 0,
+              "connectEnd": 1708.699999988079,
+              "requestStart": 1709.0999999940395,
+              "responseStart": 1743.4000000059605,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1743.4000000059605,
+              "responseEnd": 2123.5999999940395,
+              "transferSize": 50614,
+              "encodedBodySize": 50314,
+              "decodedBodySize": 1210756,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 33.51,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 11.66,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 21.85,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 50314,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products",
+              "receivedBodyBytes": 50314,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=33.51, sql;dur=11.66, encode;dur=21.85",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2379.199999988079,
+          "readyMs": 2393.800000011921,
+          "durationMs": 14.600000023841858,
+          "apiTransferBytes": 0,
+          "apiEncodedBytes": 0,
+          "apiDecodedBytes": 0,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [],
+          "apiRequests": 0,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 0,
+          "requests": []
+        }
+      },
+      "server": {
+        "cold": {
+          "startMs": 1654.5999999940395,
+          "readyMs": 1853.199999988079,
+          "durationMs": 198.59999999403954,
+          "apiTransferBytes": 540,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 1664.4000000059605,
+              "duration": 172.69999998807907,
+              "navigationId": 1749,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1664.4000000059605,
+              "domainLookupStart": 1664.4000000059605,
+              "domainLookupEnd": 1664.4000000059605,
+              "connectStart": 1664.4000000059605,
+              "secureConnectionStart": 0,
+              "connectEnd": 1664.4000000059605,
+              "requestStart": 1664.800000011921,
+              "responseStart": 1666.4000000059605,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1666.4000000059605,
+              "responseEnd": 1837.0999999940395,
+              "transferSize": 540,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 1.07,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 0.99,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.08,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 240,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 240,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=1.07, sql;dur=0.99, encode;dur=0.08",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2201.199999988079,
+          "readyMs": 2386.5999999940395,
+          "durationMs": 185.40000000596046,
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 2205.199999988079,
+              "duration": 167.40000000596046,
+              "navigationId": 1749,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2205.199999988079,
+              "domainLookupStart": 2205.199999988079,
+              "domainLookupEnd": 2205.199999988079,
+              "connectStart": 2205.199999988079,
+              "secureConnectionStart": 0,
+              "connectEnd": 2205.199999988079,
+              "requestStart": 2205.5999999940395,
+              "responseStart": 2206.699999988079,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2206.699999988079,
+              "responseEnd": 2372.5999999940395,
+              "transferSize": 300,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 0.62,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 0.55,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.06,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=0.62, sql;dur=0.55, encode;dur=0.06",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 14,
+      "order": [
+        "server",
+        "client"
+      ],
+      "server": {
+        "cold": {
+          "startMs": 1682.5,
+          "readyMs": 1908.6000000238419,
+          "durationMs": 226.10000002384186,
+          "apiTransferBytes": 540,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 1689.300000011921,
+              "duration": 188,
+              "navigationId": 3428,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1689.300000011921,
+              "domainLookupStart": 1689.300000011921,
+              "domainLookupEnd": 1689.300000011921,
+              "connectStart": 1689.300000011921,
+              "secureConnectionStart": 0,
+              "connectEnd": 1689.300000011921,
+              "requestStart": 1689.7000000178814,
+              "responseStart": 1690.7000000178814,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1690.7000000178814,
+              "responseEnd": 1877.300000011921,
+              "transferSize": 540,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 0.61,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 0.55,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.06,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 240,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 240,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=0.61, sql;dur=0.55, encode;dur=0.06",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2141,
+          "readyMs": 2335.300000011921,
+          "durationMs": 194.30000001192093,
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 2145,
+              "duration": 176.40000000596046,
+              "navigationId": 3428,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2145,
+              "domainLookupStart": 2145,
+              "domainLookupEnd": 2145,
+              "connectStart": 2145,
+              "secureConnectionStart": 0,
+              "connectEnd": 2145,
+              "requestStart": 2145.5,
+              "responseStart": 2147.100000023842,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2147.100000023842,
+              "responseEnd": 2321.4000000059605,
+              "transferSize": 300,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 1.03,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 0.93,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.1,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=1.03, sql;dur=0.93, encode;dur=0.10",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      },
+      "client": {
+        "cold": {
+          "startMs": 1655.300000011921,
+          "readyMs": 2133.4000000059605,
+          "durationMs": 478.09999999403954,
+          "apiTransferBytes": 50614,
+          "apiEncodedBytes": 50314,
+          "apiDecodedBytes": 1210756,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products",
+              "entryType": "resource",
+              "startTime": 1663.9000000059605,
+              "duration": 418.30000001192093,
+              "navigationId": 7927,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1663.9000000059605,
+              "domainLookupStart": 1663.9000000059605,
+              "domainLookupEnd": 1663.9000000059605,
+              "connectStart": 1663.9000000059605,
+              "secureConnectionStart": 0,
+              "connectEnd": 1663.9000000059605,
+              "requestStart": 1664.1000000238419,
+              "responseStart": 1704.9000000059605,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1704.9000000059605,
+              "responseEnd": 2082.2000000178814,
+              "transferSize": 50614,
+              "encodedBodySize": 50314,
+              "decodedBodySize": 1210756,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 40.07,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 15.56,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 24.5,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 50314,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products",
+              "receivedBodyBytes": 50314,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=40.07, sql;dur=15.56, encode;dur=24.50",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2328.100000023842,
+          "readyMs": 2344.4000000059605,
+          "durationMs": 16.299999982118607,
+          "apiTransferBytes": 0,
+          "apiEncodedBytes": 0,
+          "apiDecodedBytes": 0,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [],
+          "apiRequests": 0,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 0,
+          "requests": []
+        }
+      }
+    },
+    {
+      "run": 15,
+      "order": [
+        "client",
+        "server"
+      ],
+      "client": {
+        "cold": {
+          "startMs": 1677.6000000238419,
+          "readyMs": 2150.7000000178814,
+          "durationMs": 473.09999999403954,
+          "apiTransferBytes": 50614,
+          "apiEncodedBytes": 50314,
+          "apiDecodedBytes": 1210756,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products",
+              "entryType": "resource",
+              "startTime": 1683.7000000178814,
+              "duration": 412.5,
+              "navigationId": 3792,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "br",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1683.7000000178814,
+              "domainLookupStart": 1683.7000000178814,
+              "domainLookupEnd": 1683.7000000178814,
+              "connectStart": 1683.7000000178814,
+              "secureConnectionStart": 0,
+              "connectEnd": 1683.7000000178814,
+              "requestStart": 1684,
+              "responseStart": 1716.1000000238419,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1716.1000000238419,
+              "responseEnd": 2096.2000000178814,
+              "transferSize": 50614,
+              "encodedBodySize": 50314,
+              "decodedBodySize": 1210756,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 31.59,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 14.97,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 16.62,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 50314,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products",
+              "receivedBodyBytes": 50314,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=31.59, sql;dur=14.97, encode;dur=16.62",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2332.4000000059605,
+          "readyMs": 2351.100000023842,
+          "durationMs": 18.700000017881393,
+          "apiTransferBytes": 0,
+          "apiEncodedBytes": 0,
+          "apiDecodedBytes": 0,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [],
+          "apiRequests": 0,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 0,
+          "requests": []
+        }
+      },
+      "server": {
+        "cold": {
+          "startMs": 1701.300000011921,
+          "readyMs": 1914.800000011921,
+          "durationMs": 213.5,
+          "apiTransferBytes": 540,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 1712.5999999940395,
+              "duration": 179.5,
+              "navigationId": 492,
+              "initiatorType": "fetch",
+              "deliveryType": "",
+              "nextHopProtocol": "http/1.1",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 1712.5999999940395,
+              "domainLookupStart": 1712.5999999940395,
+              "domainLookupEnd": 1712.5999999940395,
+              "connectStart": 1712.5999999940395,
+              "secureConnectionStart": 0,
+              "connectEnd": 1712.5999999940395,
+              "requestStart": 1713.300000011921,
+              "responseStart": 1714.4000000059605,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 1714.4000000059605,
+              "responseEnd": 1892.0999999940395,
+              "transferSize": 540,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 0.6,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 0.53,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.07,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 0,
+          "apiWireBodyBytes": 240,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 240,
+              "wireStatus": 200,
+              "serverTiming": "data;dur=0.60, sql;dur=0.53, encode;dur=0.07",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        },
+        "warm": {
+          "startMs": 2154,
+          "readyMs": 2353.199999988079,
+          "durationMs": 199.19999998807907,
+          "apiTransferBytes": 300,
+          "apiEncodedBytes": 240,
+          "apiDecodedBytes": 240,
+          "longTaskCount": 0,
+          "blockingMs": 0,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "entryType": "resource",
+              "startTime": 2157.9000000059605,
+              "duration": 175.69999998807907,
+              "navigationId": 492,
+              "initiatorType": "fetch",
+              "deliveryType": "cache",
+              "nextHopProtocol": "",
+              "renderBlockingStatus": "non-blocking",
+              "contentType": "application/json",
+              "contentEncoding": "",
+              "workerStart": 0,
+              "workerRouterEvaluationStart": 0,
+              "workerCacheLookupStart": 0,
+              "workerMatchedSourceType": "",
+              "workerFinalSourceType": "",
+              "redirectStart": 0,
+              "redirectEnd": 0,
+              "fetchStart": 2157.9000000059605,
+              "domainLookupStart": 2157.9000000059605,
+              "domainLookupEnd": 2157.9000000059605,
+              "connectStart": 2157.9000000059605,
+              "secureConnectionStart": 0,
+              "connectEnd": 2157.9000000059605,
+              "requestStart": 2158.5,
+              "responseStart": 2160.5,
+              "firstInterimResponseStart": 0,
+              "finalResponseHeadersStart": 2160.5,
+              "responseEnd": 2333.5999999940395,
+              "transferSize": 300,
+              "encodedBodySize": 240,
+              "decodedBodySize": 240,
+              "responseStatus": 200,
+              "serverTiming": [
+                {
+                  "name": "data",
+                  "duration": 1.6,
+                  "description": ""
+                },
+                {
+                  "name": "sql",
+                  "duration": 1.49,
+                  "description": ""
+                },
+                {
+                  "name": "encode",
+                  "duration": 0.11,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "apiRequests": 1,
+          "apiCanceled": 0,
+          "api304": 1,
+          "apiWireBodyBytes": 0,
+          "requests": [
+            {
+              "url": "http://127.0.0.1:12900/api/v1/products?q=product+4999",
+              "receivedBodyBytes": 0,
+              "wireStatus": 304,
+              "serverTiming": "data;dur=1.60, sql;dur=1.49, encode;dur=0.11",
+              "status": 200,
+              "source": "api",
+              "finished": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
