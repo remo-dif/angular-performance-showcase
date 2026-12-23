@@ -53,12 +53,12 @@ to compare the original in-memory behavior. Run
 for the paired throttled benchmark. To compare immediate and debounced
 server search, run `pnpm measure --label search-debounce --search --search-debounce --compression br`.
 
-Orders includes the [AG Grid Community comparison](http://localhost:4200/orders/grid)
-using the Infinite Row Model with 50-record server blocks and bounded caching.
-The default [responsive table](http://localhost:4200/orders) also caches up to
-three recently visited pages in its scoped `OrdersFacade` and virtualizes
-the rows within each page with Angular CDK.
-Measure both with `pnpm measure --label orders-grid --orders-grid --compression br`.
+Orders defaults to the [responsive cached table](http://localhost:4200/orders),
+requesting 50 records per page and retaining three recently visited pages in
+its scoped `OrdersFacade`. The [CDK virtual table](http://localhost:4200/orders/virtual)
+and [AG Grid Community](http://localhost:4200/orders/grid) are optional lazy-loaded
+comparison views. Navigate between all three from the Orders view links.
+Measure all three with `pnpm measure --label orders-views --orders-grid --compression br`.
 
 ## Verify and measure
 

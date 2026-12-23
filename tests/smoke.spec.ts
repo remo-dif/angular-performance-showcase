@@ -424,7 +424,7 @@ test("shows an empty state for a successful empty Orders response", async ({
   await expect(page.getByRole("alert")).toHaveCount(0);
 });
 
-test("loads orders one page at a time on mobile", async ({ page }) => {
+test("loads and caches full Orders pages in the default mobile table", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   const orderRequests: string[] = [];
   page.on("request", (request) => {
@@ -433,6 +433,85 @@ test("loads orders one page at a time on mobile", async ({ page }) => {
   });
 
   await page.goto("/orders");
+  const table = page.getByRole("table", { name: "Orders", exact: true });
+  const rows = table.locator("tbody tr");
+  const pagination = page.getByRole("navigation", {
+    name: "Orders pagination",
+  });
+  const previous = pagination.getByRole("button", { name: "Previous" });
+  const next = pagination.getByRole("button", { name: "Next" });
+  await expect(rows).toHaveCount(50);
+  await expect(page.locator(".orders-viewport, ag-grid-angular")).toHaveCount(0);
+  await expect(
+    rows.first().getByRole("cell", { name: "1", exact: true }),
+  ).toBeVisible();
+  await expect(rows.first().getByRole("cell")).toHaveCount(4);
+  await expect(
+    table.getByRole("columnheader", { name: "Total (USD)" }),
+  ).toBeAttached();
+  await expect(
+    rows.first().getByText("Total (USD)", { exact: true }),
+  ).toBeVisible();
+  await expect(rows.first()).toBeInViewport();
+  const tableBounds = (await table.boundingBox())!;
+  expect((await pagination.boundingBox())?.y).toBeGreaterThan(
+    tableBounds.y + tableBounds.height,
+  );
+  expect((await next.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+  await expect(previous).toBeDisabled();
+  expect(orderRequests).toEqual(["/api/v1/orders?page=1"]);
+
+  await next.click();
+  await expect(next).toBeFocused();
+  await expect(page.getByText("Page 2 of 400", { exact: true })).toBeVisible();
+  await expect(
+    rows.first().getByRole("cell", { name: "51", exact: true }),
+  ).toBeVisible();
+  await expect(rows).toHaveCount(50);
+  expect(orderRequests).toEqual([
+    "/api/v1/orders?page=1",
+    "/api/v1/orders?page=2",
+  ]);
+
+  await previous.click();
+  await expect(
+    rows.first().getByRole("cell", { name: "1", exact: true }),
+  ).toBeVisible();
+  await expect(previous).toBeDisabled();
+  expect(orderRequests).toEqual([
+    "/api/v1/orders?page=1",
+    "/api/v1/orders?page=2",
+  ]);
+  await next.click();
+  await expect(rows.first().getByRole("cell", { name: "51", exact: true })).toBeVisible();
+  await expect(next).toBeFocused();
+  expect(orderRequests).toEqual([
+    "/api/v1/orders?page=1",
+    "/api/v1/orders?page=2",
+  ]);
+
+  await page.addStyleTag({ content: "html { font-size: 200%; }" });
+  const widths = await rows
+    .first()
+    .evaluate((row) => [row.clientWidth, row.scrollWidth]);
+  expect(widths[1]).toBe(widths[0]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+});
+
+test("virtual Orders view recycles cached page rows on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  const orderRequests: string[] = [];
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (url.pathname === "/api/v1/orders") orderRequests.push(url.pathname + url.search);
+  });
+
+  await page.goto("/orders/virtual");
   const table = page.getByRole("table", { name: "Orders", exact: true });
   const viewport = table.locator(".orders-viewport");
   const rows = viewport.getByRole("row");
@@ -452,7 +531,7 @@ test("loads orders one page at a time on mobile", async ({ page }) => {
   await expect(
     rows.first().getByText("Total (USD)", { exact: true }),
   ).toBeVisible();
-  expect((await rows.first().boundingBox())?.y).toBeLessThan(260);
+  await expect(rows.first()).toBeInViewport();
   const tableBounds = (await table.boundingBox())!;
   expect((await pagination.boundingBox())?.y).toBeGreaterThan(
     tableBounds.y + tableBounds.height,
@@ -556,7 +635,7 @@ test("scrolls to the last order in both desktop views without another request", 
     const url = new URL(request.url());
     if (url.pathname === "/api/v1/orders") requests.push(url.search);
   });
-  await page.goto("/orders");
+  await page.goto("/orders/virtual");
   const table = page.getByRole("table", { name: "Orders", exact: true });
   const viewport = table.locator(".orders-viewport");
   await expect(viewport.locator('[data-order-id="1"]')).toBeInViewport();
@@ -583,6 +662,38 @@ test("scrolls to the last order in both desktop views without another request", 
   await gridViewport.evaluate(element => { element.scrollTop = element.scrollHeight; });
   await expect(grid.locator('.ag-row[row-index="49"]')).toBeInViewport();
   expect(requests).toEqual(["?page=1", "?page=1"]);
+});
+
+test("switches between all three Orders views and identifies the active view", async ({ page }) => {
+  await page.goto("/orders");
+  const navigation = page.getByRole("navigation", { name: "Orders view" });
+  const tableLink = navigation.getByRole("link", { name: "Table view", exact: true });
+  const virtualLink = navigation.getByRole("link", { name: "CDK virtual view" });
+  const gridLink = navigation.getByRole("link", { name: "AG Grid view" });
+  const table = page.getByRole("table", { name: "Orders", exact: true });
+  await expect(table.locator("tbody tr")).toHaveCount(50);
+  await expect(tableLink).toHaveAttribute("aria-current", "page");
+  await expect(navigation.locator('[aria-current="page"]')).toHaveCount(1);
+
+  await virtualLink.click();
+  await expect(page).toHaveURL(/\/orders\/virtual$/);
+  await expect(table.locator('.order-row[data-order-id="1"]')).toBeVisible();
+  expect(await table.locator(".order-row").count()).toBeLessThan(50);
+  await expect(virtualLink).toHaveAttribute("aria-current", "page");
+  await expect(navigation.locator('[aria-current="page"]')).toHaveCount(1);
+
+  await gridLink.click();
+  await expect(page).toHaveURL(/\/orders\/grid$/);
+  await expect(page.getByRole("grid", { name: "Orders", exact: true }).locator('.ag-row[row-index="0"]')).toBeVisible();
+  await expect(gridLink).toHaveAttribute("aria-current", "page");
+  await expect(navigation.locator('[aria-current="page"]')).toHaveCount(1);
+
+  await tableLink.click();
+  await expect(page).toHaveURL(/\/orders$/);
+  await expect(table.locator("tbody tr")).toHaveCount(50);
+  await expect(page.locator(".orders-viewport, ag-grid-angular")).toHaveCount(0);
+  await expect(tableLink).toHaveAttribute("aria-current", "page");
+  await expect(navigation.locator('[aria-current="page"]')).toHaveCount(1);
 });
 
 test("AG Grid handles failed and empty server responses", async ({ page }) => {

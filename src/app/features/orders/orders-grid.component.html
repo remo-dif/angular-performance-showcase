@@ -1,6 +1,6 @@
 <div class="page" data-testid="orders-grid">
   <h1><span class="heading-icon" aria-hidden="true">🛒 </span>Orders Management</h1>
-  <a routerLink="/orders" class="orders-view-link">Table view</a>
+  <app-orders-view-navigation />
   @if (facade.loading() || facade.total() === undefined && !facade.error()) {
     <p role="status">Loading orders...</p>
   } @else if (facade.error()) {

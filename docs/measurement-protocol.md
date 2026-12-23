@@ -243,31 +243,34 @@ include prefetches completed during the phase even after target readiness.
 The historical cache/search benchmarks explicitly use full mode to preserve
 their original acquisition model.
 
-For the Orders table and AG Grid Community experiment:
+For the three Orders comparison views:
 
 ```sh
-pnpm measure --label orders-grid --orders-grid --compression br
+pnpm measure --label orders-views --orders-grid --compression br
 ```
 
-The same production build serves the responsive table at
-`/orders` and the lazy AG Grid route at `/orders/grid`. Both use the
-50-order API and Previous/Next navigation. The Infinite Row Model uses
-50-record blocks, a three-block cache, and row virtualization inside
-each page. The default table also retains three recently visited pages
-in a component-scoped least-recently-used cache and renders the page with
-CDK virtual scrolling. Both caches start empty
-in a new document. Sort and filter operations are disabled for the equivalent
-API contract. Fifteen pairs alternate the table/grid order, with fresh
+The same production build serves the default responsive table at `/orders`,
+the CDK virtual table at `/orders/virtual`, and the AG Grid route at
+`/orders/grid`. All three use the 50-order API and Previous/Next navigation.
+The two table views use a component-scoped three-page least-recently-used
+cache. CDK virtualizes rows within each page and AG Grid uses a three-block
+Infinite Row Model cache with row virtualization. Sort and filter operations
+are disabled in AG Grid for the equivalent API contract. Each of the 15
+repetitions runs all three views in a balanced rotating order with fresh
 contexts and a second document in the same context for the warm visit.
+Both in-memory caches start empty in the new document.
 Compare the first page, next page and return to the first page, checking
 the four expected fields of the first row and total before readiness.
-The scroll-last phase additionally measures a programmatic scroll to the
-bottom of the current page until the last record intersects the viewport
-and the next animation-frame callback; it requires zero additional API requests.
+For the two virtual views, the scroll-last phase additionally measures a
+programmatic scroll to the bottom of the current page until the last record
+intersects the viewport and the next animation-frame callback. It requires
+zero additional API requests. The native table renders the whole page and
+is measured for initial, Next and Previous.
 Record DOM elements, rendered rows, network bytes, JavaScript/CSS
 bytes, API requests, HTTP 304s and action-window long-task blocking
 under the same CDP CPU and network constraints. The latter is a
-lab measure distinct from Lighthouse TBT.
+lab measure distinct from Lighthouse TBT. Earlier Step 17–19 runs used
+only two views, as documented in the optimization log.
 
 For a diagnostic Chrome Performance capture, run the targeted benchmark with
 `--trace`:

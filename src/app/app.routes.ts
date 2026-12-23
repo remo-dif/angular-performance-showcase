@@ -31,6 +31,14 @@ export const routes: Routes = [
     title: "Analytics | Performance Showcase",
   },
   {
+    path: "orders/virtual",
+    loadComponent: () =>
+      import("./features/orders/orders-virtual.component").then(
+        module => module.OrdersVirtualComponent,
+      ),
+    title: "Orders | Performance Showcase",
+  },
+  {
     path: "orders/grid",
     loadComponent: () =>
       import("./features/orders/orders-grid.component").then(

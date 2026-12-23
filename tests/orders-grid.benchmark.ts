@@ -3,7 +3,13 @@ import { readFile, writeFile } from "node:fs/promises";
 
 const repetitions = 15;
 const networkConditions = { urlPattern: "", latency: 150, downloadThroughput: 204800, uploadThroughput: 84375 };
-type Mode = "table" | "grid";
+type Mode = "table" | "virtual" | "grid";
+const modes: Mode[] = ["table", "virtual", "grid"];
+const routes: Record<Mode, string> = { table: "/orders", virtual: "/orders/virtual", grid: "/orders/grid" };
+const ordersByRun: Mode[][] = [
+  ["table", "virtual", "grid"], ["virtual", "grid", "table"], ["grid", "table", "virtual"],
+  ["table", "grid", "virtual"], ["grid", "virtual", "table"], ["virtual", "table", "grid"],
+];
 interface Order { id: number; product: string; quantity: number; total: number }
 interface RequestSample { url: string; status?: number; wireStatus?: number; source?: string }
 
@@ -17,29 +23,31 @@ async function install(page: Page, mode: Mode, first: Order) {
     observer.observe({ type: "longtask" });
     const check = (order: Order, startMs: number, requireVisible = false) => {
       const row = mode === "table"
-        ? document.querySelector(`.order-row[data-order-id="${order.id}"]`)
-        : document.querySelector(`.ag-row[row-index="${order.id - 1}"]`);
-      const cells = mode === "table"
+        ? document.querySelector("app-orders tbody tr")
+        : mode === "virtual"
+          ? document.querySelector(`.order-row[data-order-id="${order.id}"]`)
+          : document.querySelector(`.ag-row[row-index="${order.id - 1}"]`);
+      const cells = mode !== "grid"
         ? [...(row?.querySelectorAll("[role=cell]") ?? [])].map(cell => [...cell.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent).join("").trim())
         : ["id", "product", "quantity", "total"].map(key => row?.querySelector(`[col-id="${key}"]`)?.textContent?.trim());
       const expected = [String(order.id), order.product, String(order.quantity), String(order.total)];
       const bounds = row?.getBoundingClientRect();
       let visible = true;
       if (requireVisible) {
-        const viewport = document.querySelector(mode === "table" ? ".orders-viewport" : ".ag-grid-viewport");
+        const viewport = document.querySelector(mode === "virtual" ? ".orders-viewport" : ".ag-grid-viewport");
         const clip = viewport?.getBoundingClientRect();
         visible = Boolean(bounds && clip && bounds.top < clip.bottom && bounds.bottom > clip.top);
       }
       const ready = visible && cells.length === 4 && cells.every((value, index) => value === expected[index]) &&
         Boolean(bounds?.height) &&
-        [...document.querySelectorAll("app-orders p, app-orders-grid p")].some(element => element.textContent?.trim() === "20000 orders");
+        [...document.querySelectorAll("app-orders p, app-orders-virtual p, app-orders-grid p")].some(element => element.textContent?.trim() === "20000 orders");
       if (ready) {
         requestAnimationFrame(() => {
           const readyMs = performance.now();
           Reflect.set(window, "ordersReady", {
             startMs, readyMs,
             domElements: document.querySelectorAll("*").length,
-            renderedRows: document.querySelectorAll(mode === "table" ? "app-orders .order-row" : ".ag-row").length,
+            renderedRows: document.querySelectorAll(mode === "table" ? "app-orders tbody tr" : mode === "virtual" ? "app-orders-virtual .order-row" : ".ag-row").length,
           });
         });
       } else requestAnimationFrame(() => check(order, startMs, requireVisible));
@@ -98,7 +106,7 @@ async function measure(browser: Browser, baseURL: string | undefined, mode: Mode
       await install(page, mode, orders[0]);
       const result: Record<string, unknown> = {};
       output[state] = result;
-      await page.goto(mode === "table" ? "/orders" : "/orders/grid", { waitUntil: "commit" });
+      await page.goto(routes[mode], { waitUntil: "commit" });
 
       async function record(phase: string) {
         await page.waitForFunction(() => Boolean(Reflect.get(window, "ordersReady")), undefined, { timeout: 30000 });
@@ -130,14 +138,16 @@ async function measure(browser: Browser, baseURL: string | undefined, mode: Mode
       await record("initial");
       await navigate("Next", orders[50], 2, "next");
       await navigate("Previous", orders[0], 1, "previous");
-      const viewport = page.locator(mode === "table" ? ".orders-viewport" : ".ag-grid-viewport");
-      await viewport.evaluate((element, expected) => {
-        Reflect.set(window, "ordersReady", undefined);
-        const startMs = performance.now();
-        element.scrollTop = element.scrollHeight;
-        requestAnimationFrame(() => Reflect.get(window, "observeOrder")(expected, startMs, true));
-      }, orders[49]);
-      await record("scrollLast");
+      if (mode !== "table") {
+        const viewport = page.locator(mode === "virtual" ? ".orders-viewport" : ".ag-grid-viewport");
+        await viewport.evaluate((element, expected) => {
+          Reflect.set(window, "ordersReady", undefined);
+          const startMs = performance.now();
+          element.scrollTop = element.scrollHeight;
+          requestAnimationFrame(() => Reflect.get(window, "observeOrder")(expected, startMs, true));
+        }, orders[49]);
+        await record("scrollLast");
+      }
       await page.close();
     }
   } finally {
@@ -145,14 +155,14 @@ async function measure(browser: Browser, baseURL: string | undefined, mode: Mode
   }
 }
 
-test("measures Orders table and AG Grid", async ({ browser, baseURL }) => {
+test("measures Orders table, CDK and AG Grid", async ({ browser, baseURL }) => {
   const environment = JSON.parse(process.env["BENCHMARK_ENVIRONMENT"]!);
   const orders: Order[] = JSON.parse(await readFile("generated/orders.json", "utf8"));
   expect(orders.length).toBe(20000);
   const samples: Record<string, unknown>[] = [];
   const output = `${process.env["BENCHMARK_OUTPUT"]}/orders-grid/comparison.json`;
   for (let run = 1; run <= repetitions; run++) {
-    const order: Mode[] = run % 2 ? ["table", "grid"] : ["grid", "table"];
+    const order = ordersByRun[(run - 1) % ordersByRun.length];
     const sample: Record<string, unknown> = { run, order };
     for (const mode of order) {
       console.log(`Orders grid ${run}/${repetitions} ${mode}`);
@@ -166,8 +176,8 @@ test("measures Orders table and AG Grid", async ({ browser, baseURL }) => {
     }
     samples.push(sample);
     await writeFile(output, JSON.stringify({
-      environment, networkConditions, repetitionsPerScenario: repetitions, orders: orders.length, repetitions: samples,
+      environment, networkConditions, modes, scrollModes: ["virtual", "grid"], repetitionsPerScenario: repetitions, orders: orders.length, repetitions: samples,
     }, null, 2) + "\n");
   }
-  expect(samples.filter(s => s.tableError || s.gridError), "failed attempts retained").toEqual([]);
+  expect(samples.filter(s => modes.some(mode => s[mode + "Error"])), "failed attempts retained").toEqual([]);
 });

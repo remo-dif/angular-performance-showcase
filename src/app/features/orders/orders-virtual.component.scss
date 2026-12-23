@@ -1,0 +1,90 @@
+@use "./orders-shared";
+
+.page {
+  --order-row-height: 3.25rem;
+}
+
+.order-row-size-probe {
+  position: absolute;
+  inline-size: 0;
+  block-size: var(--order-row-height);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.orders-table {
+  width: 100%;
+  min-width: 0;
+}
+
+.orders-header {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.orders-header-row, .order-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: center;
+  border-bottom: 1px solid var(--color-bg-elevated);
+}
+
+.orders-header-row {
+  font-weight: 600;
+}
+
+.orders-header-row > div, .order-cell {
+  min-width: 0;
+  padding: var(--space-xs) var(--space-sm);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.orders-viewport {
+  display: block;
+  width: 100%;
+  scrollbar-gutter: stable;
+}
+
+.orders-viewport:focus-visible {
+  outline: 2px solid var(--color-accent-cyan);
+  outline-offset: -2px;
+}
+
+.order-row {
+  height: var(--order-viewport-row-size);
+}
+
+@media (max-width: 600px) {
+  .page {
+    --order-row-height: 10rem;
+  }
+
+  .orders-header {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .order-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xs) var(--space-md);
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-bg-elevated);
+    border-radius: var(--border-radius-md);
+    background: var(--color-bg-secondary);
+  }
+
+  .order-cell {
+    padding: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .order-cell:last-child {
+    color: var(--color-accent-gold);
+    font-weight: 600;
+  }
+}

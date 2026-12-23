@@ -1,5 +1,5 @@
 import { Component, inject, signal } from "@angular/core";
-import { RouterLink } from "@angular/router";
+import { OrdersViewNavigationComponent } from "./orders-view-navigation.component";
 import { AgGridAngular } from "ag-grid-angular";
 import {
   type ColDef,
@@ -17,10 +17,10 @@ import { OrdersGridFacade } from "./orders-grid.facade";
 
 @Component({
   selector: "app-orders-grid",
-  imports: [AgGridAngular, RouterLink],
+  imports: [AgGridAngular, OrdersViewNavigationComponent],
   providers: [OrdersGridFacade],
   templateUrl: "./orders-grid.component.html",
-  styleUrls: ["./orders.component.scss", "./orders-grid.component.scss"],
+  styleUrl: "./orders-grid.component.scss",
 })
 export class OrdersGridComponent {
   protected readonly facade = inject(OrdersGridFacade);

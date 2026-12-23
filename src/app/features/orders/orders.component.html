@@ -1,7 +1,6 @@
 <div class="page">
-  <span #rowSizeProbe class="order-row-size-probe" aria-hidden="true"></span>
   <h1><span class="heading-icon" aria-hidden="true">🛒 </span>Orders Management</h1>
-  <a routerLink="/orders/grid" class="orders-view-link">AG Grid view</a>
+  <app-orders-view-navigation />
   @if (facade.loading()) {
     <p role="status">Loading orders...</p>
   } @else if (facade.error()) {
@@ -12,42 +11,35 @@
     @if (data.orders.length === 0) {
       <p>No orders to display.</p>
     } @else {
-      <div class="table-scroll" role="region" aria-label="Orders table">
-        <div class="orders-table" role="table" aria-label="Orders" [attr.aria-rowcount]="data.orders.length + 1" aria-colcount="4">
-          <div class="orders-header" role="rowgroup">
-            <div class="orders-header-row" role="row" aria-rowindex="1">
-              <div role="columnheader">Order</div>
-              <div role="columnheader">Product</div>
-              <div role="columnheader">Quantity</div>
-              <div role="columnheader">Total (USD)</div>
-            </div>
-          </div>
-          <cdk-virtual-scroll-viewport
-            class="orders-viewport"
-            role="rowgroup"
-            tabindex="0"
-            [itemSize]="rowSize()"
-            [minBufferPx]="rowSize() * 2"
-            [maxBufferPx]="rowSize() * 3"
-            [style.--order-viewport-row-size]="rowSize() + 'px'"
-            [style.height]="'min(clamp(280px, 60vh, 640px), ' + rowSize() * data.orders.length + 'px)'"
-          >
-            <div class="order-row" role="row" *cdkVirtualFor="let order of data.orders; trackBy: trackOrderById; let index = index" [attr.aria-rowindex]="index + 2" [attr.data-order-id]="order.id">
-              <div class="order-cell" role="cell"><span class="card-label" aria-hidden="true">Order</span>{{ order.id }}</div>
-              <div class="order-cell" role="cell"><span class="card-label" aria-hidden="true">Product</span>{{ order.product }}</div>
-              <div class="order-cell" role="cell"><span class="card-label" aria-hidden="true">Quantity</span>{{ order.quantity }}</div>
-              <div class="order-cell" role="cell"><span class="card-label" aria-hidden="true">Total (USD)</span>{{ order.total }}</div>
-            </div>
-          </cdk-virtual-scroll-viewport>
-        </div>
+      <div class="table-scroll" role="region" aria-label="Orders table" tabindex="0">
+        <table aria-label="Orders" role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Order</th>
+              <th scope="col" role="columnheader">Product</th>
+              <th scope="col" role="columnheader">Quantity</th>
+              <th scope="col" role="columnheader">Total (USD)</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            @for (order of data.orders; track order.id) {
+              <tr role="row">
+                <td role="cell"><span class="card-label" aria-hidden="true">Order</span>{{ order.id }}</td>
+                <td role="cell"><span class="card-label" aria-hidden="true">Product</span>{{ order.product }}</td>
+                <td role="cell"><span class="card-label" aria-hidden="true">Quantity</span>{{ order.quantity }}</td>
+                <td role="cell"><span class="card-label" aria-hidden="true">Total (USD)</span>{{ order.total }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
       </div>
     }
   }
   @if (facade.pageCount() > 1) {
     <nav class="pagination" aria-label="Orders pagination">
-      <button type="button" [disabled]="facade.page() === 1" [attr.aria-disabled]="facade.loading() || null" (click)="changePage(-1)">Previous</button>
+      <button type="button" [disabled]="facade.page() === 1" [attr.aria-disabled]="facade.loading() || null" (click)="facade.changePage(-1)">Previous</button>
       <span aria-live="polite">Page {{ facade.page() }} of {{ facade.pageCount() }}</span>
-      <button type="button" [disabled]="facade.page() === facade.pageCount()" [attr.aria-disabled]="facade.loading() || null" (click)="changePage(1)">Next</button>
+      <button type="button" [disabled]="facade.page() === facade.pageCount()" [attr.aria-disabled]="facade.loading() || null" (click)="facade.changePage(1)">Next</button>
     </nav>
   }
 </div>
