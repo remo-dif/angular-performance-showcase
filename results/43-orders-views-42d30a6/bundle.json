@@ -1,0 +1,52 @@
+{
+  "environment": {
+    "gitSha": "42d30a6193d262cd796032d593f1f87c0f509f96",
+    "date": "2026-12-23T11:48:43.972Z",
+    "node": "v24.20.0",
+    "chrome": "151.0.7922.34",
+    "os": "win32 10.0.26300 x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "cpuCount": 20,
+    "availableParallelism": 20,
+    "interactionCpuThrottlingRate": 4,
+    "ordersGridBenchmark": true,
+    "httpCompression": "br",
+    "dataSource": "api",
+    "apiBrotliQuality": 6,
+    "buildMs": 16796.8522,
+    "brotliQuality": 11,
+    "brotliPreparationMs": 9246.6692,
+    "brotliOriginalBytes": 5115487,
+    "brotliEncodedBytes": 681298,
+    "serverPreparationMs": 239.92259999999806,
+    "brotliBuildHits": 420,
+    "brotliRuntimeFallbacks": 0
+  },
+  "chunks": [
+    {
+      "chunk": "chunk-DJVAsKa_.js",
+      "rawBytes": 464,
+      "gzipBytes": 266
+    },
+    {
+      "chunk": "chunk-mYbXPQLG.js",
+      "rawBytes": 26633,
+      "gzipBytes": 9423
+    },
+    {
+      "chunk": "chunk-rRu5gCMw.js",
+      "rawBytes": 168892,
+      "gzipBytes": 55729
+    },
+    {
+      "chunk": "main-VIQZF4CI.js",
+      "rawBytes": 123316,
+      "gzipBytes": 35735
+    },
+    {
+      "chunk": "styles-AUPVFUIP.css",
+      "rawBytes": 3569,
+      "gzipBytes": 1339
+    }
+  ]
+}

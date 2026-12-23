@@ -1588,6 +1588,100 @@ are local lab timings for the specified 50-record page under CPU/network
 emulation. Field Core Web Vitals and physical mobile performance were
 outside the repeat. The original measurements remain in the repository.
 
+## Step 20 — Cached default Orders table and optional virtual views (`orders-views`)
+
+- **Measured commit:** `42d30a6193d262cd796032d593f1f87c0f509f96`.
+- **Decision reference:** [Step 18 repeat](../results/41-orders-page-cache-repeat-80e3192/summary.md)
+  and [Step 19 repeat](../results/42-orders-virtualization-repeat-2d17c7f/summary.md).
+- **Results:** [summary](../results/43-orders-views-42d30a6/summary.md),
+  [raw repetitions](../results/43-orders-views-42d30a6/orders-grid/comparison.json),
+  [bundle inventory](../results/43-orders-views-42d30a6/bundle.json).
+- **Change:** Restore the responsive native table at `/orders`, backed by
+  the same component-scoped three-page LRU `OrdersFacade`. Preserve the CDK
+  implementation at the lazy `/orders/virtual` route and the AG Grid
+  Community Infinite Row Model implementation at `/orders/grid`.
+  Each view has accessible links to all three routes with an exact active
+  page indicator. The native table and CDK share the same facade class
+  with separate instances per mounted view. All three use 50 server
+  records per page, the same Previous/Next controls and a bounded cache.
+  Common navigation and stylesheet rules are shared.
+- **Protocol:** `pnpm measure --label orders-views --orders-grid --compression br`.
+  Fifteen repetitions include all three modes, alternating their order
+  across the six permutations. Each mode occupies each of the three run
+  positions five times. Fresh desktop Chromium contexts provide cold and
+  warm visits, CPU throttling is 4× and network throttling is 150 ms
+  latency, 204,800 B/s down and 84,375 B/s up. Static assets use Brotli 11
+  and API responses use Brotli 6. The initial, Next and Previous phases
+  retain the expected-first-record and total checks. The two virtual views
+  additionally run scroll-last as in Step 19. The native table renders the
+  whole page and has no corresponding scroll-last phase. All 15 repetitions
+  completed (330 valid phase samples).
+
+### Ready-frame timings (median, ms)
+
+| Visit and action | Cached table | CDK virtual table | AG Grid |
+| --- | ---: | ---: | ---: |
+| Cold initial | 1,578.70 | 1,625.10 | 2,882.20 |
+| Cold Next | 207.40 | 200.40 | 264.30 |
+| Cold Previous | 28.10 | 18.00 | 29.20 |
+| Cold scroll-last | — | 17.70 | 34.40 |
+| Warm initial | 886.80 | 943.40 | 1,433.10 |
+| Warm Next | 220.30 | 213.40 | 237.60 |
+| Warm Previous | 41.20 | 20.80 | 23.40 |
+| Warm scroll-last | — | 19.40 | 40.80 |
+
+### Initial rendering and transfer (median)
+
+| Metric | Cached table | CDK virtual table | AG Grid |
+| --- | ---: | ---: | ---: |
+| Cold total transfer (bytes) | 100,756 | 108,619 | 303,640 |
+| Warm total transfer (bytes) | 2,271 | 2,271 | 2,271 |
+| DOM elements | 523 | 185 | 291 |
+| Rendered order rows | 50 | 12 | 13 |
+| Cold window blocking (ms) | 166 | 166 | 382 |
+| Warm window blocking (ms) | 256 | 290 | 524 |
+
+The native table transferred 7,863 fewer bytes than the CDK view on cold
+initial loading. Its cold and warm ready-frame medians are lower by
+46.40 ms and 56.60 ms respectively, with overlapping observed ranges.
+CDK renders fewer rows and has a lower median return interval than both
+alternatives in this run. Every Previous and scroll-last phase transfers
+zero bytes and makes zero API requests. The CDK cold scroll-last range
+(11.60–24.60 ms) is below that of AG Grid (25.70–68.40 ms). Warm
+scroll-last ranges overlap (11.70–25.40 ms and 25.10–64.40 ms).
+
+Bundle isolation was checked across all cold initial resource lists.
+The default view fetched neither the CDK route (`chunk-BtgPmzvS.js`),
+its scrolling dependency (`chunk-BLWi6MYk.js`), nor the AG Grid route
+(`chunk-CZSdNBcx.js`). These assets are present in the production bundle
+and fetched by their respective optional views. The default table keeps
+its native row structure and does not pay their delivery cost.
+
+- **Verdict:** The decision in Step 19 to make CDK the default is superseded
+  by the repeated opening-cost measurements and the user's selection of
+  the cached native table. Both virtual alternatives remain accessible
+  for comparison using the same API and data. Current measurements confirm
+  the default is the smallest initial download, and CDK limits DOM size.
+- **Verification:** 18 unit tests, 6 HTTP tests, 28 E2E tests, spec TypeScript
+  check and the production build passed. The mobile cached-table regression
+  asserts 50 rows, narrow-screen layout, previous/next cache reuse and
+  absence of mounted CDK or AG Grid. The dedicated CDK tests retain row
+  recycling, scroll reset, enlarged text and keyboard checks. A route
+  navigation test verifies selection and the unique active view indicator
+  across all three views. The general HTTP-cache and interactions benchmark
+  selectors were restored to the native table. Their full measurements
+  were outside this step. The summary generator reproduces the Step 18
+  and Step 19 summaries unchanged. The existing Products stylesheet budget
+  and test-only Zone.js warnings remain.
+- **Environment:** Node 24.20.0, Chromium 151.0.7922.34, Windows, Intel Core
+  i7-13650HX. AC power confirmed. Seven Node processes and no Brave or
+  TiWorker were observed before measurement. WMI CPU samples were 5%, 5%,
+  10%, 12%, 1%. The results describe local desktop-browser timings under
+  CPU/network emulation and a single 50-record page. Mobile layout was
+  tested using browser emulation. Field metrics, physical mobile timings,
+  sustained scroll smoothness, heap memory and remote backend behavior are
+  outside this experiment.
+
 ## Follow-up — zoneless change detection
 
 Zoneless change detection is active at Reference point 3. To isolate its effect,
