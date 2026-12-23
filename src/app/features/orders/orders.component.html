@@ -1,13 +1,12 @@
 <div class="page">
   <h1><span class="heading-icon" aria-hidden="true">🛒 </span>Orders Management</h1>
   <a routerLink="/orders/grid" class="orders-view-link">AG Grid view</a>
-  @if (orderPage.isLoading()) {
+  @if (facade.loading()) {
     <p role="status">Loading orders...</p>
-  } @else if (orderPage.error()) {
+  } @else if (facade.error()) {
     <p role="alert">Could not load orders.</p>
-    <button type="button" (click)="orderPage.reload()">Retry</button>
-  } @else if (orderPage.hasValue()) {
-    @let data = orderPage.value();
+    <button type="button" (click)="facade.retry()">Retry</button>
+  } @else if (facade.data(); as data) {
     <p>{{ data.total }} orders</p>
     @if (data.orders.length === 0) {
       <p>No orders to display.</p>
@@ -36,11 +35,11 @@
       </div>
     }
   }
-  @if (pageCount() > 1) {
+  @if (facade.pageCount() > 1) {
     <nav class="pagination" aria-label="Orders pagination">
-      <button type="button" [disabled]="page() === 1" [attr.aria-disabled]="orderPage.isLoading() || null" (click)="changePage(-1)">Previous</button>
-      <span aria-live="polite">Page {{ page() }} of {{ pageCount() }}</span>
-      <button type="button" [disabled]="page() === pageCount()" [attr.aria-disabled]="orderPage.isLoading() || null" (click)="changePage(1)">Next</button>
+      <button type="button" [disabled]="facade.page() === 1" [attr.aria-disabled]="facade.loading() || null" (click)="facade.changePage(-1)">Previous</button>
+      <span aria-live="polite">Page {{ facade.page() }} of {{ facade.pageCount() }}</span>
+      <button type="button" [disabled]="facade.page() === facade.pageCount()" [attr.aria-disabled]="facade.loading() || null" (click)="facade.changePage(1)">Next</button>
     </nav>
   }
 </div>

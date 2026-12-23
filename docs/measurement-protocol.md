@@ -249,11 +249,13 @@ For the Orders table and AG Grid Community experiment:
 pnpm measure --label orders-grid --orders-grid --compression br
 ```
 
-The same production build serves the original responsive table at
+The same production build serves the responsive table at
 `/orders` and the lazy AG Grid route at `/orders/grid`. Both use the
 50-order API and Previous/Next navigation. The Infinite Row Model uses
 50-record blocks, a three-block cache, and row virtualization inside
-each page. Sort and filter operations are disabled for the equivalent
+each page. The default table also retains three recently visited pages
+in a component-scoped least-recently-used cache. Both caches start empty
+in a new document. Sort and filter operations are disabled for the equivalent
 API contract. Fifteen pairs alternate the table/grid order, with fresh
 contexts and a second document in the same context for the warm visit.
 Compare the first page, next page and return to the first page, checking

@@ -480,7 +480,17 @@ test("loads orders one page at a time on mobile", async ({ page }) => {
     rows.first().getByRole("cell", { name: "1", exact: true }),
   ).toBeVisible();
   await expect(previous).toBeDisabled();
-  expect(orderRequests).not.toContain("/api/v1/orders");
+  expect(orderRequests).toEqual([
+    "/api/v1/orders?page=1",
+    "/api/v1/orders?page=2",
+  ]);
+  await next.click();
+  await expect(rows.first().getByRole("cell", { name: "51", exact: true })).toBeVisible();
+  await expect(next).toBeFocused();
+  expect(orderRequests).toEqual([
+    "/api/v1/orders?page=1",
+    "/api/v1/orders?page=2",
+  ]);
 
   await page.addStyleTag({ content: "html { font-size: 200%; }" });
   const widths = await rows

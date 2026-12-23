@@ -101,6 +101,7 @@ async function measure(browser: Browser, baseURL: string | undefined, mode: Mode
         });
         const api = [...requests.values()];
         expect(api.every(request => request.source === "api")).toBe(true);
+        expect(api).toHaveLength(phase === "previous" ? 0 : 1);
         result[phase] = { ...sample, apiRequests: api.length, api304: api.filter(request => request.wireStatus === 304).length, requests: api };
         requests.clear();
       }

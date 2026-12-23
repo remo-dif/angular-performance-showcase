@@ -19,10 +19,6 @@ export function orderPageUrl(page: number): string {
   return `/api/v1/orders?page=${page}`;
 }
 
-export function loadOrderPage(page: () => number) {
-  return httpResource<OrderPage>(() => orderPageUrl(page()));
-}
-
 export function loadAnalyticsOrderTotals() {
   return httpResource<number[]>(() => "/api/v1/analytics/order-totals", {
     defaultValue: [],
