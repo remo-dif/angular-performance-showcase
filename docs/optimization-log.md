@@ -1287,6 +1287,99 @@ transfer but higher median readiness and window blocking for the grid.
   Mobile hardware timings, Lighthouse, heap memory, field metrics and concurrent
   backend load were outside this benchmark.
 
+## Step 18 — Orders table page cache (`orders-page-cache`)
+
+- **Measured commit:** `80e31925d5f7d41a429d96acc004ddecadbb28e9`.
+- **Reference:** [Step 17 uncached table and AG Grid](../results/38-orders-grid-9bb83a6/summary.md).
+- **Results:** [summary](../results/39-orders-page-cache-80e3192/summary.md),
+  [raw paired repetitions](../results/39-orders-page-cache-80e3192/orders-grid/comparison.json),
+  [bundle inventory](../results/39-orders-page-cache-80e3192/bundle.json).
+- **Hypothesis:** Reusing successful Orders page responses in memory should
+  remove HTTP revalidation and the associated network wait on return to a
+  visited page. The default table should retain its small initial payload.
+- **Change:** The route's component-scoped `OrdersFacade` retains at most
+  three 50-record pages using a least-recently-used policy. Successful cache
+  hits update recency and render immediately. Uncached pages use the same
+  SQLite API, pending requests are cancelled when the component is destroyed,
+  and failed responses can be retried. Leaving the view discards its cache.
+  AG Grid keeps the three-block Infinite Row Model configuration from Step 17.
+- **Protocol:** `pnpm measure --label orders-page-cache --orders-grid --compression br`.
+  The Step 17 evaluator retains the same action and content-ready conditions,
+  desktop Chromium context, CPU 4× and network profile (150 ms latency,
+  204,800 B/s down, 84,375 B/s up). It additionally asserts one API request
+  for initial and Next phases and zero for Previous in both modes. Fifteen
+  pairs alternate variant order. The warm visit opens a new document in the
+  same context, so HTTP cache is warm and both in-memory page caches start
+  empty. All 15 pairs (180 phase samples) completed. The old table values
+  are the historical Step 17 reference and the two new variants are paired
+  in the same run.
+
+### Ready-frame timings (median, ms)
+
+| Visit and action | Table before cache (Step 17) | Cached table | AG Grid (current run) |
+| --- | ---: | ---: | ---: |
+| Cold initial | 1,580.80 | 1,558.80 | 2,860.10 |
+| Cold Next | 207.00 | 206.30 | 245.90 |
+| Cold Previous | 203.90 | 27.70 | 22.80 |
+| Warm initial | 959.10 | 803.40 | 1,092.70 |
+| Warm Next | 218.80 | 206.50 | 238.70 |
+| Warm Previous | 211.70 | 26.50 | 24.90 |
+
+### Return to an already visited page (median and observed range, ms)
+
+| Visit | Table before cache | Cached table | AG Grid |
+| --- | ---: | ---: | ---: |
+| Cold | 203.90 (197.10–223.60) | 27.70 (25.80–36.80) | 22.80 (20.00–36.00) |
+| Warm | 211.70 (198.60–243.50) | 26.50 (21.00–48.80) | 24.90 (20.00–44.20) |
+
+The cached table reduced the median return interval by 86.4% in the cold
+visit and 87.5% in the warm visit versus the historical table. Every return
+in both cached views transferred zero bytes and issued zero API requests.
+The original table issued one revalidation (HTTP 304, 300 estimated transfer
+bytes) on each return. The cached table and AG Grid observed ranges overlap
+for both return actions, so their small median differences cannot establish
+consistent superiority in this scenario.
+
+### Initial loading and rendering (median)
+
+| Metric | Table before cache | Cached table | AG Grid |
+| --- | ---: | ---: | ---: |
+| Cold total transfer (bytes) | 98,473 | 99,189 | 302,643 |
+| Warm total transfer (bytes) | 2,271 | 2,272 | 2,272 |
+| Cold window blocking (ms) | 176 | 161 | 352 |
+| Warm window blocking (ms) | 266 | 170 | 376 |
+| DOM elements | 518 | 518 | 287 |
+| Rendered order rows | 50 | 50 | 13 |
+
+The cached table increased cold transfer by 716 bytes compared with the
+historical reference. Both cold initial timing ranges overlap across the
+old and new table runs. Warm initial timing decreased for both the table
+and AG Grid relative to Step 17, so the change in warm startup cannot be
+attributed to in-memory page caching. In the current paired run, both
+cold and warm initial timing ranges are disjoint in favor of the table.
+AG Grid continues to render fewer rows. Both views request one server
+page for each initial and first Next phase, and the previous-page cache
+benefit is now shared.
+
+- **Verdict:** Keep the cached responsive table as the default. It removes
+  the repeat request and reaches the same observed readiness range as
+  AG Grid on return while retaining its lower opening cost. AG Grid remains
+  available as an alternative view at `/orders/grid`.
+- **Verification:** 18 unit tests, 6 HTTP tests and all 25 E2E tests passed.
+  The new unit tests verify recency-based eviction, retry after failures,
+  loading guards and cancellation. The mobile browser test checks both
+  Previous and Next reuse earlier page data without new requests and
+  preserves focus on Next. Production build and all paired benchmark
+  repetitions passed. The existing Products stylesheet budget warning and
+  test-only Zone.js warning remain.
+- **Environment:** Node 24.20.0, Chromium 151.0.7922.34, Windows, Intel Core
+  i7-13650HX. AC power confirmed. Two Node processes and no Brave or TiWorker
+  processes were observed before measurement. WMI CPU samples were 17%,
+  0%, 10%, 26%, 12%. The experiment uses one local desktop-browser machine
+  with simulated CPU and network constraints. Mobile layout was verified
+  through E2E tests. Physical mobile performance, heap memory, field metrics,
+  Lighthouse and remote backend behavior are outside this benchmark.
+
 ## Follow-up — zoneless change detection
 
 Zoneless change detection is active at Reference point 3. To isolate its effect,
