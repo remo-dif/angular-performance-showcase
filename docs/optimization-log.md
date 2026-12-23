@@ -1206,6 +1206,87 @@ exclude time between the separately measured actions.
   eliminated. These are local desktop-browser lab results with throttling.
   Remote backend latency, field metrics and concurrent load were not measured.
 
+## Step 17 — AG Grid Community Orders (`orders-grid`)
+
+- **Measured commit:** `9bb83a6e5b27f39fec6111893f6dc9c8fcb2c1a4`.
+- **Results:** [summary](../results/38-orders-grid-9bb83a6/summary.md),
+  [raw paired repetitions](../results/38-orders-grid-9bb83a6/orders-grid/comparison.json),
+  [bundle inventory](../results/38-orders-grid-9bb83a6/bundle.json).
+- **Change:** Add the lazy `/orders/grid` route with AG Grid Community 37.0.0,
+  Infinite Row Model and a scoped Orders facade. Both views request 50 orders
+  per page from the same SQLite endpoint and provide Previous and Next controls.
+  The grid keeps up to three blocks in its cache and renders the visible rows
+  with a small buffer. Sorting and filtering are disabled in this comparison.
+  The table remains the default `/orders` view, with a link to the grid.
+- **Protocol:** `pnpm measure --label orders-grid --orders-grid --compression br`.
+  Fifteen paired repetitions alternate the order of the variants. Each variant
+  starts with a fresh desktop Chromium context, then opens a second document
+  using that context's HTTP cache. Both visits measure initial readiness,
+  Next and Previous, with 4× CPU throttling, 150 ms simulated network latency,
+  204,800 B/s download and 84,375 B/s upload. Static assets use Brotli 11 and
+  API responses use Brotli 6. All 15 pairs (180 phase samples) completed.
+  Readiness checks the first order's four fields and the expected count and
+  records the next animation-frame callback. Action timing starts at pointerdown.
+  HTTP transfer sizes derive from Resource Timing. Window blocking measures
+  long-task time beyond 50 ms intersecting the measurement window.
+
+### Ready-frame timings (median, min–max, ms)
+
+| Visit and action | Table | AG Grid |
+| --- | ---: | ---: |
+| Cold initial | 1,580.80 (1,558.40–1,628.60) | 2,854.40 (2,814.50–3,098.30) |
+| Cold Next | 207.00 (200.80–226.50) | 258.60 (238.00–314.40) |
+| Cold Previous | 203.90 (197.10–223.60) | 27.70 (22.10–45.30) |
+| Warm initial | 959.10 (869.10–1,266.90) | 1,284.50 (1,167.80–1,603.40) |
+| Warm Next | 218.80 (202.40–249.90) | 254.00 (239.00–296.20) |
+| Warm Previous | 211.70 (198.60–243.50) | 29.40 (21.40–60.50) |
+
+### Initial loading and rendering (median)
+
+| Metric | Table | AG Grid |
+| --- | ---: | ---: |
+| Cold total transfer (bytes) | 98,473 | 302,718 |
+| Cold JS/CSS transfer (bytes) | 95,402 | 299,647 |
+| JS/CSS decoded (bytes) | 328,808 | 1,226,784 |
+| Warm total transfer (bytes) | 2,271 | 2,271 |
+| Cold API transfer (bytes) | 825 | 825 |
+| DOM elements | 518 | 287 |
+| Rendered order rows | 50 | 13 |
+| Cold window blocking (ms) | 176 | 354 |
+| Warm window blocking (ms) | 266 | 498 |
+
+Every initial and Next phase requested one page in both views. The table
+revalidated the previous page with one HTTP 304 (300 estimated transfer bytes)
+in every visit. The grid reused the previous in-memory block with zero API
+requests, zero transferred bytes and a much shorter ready-frame interval.
+The grid reduced the rendered row count by 74% and DOM element count by
+44.6%. At cold startup it transferred 204,245 additional bytes and its
+median initial readiness was 80.6% slower. Warm startup had identical
+transfer but higher median readiness and window blocking for the grid.
+
+- **Verdict:** Keep the existing responsive table as the default. AG Grid is
+  useful for returning to cached pages and limiting the rendered rows, but
+  the observed initial loading cost is important for this use case. Cold
+  initial, cold Next and Previous ranges are disjoint. Warm initial and
+  warm Next ranges overlap, while warm Previous ranges are disjoint in
+  favor of the grid. The views differ in presentation and cache strategy,
+  so these results describe the integrated alternatives rather than a
+  virtualization-only effect.
+- **Verification:** Fifteen unit tests and six HTTP tests passed. The added
+  E2E cases cover mobile navigation, row virtualization, block cache reuse,
+  API failure recovery and empty responses. The initial full E2E run passed
+  24 of 25 tests. The previously existing Products keyboard-navigation test
+  passed on isolated rerun. The final full E2E run passed all 25 tests.
+  The production build and all paired benchmark
+  repetitions passed. The existing Products stylesheet budget warning remains.
+- **Environment:** Node 24.20.0, Chromium 151.0.7922.34, Windows, Intel Core
+  i7-13650HX. AC power confirmed. Two Node processes and no Brave or TiWorker
+  processes were observed before measurement. WMI CPU samples were 25%,
+  18%, 25%, 12%, 8%. These desktop-browser lab results cover local API traffic
+  under simulated network and CPU conditions. Mobile layout was checked in E2E.
+  Mobile hardware timings, Lighthouse, heap memory, field metrics and concurrent
+  backend load were outside this benchmark.
+
 ## Follow-up — zoneless change detection
 
 Zoneless change detection is active at Reference point 3. To isolate its effect,
