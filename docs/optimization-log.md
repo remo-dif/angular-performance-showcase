@@ -1380,6 +1380,118 @@ benefit is now shared.
   through E2E tests. Physical mobile performance, heap memory, field metrics,
   Lighthouse and remote backend behavior are outside this benchmark.
 
+## Step 19 — Orders virtual scrolling (`orders-virtualization`)
+
+- **Measured commit:** `2d17c7ff221b37a0e4388ce3f46fc9fb8917df48`.
+- **Reference:** [Step 18 cached table and AG Grid](../results/39-orders-page-cache-80e3192/summary.md).
+- **Results:** [summary](../results/40-orders-virtualization-2d17c7f/summary.md),
+  [raw paired repetitions](../results/40-orders-virtualization-2d17c7f/orders-grid/comparison.json),
+  [bundle inventory](../results/40-orders-virtualization-2d17c7f/bundle.json).
+- **Hypothesis:** Rendering only the visible order rows and a small buffer
+  should reduce DOM work within each server page. Compare the resulting
+  table with the existing AG Grid alternative under equivalent throttling.
+- **Change:** The default view uses Angular CDK fixed-size virtual scrolling
+  with stable order IDs, a two-to-three-row buffer, and the same three-page
+  least-recently-used cache and 50-record API. A CSS size probe and resize
+  observer synchronize the strategy with responsive row heights (including
+  enlarged root text). The header stays outside the scrolling content and
+  the ARIA table communicates the logical page row count and each rendered
+  row's index, including its header. The scroll viewport is keyboard focusable
+  and Previous/Next reset its position. Mobile continues to use labeled,
+  two-column order cards. AG Grid retains the Step 17 configuration.
+- **Protocol:** `pnpm measure --label orders-virtualization --orders-grid --compression br`.
+  The existing paired benchmark uses 15 repetitions, alternating order,
+  fresh desktop Chromium contexts and cold/warm visits. CPU throttling is
+  4× and network throttling is 150 ms latency, 204,800 B/s down and 84,375 B/s
+  up. Initial, Next and Previous retain their first-record and total
+  readiness checks adapted to the virtual rows. A new scroll-last phase
+  starts with a programmatic scroll to the bottom of page one after Previous.
+  It waits for the correct last record's four fields to intersect the
+  scroll viewport and records the next animation-frame callback. This is a
+  local scroll-update measure with zero additional API requests. Its result
+  is available for both current variants. The Step 18 benchmark did not
+  include that phase. All 15 pairs (240 phase samples) completed.
+
+### Ready-frame timings (median, ms)
+
+| Visit and action | Cached table (Step 18) | CDK virtual table | AG Grid (current run) |
+| --- | ---: | ---: | ---: |
+| Cold initial | 1,558.80 | 1,642.50 | 2,899.60 |
+| Cold Next | 206.30 | 207.10 | 253.50 |
+| Cold Previous | 27.70 | 19.40 | 31.20 |
+| Cold scroll-last | — | 14.80 | 34.20 |
+| Warm initial | 803.40 | 1,025.50 | 1,336.00 |
+| Warm Next | 206.50 | 211.40 | 256.10 |
+| Warm Previous | 26.50 | 23.80 | 31.40 |
+| Warm scroll-last | — | 16.10 | 39.50 |
+
+### Initial rendering and transfer (median)
+
+| Metric | Cached table (Step 18) | CDK virtual table | AG Grid |
+| --- | ---: | ---: | ---: |
+| DOM elements | 518 | 180 | 287 |
+| Rendered order rows | 50 | 12 | 13 |
+| Cold total transfer (bytes) | 99,189 | 106,583 | 302,749 |
+| Warm total transfer (bytes) | 2,272 | 2,272 | 2,272 |
+| Cold window blocking (ms) | 161 | 197 | 401 |
+| Warm window blocking (ms) | 170 | 359 | 563 |
+
+The CDK table reduces its initial DOM size by 65.3% and rendered rows by 76%.
+After scrolling to the last row it renders 11 rows and has 171 DOM elements,
+compared with 13 rows and 287 DOM elements for AG Grid. Every Previous and
+scroll-last phase in both modes had zero API requests and zero transfer bytes.
+
+### Current paired timing ranges (min–max, ms)
+
+| Visit and action | CDK virtual table | AG Grid |
+| --- | ---: | ---: |
+| Cold initial | 1,622.70–1,765.60 | 2,824.80–3,002.70 |
+| Cold Next | 192.60–213.70 | 231.70–294.10 |
+| Cold Previous | 13.90–24.60 | 24.30–57.80 |
+| Cold scroll-last | 12.30–69.40 | 26.70–64.30 |
+| Warm initial | 937.50–1,245.80 | 1,247.30–1,669.90 |
+| Warm Next | 195.60–237.80 | 241.30–333.90 |
+| Warm Previous | 14.80–31.40 | 25.70–52.30 |
+| Warm scroll-last | 11.80–34.40 | 28.90–72.90 |
+
+The scroll-last and Previous medians favor the CDK table, with overlapping
+observed ranges. The cold and warm initial and Next ranges are disjoint in
+favor of the table in the current paired run. Compared with the historical
+cached table, cold transfer increases by 7,394 bytes due to the extra code
+needed to load and render the virtual viewport. Cold initial readiness rises
+from 1,558.80 to 1,642.50 ms and warm initial readiness rises from 803.40 to
+1,025.50 ms. The AG Grid warm initial median also rises from 1,092.70 ms in
+Step 18 to 1,336.00 ms in this run. Background activity differed between the
+runs, so the historical latency and blocking changes cannot be attributed
+solely to virtual scrolling.
+
+- **Verdict:** Retain the requested virtualized default with its substantially
+  smaller DOM and the lower initial loading cost observed against AG Grid.
+  With pages of only 50 rows, virtualization adds a cold-start delivery cost
+  compared with the historical cached table. The timing gains in the
+  scroll-last scenario are specific to programmatic jumps within a loaded
+  page. Sustained scroll smoothness and frame throughput were not measured.
+- **Verification:** 18 unit tests, 6 HTTP tests, 26 E2E tests, spec TypeScript
+  check and the production build passed. Mobile tests verify both a final
+  record reached by keyboard and pagination reset/recall, 200% root text,
+  logical ARIA row count/index and no extra network requests for cached
+  pages. Desktop tests verify column alignment and reaching the last order
+  of each view without a new API request. The initial focused desktop test
+  timed out because the AG Grid viewport selector was scoped to the wrong
+  element. It passed after correcting the selector, followed by the full
+  suite. The historical HTTP-cache and interaction benchmark readiness
+  selectors were adapted to the logical row count and first visible order.
+  Their complete measurement suites were outside this experiment. Existing
+  Products stylesheet budget and test-only Zone.js warnings remain.
+- **Environment:** Node 24.20.0, Chromium 151.0.7922.34, Windows, Intel Core
+  i7-13650HX. AC power confirmed. Nineteen Brave and two Node processes were
+  observed before the benchmark, with no TiWorker observed. WMI CPU samples
+  were 3%, 8%, 11%, 16%, 21%. Alternating variant order helps limit ordering
+  bias. Background activity and the single-machine desktop context limit
+  comparison with Step 18. Mobile hardware measurements, manual screen
+  reader verification, field metrics, heap memory, Lighthouse and concurrent
+  backend behavior are outside this run.
+
 ## Follow-up — zoneless change detection
 
 Zoneless change detection is active at Reference point 3. To isolate its effect,
