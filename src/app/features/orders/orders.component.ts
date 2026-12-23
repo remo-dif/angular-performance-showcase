@@ -1,9 +1,10 @@
 import { Component, linkedSignal, signal } from "@angular/core";
+import { RouterLink } from "@angular/router";
 import { loadOrderPage } from "../../data/orders";
 
 @Component({
   selector: "app-orders",
-  imports: [],
+  imports: [RouterLink],
   templateUrl: "./orders.component.html",
   styleUrl: "./orders.component.scss",
 })

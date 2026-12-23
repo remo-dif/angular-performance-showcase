@@ -2,7 +2,9 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./tests",
-  testMatch: process.env["BENCHMARK_PAGINATION"] === "1"
+  testMatch: process.env["BENCHMARK_ORDERS_GRID"] === "1"
+    ? "**/orders-grid.benchmark.ts"
+    : process.env["BENCHMARK_PAGINATION"] === "1"
     ? "**/product-pagination.benchmark.ts"
     : process.env["BENCHMARK_SEARCH"] === "1"
     ? "**/product-search.benchmark.ts"

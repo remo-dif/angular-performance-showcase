@@ -492,6 +492,58 @@ test("loads orders one page at a time on mobile", async ({ page }) => {
   );
 });
 
+test("AG Grid loads server blocks, virtualizes rows and reuses the previous block", async ({ page }) => {
+  const requests: string[] = [];
+  const errors: string[] = [];
+  page.on("request", request => {
+    const url = new URL(request.url());
+    if (url.pathname === "/api/v1/orders") requests.push(url.search);
+  });
+  page.on("pageerror", error => errors.push(error.message));
+  page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/orders");
+  await expect(page.getByText("20000 orders", { exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "AG Grid view" }).click();
+  const grid = page.getByRole("grid", { name: "Orders", exact: true });
+  const first = grid.locator('.ag-row[row-index="0"] [col-id="id"]');
+  await expect(first).toHaveText("1");
+  await expect(page.getByText("20000 orders", { exact: true })).toBeVisible();
+  expect(await grid.locator(".ag-row").count()).toBeLessThan(50);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  const pagination = page.getByRole("navigation", { name: "Orders pagination" });
+  await expect(pagination.getByRole("button", { name: "Previous" })).toBeDisabled();
+  await pagination.getByRole("button", { name: "Next" }).click();
+  await expect(grid.locator('.ag-row[row-index="50"] [col-id="id"]')).toHaveText("51");
+  await expect(page.getByText("Page 2 of 400")).toBeVisible();
+  await expect(pagination.getByRole("button", { name: "Next" })).toBeFocused();
+  await pagination.getByRole("button", { name: "Previous" }).click();
+  await expect(first).toHaveText("1");
+  // The initial table and newly mounted grid each request the first page.
+  expect(requests).toEqual(["?page=1", "?page=1", "?page=2"]);
+  expect(errors).toEqual([]);
+});
+
+test("AG Grid handles failed and empty server responses", async ({ page }) => {
+  let attempts = 0;
+  await page.route("**/api/v1/orders?page=1", route => {
+    attempts++;
+    return attempts === 1 ? route.fulfill({ status: 503 }) : route.continue();
+  });
+  await page.goto("/orders/grid");
+  await expect(page.getByRole("alert")).toHaveText("Could not load orders.");
+  await page.getByRole("button", { name: "Retry" }).click();
+  await expect(page.getByText("20000 orders", { exact: true })).toBeVisible();
+  await expect(page.getByRole("grid").locator('.ag-row[row-index="0"] [col-id="id"]')).toHaveText("1");
+  expect(attempts).toBe(2);
+
+  await page.unroute("**/api/v1/orders?page=1");
+  await page.route("**/api/v1/orders?page=1", route => route.fulfill({ json: { total: 0, pageCount: 0, orders: [] } }));
+  await page.reload();
+  await expect(page.getByText("No orders to display.")).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Orders pagination" })).toHaveCount(0);
+});
+
 test("opens a lightweight catalog on mobile and searches beyond the preview", async ({
   page,
 }) => {

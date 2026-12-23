@@ -1,0 +1,44 @@
+<div class="page" data-testid="orders-grid">
+  <h1><span class="heading-icon" aria-hidden="true">🛒 </span>Orders Management</h1>
+  <a routerLink="/orders" class="orders-view-link">Table view</a>
+  @if (facade.loading() || facade.total() === undefined && !facade.error()) {
+    <p role="status">Loading orders...</p>
+  } @else if (facade.error()) {
+    <p role="alert">Could not load orders.</p>
+    <button type="button" (click)="retry()">Retry</button>
+  } @else {
+    <p>{{ facade.total() }} orders</p>
+  }
+  @if (facade.total() === 0) {
+    <p>No orders to display.</p>
+  } @else {
+    <ag-grid-angular
+      class="orders-grid"
+      [modules]="modules"
+      [theme]="theme"
+      [columnDefs]="columns"
+      [defaultColDef]="defaultColumn"
+      [getRowId]="getRowId"
+      rowModelType="infinite"
+      [datasource]="facade.datasource"
+      [cacheBlockSize]="pageSize"
+      [maxBlocksInCache]="3"
+      [maxConcurrentDatasourceRequests]="1"
+      [pagination]="true"
+      [paginationPageSize]="pageSize"
+      [paginationPageSizeSelector]="false"
+      [suppressPaginationPanel]="true"
+      [rowBuffer]="3"
+      [animateRows]="false"
+      (gridReady)="onGridReady($event)"
+      (paginationChanged)="onPaginationChanged($event)"
+    />
+  }
+  @if (facade.pageCount() > 1) {
+    <nav class="pagination" aria-label="Orders pagination">
+      <button type="button" [disabled]="page() === 1" [attr.aria-disabled]="facade.loading() || facade.error() || null" (click)="changePage(-1)">Previous</button>
+      <span aria-live="polite">Page {{ page() }} of {{ facade.pageCount() }}</span>
+      <button type="button" [disabled]="page() === facade.pageCount()" [attr.aria-disabled]="facade.loading() || facade.error() || null" (click)="changePage(1)">Next</button>
+    </nav>
+  }
+</div>

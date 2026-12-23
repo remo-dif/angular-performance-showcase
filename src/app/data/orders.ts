@@ -13,8 +13,14 @@ export interface OrderPage {
   orders: Order[];
 }
 
+export const ORDER_PAGE_SIZE = 50;
+
+export function orderPageUrl(page: number): string {
+  return `/api/v1/orders?page=${page}`;
+}
+
 export function loadOrderPage(page: () => number) {
-  return httpResource<OrderPage>(() => `/api/v1/orders?page=${page()}`);
+  return httpResource<OrderPage>(() => orderPageUrl(page()));
 }
 
 export function loadAnalyticsOrderTotals() {

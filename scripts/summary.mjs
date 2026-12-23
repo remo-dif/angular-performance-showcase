@@ -33,6 +33,29 @@ function rangeSummary(samples) {
 export async function summarize(directory) {
   const read = async path => JSON.parse(await readFile(`${directory}/${path}`, 'utf8'));
   const { environment, chunks } = await read('bundle.json');
+  if (environment.ordersGridBenchmark) {
+    const { repetitions, repetitionsPerScenario, networkConditions } = await read('orders-grid/comparison.json');
+    const fields = [
+      ['Ready frame (ms)', 'durationMs'], ['Total transfer bytes', 'transferBytes'],
+      ['API transfer bytes', 'apiTransferBytes'], ['JS/CSS transfer bytes', 'jsCssTransferBytes'],
+      ['JS/CSS decoded bytes', 'jsCssDecodedBytes'], ['DOM elements', 'domElements'],
+      ['Rendered rows', 'renderedRows'], ['API requests', 'apiRequests'], ['HTTP 304 responses', 'api304'],
+      ['Long tasks', 'longTaskCount'], ['Window blocking (ms)', 'blockingMs'],
+    ];
+    const rows = [];
+    for (const mode of ['table', 'grid']) for (const state of ['cold', 'warm']) for (const phase of ['initial', 'next', 'previous']) {
+      for (const [label, key] of fields) rows.push(row(`${mode}-${state}-${phase}`, label,
+        repetitions.map(run => run[mode]?.[state]?.[phase]?.[key])));
+    }
+    await writeFile(`${directory}/summary.md`, [
+      '# Orders grid benchmark', '',
+      ...Object.entries(environment).map(([key, value]) => `- ${key}: ${value}`), '',
+      'Both variants use 50-record server pages and the same API. Each pair uses a fresh browser context per mode, with a second document for the warm visit. Next and Previous are measured from pointerdown to the next animation-frame callback with the correct first record and total. Window blocking sums long-task portions beyond 50 ms intersecting the measurement window. It is not Lighthouse TBT.',
+      '', '| Scenario | Metric | Samples | Median | p75 | Min | Max |', '| --- | --- | ---: | ---: | ---: | ---: | ---: |',
+      ...rows, '', `- ${repetitions.filter(run => !run.tableError && !run.gridError).length}/${repetitionsPerScenario} complete pairs. Network: ${JSON.stringify(networkConditions)}.`, '',
+    ].join('\n'));
+    return;
+  }
   if (environment.productPaginationBenchmark) {
     const rows = [];
     const coverage = [];

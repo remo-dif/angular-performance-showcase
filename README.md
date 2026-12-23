@@ -53,6 +53,11 @@ to compare the original in-memory behavior. Run
 for the paired throttled benchmark. To compare immediate and debounced
 server search, run `pnpm measure --label search-debounce --search --search-debounce --compression br`.
 
+Orders includes the [AG Grid Community comparison](http://localhost:4200/orders/grid)
+using the Infinite Row Model with 50-record server blocks and bounded caching.
+The original [responsive table](http://localhost:4200/orders) remains available.
+Measure both with `pnpm measure --label orders-grid --orders-grid --compression br`.
+
 ## Verify and measure
 
 ```sh

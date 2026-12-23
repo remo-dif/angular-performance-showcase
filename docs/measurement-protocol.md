@@ -243,6 +243,26 @@ include prefetches completed during the phase even after target readiness.
 The historical cache/search benchmarks explicitly use full mode to preserve
 their original acquisition model.
 
+For the Orders table and AG Grid Community experiment:
+
+```sh
+pnpm measure --label orders-grid --orders-grid --compression br
+```
+
+The same production build serves the original responsive table at
+`/orders` and the lazy AG Grid route at `/orders/grid`. Both use the
+50-order API and Previous/Next navigation. The Infinite Row Model uses
+50-record blocks, a three-block cache, and row virtualization inside
+each page. Sort and filter operations are disabled for the equivalent
+API contract. Fifteen pairs alternate the table/grid order, with fresh
+contexts and a second document in the same context for the warm visit.
+Compare the first page, next page and return to the first page, checking
+the four expected fields of the first row and total before readiness.
+Record DOM elements, rendered rows, network bytes, JavaScript/CSS
+bytes, API requests, HTTP 304s and action-window long-task blocking
+under the same CDP CPU and network constraints. The latter is a
+lab measure distinct from Lighthouse TBT.
+
 For a diagnostic Chrome Performance capture, run the targeted benchmark with
 `--trace`:
 

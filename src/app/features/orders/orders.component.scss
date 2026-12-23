@@ -6,6 +6,12 @@ h1 {
   font-size: var(--text-4xl);
   margin-bottom: var(--space-sm);
 }
+.orders-view-link {
+  display: inline-block;
+  margin-bottom: var(--space-sm);
+  color: var(--color-accent-cyan);
+}
+
 p {
   color: var(--color-text-secondary);
   margin-bottom: var(--space-xl);

@@ -30,6 +30,8 @@
     "@angular/forms": "^22.1.4",
     "@angular/platform-browser": "^22.1.4",
     "@angular/router": "^22.1.4",
+    "ag-grid-angular": "37.0.0",
+    "ag-grid-community": "37.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.6.0",
     "web-vitals": "^5.1.0",

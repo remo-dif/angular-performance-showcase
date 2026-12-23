@@ -16,24 +16,28 @@ import { lighthouseAudits, lcpSelector, summarize } from './summary.mjs';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 const gitSha = git('rev-parse', 'HEAD');
-const { values: { label, interaction, trace, cache, search, pagination, 'search-debounce': searchDebounce, compression, 'brotli-quality': brotliQuality, 'data-source': dataSource } } = parseArgs({ options: {
+const { values: { label, interaction, trace, cache, search, pagination, 'orders-grid': ordersGrid, 'search-debounce': searchDebounce, compression, 'brotli-quality': brotliQuality, 'data-source': dataSource } } = parseArgs({ options: {
   label: { type: 'string', default: 'baseline' },
   interaction: { type: 'string' },
   trace: { type: 'boolean', default: false },
   cache: { type: 'boolean', default: false },
   search: { type: 'boolean', default: false },
   pagination: { type: 'boolean', default: false },
+  'orders-grid': { type: 'boolean', default: false },
   'search-debounce': { type: 'boolean', default: false },
   compression: { type: 'string' },
   'brotli-quality': { type: 'string' },
   'data-source': { type: 'string', default: 'api' },
 } });
 if (!['api', 'fixtures'].includes(dataSource)) throw new Error('Use --data-source api or fixtures.');
-if (compression && (!(cache || search || pagination) || !['identity', 'gzip', 'br'].includes(compression))) {
-  throw new Error('Use --compression identity, gzip or br with --cache, --search or --pagination.');
+if (compression && (!(cache || search || pagination || ordersGrid) || !['identity', 'gzip', 'br'].includes(compression))) {
+  throw new Error('Use --compression identity, gzip or br with --cache, --search, --pagination or --orders-grid.');
 }
-if (brotliQuality && (!(cache || search || pagination) || compression !== 'br' || !['6', '11'].includes(brotliQuality))) {
-  throw new Error('Use --brotli-quality 6 or 11 with --cache, --search or --pagination and --compression br.');
+if (brotliQuality && (!(cache || search || pagination || ordersGrid) || compression !== 'br' || !['6', '11'].includes(brotliQuality))) {
+  throw new Error('Use --brotli-quality 6 or 11 with --cache, --search, --pagination or --orders-grid and --compression br.');
+}
+if (ordersGrid && (cache || search || pagination || interaction || trace || dataSource !== 'api')) {
+  throw new Error('Use --orders-grid by itself with the live API.');
 }
 if (pagination && (cache || search || interaction || trace || dataSource !== 'api')) {
   throw new Error('Use --pagination by itself with the live API.');
@@ -108,6 +112,7 @@ const environment = {
   ...(cache ? { cacheBenchmark: true } : {}),
   ...(search ? { productSearchBenchmark: true } : {}),
   ...(pagination ? { productPaginationBenchmark: true } : {}),
+  ...(ordersGrid ? { ordersGridBenchmark: true } : {}),
   ...(searchDebounce ? { productSearchDebounceBenchmark: true, searchDebounceMs: 150 } : {}),
   httpCompression: compression ?? 'auto',
   dataSource,
@@ -144,7 +149,7 @@ const traceOutput = trace ? `${archives}/performance` : '';
 if (trace) await mkdir(traceOutput, { recursive: true });
 if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `results=${output}\n`);
 console.log(`Recording measurements in ${output}`);
-for (const directory of pagination ? ['pagination'] : search ? ['search'] : cache ? ['cache'] : ['lighthouse', 'interactions']) {
+for (const directory of ordersGrid ? ['orders-grid'] : pagination ? ['pagination'] : search ? ['search'] : cache ? ['cache'] : ['lighthouse', 'interactions']) {
   await mkdir(`${output}/${directory}`, { recursive: true });
 }
 const save = (path, data) => writeFile(`${output}/${path}`, JSON.stringify(data, null, 2) + '\n');
@@ -171,6 +176,7 @@ try {
     BENCHMARK_CACHE: cache ? '1' : '',
     BENCHMARK_SEARCH: search ? '1' : '',
     BENCHMARK_PAGINATION: pagination ? '1' : '',
+    BENCHMARK_ORDERS_GRID: ordersGrid ? '1' : '',
     BENCHMARK_ENVIRONMENT: JSON.stringify(environment),
     CHROME_PATH: chromePath,
   });
@@ -183,7 +189,7 @@ try {
 
   const profileRoot = resolve('.lighthouseci', 'profiles');
   await mkdir(profileRoot, { recursive: true });
-  for (const scenario of interaction || cache || search || pagination ? [] : ['dashboard', 'products', 'analytics']) {
+  for (const scenario of interaction || cache || search || pagination || ordersGrid ? [] : ['dashboard', 'products', 'analytics']) {
     for (let run = 1; run <= 7; run++) {
       console.log(`Lighthouse ${scenario} ${run}/7`);
       const userDataDir = await mkdtemp(resolve(profileRoot, 'chrome-'));
