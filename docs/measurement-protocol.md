@@ -254,12 +254,16 @@ The same production build serves the responsive table at
 50-order API and Previous/Next navigation. The Infinite Row Model uses
 50-record blocks, a three-block cache, and row virtualization inside
 each page. The default table also retains three recently visited pages
-in a component-scoped least-recently-used cache. Both caches start empty
+in a component-scoped least-recently-used cache and renders the page with
+CDK virtual scrolling. Both caches start empty
 in a new document. Sort and filter operations are disabled for the equivalent
 API contract. Fifteen pairs alternate the table/grid order, with fresh
 contexts and a second document in the same context for the warm visit.
 Compare the first page, next page and return to the first page, checking
 the four expected fields of the first row and total before readiness.
+The scroll-last phase additionally measures a programmatic scroll to the
+bottom of the current page until the last record intersects the viewport
+and the next animation-frame callback; it requires zero additional API requests.
 Record DOM elements, rendered rows, network bytes, JavaScript/CSS
 bytes, API requests, HTTP 304s and action-window long-task blocking
 under the same CDP CPU and network constraints. The latter is a

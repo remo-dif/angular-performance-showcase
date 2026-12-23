@@ -434,13 +434,14 @@ test("loads orders one page at a time on mobile", async ({ page }) => {
 
   await page.goto("/orders");
   const table = page.getByRole("table", { name: "Orders", exact: true });
-  const rows = table.locator("tbody tr");
+  const viewport = table.locator(".orders-viewport");
+  const rows = viewport.getByRole("row");
   const pagination = page.getByRole("navigation", {
     name: "Orders pagination",
   });
   const previous = pagination.getByRole("button", { name: "Previous" });
   const next = pagination.getByRole("button", { name: "Next" });
-  await expect(rows).toHaveCount(50);
+  await expect.poll(() => rows.count()).toBeLessThan(50);
   await expect(
     rows.first().getByRole("cell", { name: "1", exact: true }),
   ).toBeVisible();
@@ -463,18 +464,30 @@ test("loads orders one page at a time on mobile", async ({ page }) => {
   await expect(previous).toBeDisabled();
   expect(orderRequests).toEqual(["/api/v1/orders?page=1"]);
 
+  await viewport.focus();
+  await viewport.press("End");
+  const last = viewport.locator('[data-order-id="50"]');
+  await expect(last).toBeInViewport();
+  await expect(last).toHaveAttribute("aria-rowindex", "51");
+  await expect(table).toHaveAttribute("aria-rowcount", "51");
+  await expect.poll(() => rows.count()).toBeLessThan(50);
+  expect(orderRequests).toEqual(["/api/v1/orders?page=1"]);
+
   await next.click();
   await expect(next).toBeFocused();
   await expect(page.getByText("Page 2 of 400", { exact: true })).toBeVisible();
   await expect(
     rows.first().getByRole("cell", { name: "51", exact: true }),
   ).toBeVisible();
-  await expect(rows).toHaveCount(50);
+  await expect.poll(() => rows.count()).toBeLessThan(50);
   expect(orderRequests).toEqual([
     "/api/v1/orders?page=1",
     "/api/v1/orders?page=2",
   ]);
 
+  await viewport.focus();
+  await viewport.press("End");
+  await expect(viewport.locator('[data-order-id="100"]')).toBeInViewport();
   await previous.click();
   await expect(
     rows.first().getByRole("cell", { name: "1", exact: true }),
@@ -493,10 +506,12 @@ test("loads orders one page at a time on mobile", async ({ page }) => {
   ]);
 
   await page.addStyleTag({ content: "html { font-size: 200%; }" });
+  await expect(rows.first()).toHaveCSS("height", "320px");
   const widths = await rows
     .first()
     .evaluate((row) => [row.clientWidth, row.scrollWidth]);
   expect(widths[1]).toBe(widths[0]);
+  expect(await rows.first().evaluate(row => [...row.querySelectorAll<HTMLElement>("[role=cell]")].every(cell => cell.getBoundingClientRect().bottom <= row.getBoundingClientRect().bottom))).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     320,
   );
@@ -532,6 +547,42 @@ test("AG Grid loads server blocks, virtualizes rows and reuses the previous bloc
   // The initial table and newly mounted grid each request the first page.
   expect(requests).toEqual(["?page=1", "?page=1", "?page=2"]);
   expect(errors).toEqual([]);
+});
+
+test("scrolls to the last order in both desktop views without another request", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  const requests: string[] = [];
+  page.on("request", request => {
+    const url = new URL(request.url());
+    if (url.pathname === "/api/v1/orders") requests.push(url.search);
+  });
+  await page.goto("/orders");
+  const table = page.getByRole("table", { name: "Orders", exact: true });
+  const viewport = table.locator(".orders-viewport");
+  await expect(viewport.locator('[data-order-id="1"]')).toBeInViewport();
+  await expect(viewport.getByRole("row").first()).toHaveCSS("height", "52px");
+  const aligned = await table.evaluate(element => {
+    const headers = [...element.querySelectorAll('[role="columnheader"]')];
+    const cells = [...element.querySelectorAll('.order-row:first-child [role="cell"]')];
+    return headers.length === 4 && cells.length === 4 && headers.every((header, index) => {
+      const a = header.getBoundingClientRect();
+      const b = cells[index].getBoundingClientRect();
+      return Math.abs(a.left - b.left) < 1 && Math.abs(a.width - b.width) < 1;
+    });
+  });
+  expect(aligned).toBe(true);
+  await viewport.evaluate(element => { element.scrollTop = element.scrollHeight; });
+  await expect(viewport.locator('[data-order-id="50"]')).toBeInViewport();
+  expect(await viewport.getByRole("row").count()).toBeLessThan(50);
+  expect(requests).toEqual(["?page=1"]);
+
+  await page.getByRole("link", { name: "AG Grid view" }).click();
+  const grid = page.getByRole("grid", { name: "Orders", exact: true });
+  await expect(grid.locator('.ag-row[row-index="0"]')).toBeInViewport();
+  const gridViewport = page.locator(".ag-grid-viewport");
+  await gridViewport.evaluate(element => { element.scrollTop = element.scrollHeight; });
+  await expect(grid.locator('.ag-row[row-index="49"]')).toBeInViewport();
+  expect(requests).toEqual(["?page=1", "?page=1"]);
 });
 
 test("AG Grid handles failed and empty server responses", async ({ page }) => {

@@ -15,16 +15,23 @@ async function install(page: Page, mode: Mode, first: Order) {
       tasks.push(...list.getEntries().map(({ startTime, duration }) => ({ startTime, duration })));
     });
     observer.observe({ type: "longtask" });
-    const check = (order: Order, startMs: number) => {
+    const check = (order: Order, startMs: number, requireVisible = false) => {
       const row = mode === "table"
-        ? document.querySelector("app-orders tbody tr")
+        ? document.querySelector(`.order-row[data-order-id="${order.id}"]`)
         : document.querySelector(`.ag-row[row-index="${order.id - 1}"]`);
       const cells = mode === "table"
-        ? [...(row?.querySelectorAll("td") ?? [])].map(cell => [...cell.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent).join("").trim())
+        ? [...(row?.querySelectorAll("[role=cell]") ?? [])].map(cell => [...cell.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent).join("").trim())
         : ["id", "product", "quantity", "total"].map(key => row?.querySelector(`[col-id="${key}"]`)?.textContent?.trim());
       const expected = [String(order.id), order.product, String(order.quantity), String(order.total)];
-      const ready = cells.length === 4 && cells.every((value, index) => value === expected[index]) &&
-        Boolean(row?.getBoundingClientRect().height) &&
+      const bounds = row?.getBoundingClientRect();
+      let visible = true;
+      if (requireVisible) {
+        const viewport = document.querySelector(mode === "table" ? ".orders-viewport" : ".ag-grid-viewport");
+        const clip = viewport?.getBoundingClientRect();
+        visible = Boolean(bounds && clip && bounds.top < clip.bottom && bounds.bottom > clip.top);
+      }
+      const ready = visible && cells.length === 4 && cells.every((value, index) => value === expected[index]) &&
+        Boolean(bounds?.height) &&
         [...document.querySelectorAll("app-orders p, app-orders-grid p")].some(element => element.textContent?.trim() === "20000 orders");
       if (ready) {
         requestAnimationFrame(() => {
@@ -32,10 +39,10 @@ async function install(page: Page, mode: Mode, first: Order) {
           Reflect.set(window, "ordersReady", {
             startMs, readyMs,
             domElements: document.querySelectorAll("*").length,
-            renderedRows: document.querySelectorAll(mode === "table" ? "app-orders tbody tr" : ".ag-row").length,
+            renderedRows: document.querySelectorAll(mode === "table" ? "app-orders .order-row" : ".ag-row").length,
           });
         });
-      } else requestAnimationFrame(() => check(order, startMs));
+      } else requestAnimationFrame(() => check(order, startMs, requireVisible));
     };
     Reflect.set(window, "observeOrder", check);
     Reflect.set(window, "readOrderSample", () => {
@@ -101,7 +108,7 @@ async function measure(browser: Browser, baseURL: string | undefined, mode: Mode
         });
         const api = [...requests.values()];
         expect(api.every(request => request.source === "api")).toBe(true);
-        expect(api).toHaveLength(phase === "previous" ? 0 : 1);
+        expect(api).toHaveLength(phase === "previous" || phase === "scrollLast" ? 0 : 1);
         result[phase] = { ...sample, apiRequests: api.length, api304: api.filter(request => request.wireStatus === 304).length, requests: api };
         requests.clear();
       }
@@ -123,6 +130,14 @@ async function measure(browser: Browser, baseURL: string | undefined, mode: Mode
       await record("initial");
       await navigate("Next", orders[50], 2, "next");
       await navigate("Previous", orders[0], 1, "previous");
+      const viewport = page.locator(mode === "table" ? ".orders-viewport" : ".ag-grid-viewport");
+      await viewport.evaluate((element, expected) => {
+        Reflect.set(window, "ordersReady", undefined);
+        const startMs = performance.now();
+        element.scrollTop = element.scrollHeight;
+        requestAnimationFrame(() => Reflect.get(window, "observeOrder")(expected, startMs, true));
+      }, orders[49]);
+      await record("scrollLast");
       await page.close();
     }
   } finally {

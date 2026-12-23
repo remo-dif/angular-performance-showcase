@@ -127,7 +127,7 @@ async function visit(context: BrowserContext, route: Route, cpuThrottlingRate: n
           case "analytics":
             return Boolean(document.querySelector('[data-testid="order-chart"]')?.getAttribute("points"));
           case "orders":
-            return document.querySelectorAll("app-orders tbody tr").length === 50;
+            return document.querySelector('app-orders [role="table"][aria-rowcount="51"] [data-order-id="1"]') !== null;
           case "products": {
             const visible = [...document.querySelectorAll<HTMLImageElement>(".product-list-item img")].filter(img => {
               const rect = img.getBoundingClientRect();
@@ -167,7 +167,8 @@ async function visit(context: BrowserContext, route: Route, cpuThrottlingRate: n
         await expect(page.getByTestId("order-chart")).toHaveAttribute("points", chartPoints);
         break;
       case "orders":
-        await expect(page.locator("app-orders tbody tr")).toHaveCount(50);
+        await expect(page.getByRole("table", { name: "Orders", exact: true })).toHaveAttribute("aria-rowcount", "51");
+        await expect(page.locator('app-orders [data-order-id="1"]')).toBeVisible();
         await expect(page.getByText("20000 orders", { exact: true })).toBeVisible();
         break;
     }

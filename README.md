@@ -56,7 +56,8 @@ server search, run `pnpm measure --label search-debounce --search --search-debou
 Orders includes the [AG Grid Community comparison](http://localhost:4200/orders/grid)
 using the Infinite Row Model with 50-record server blocks and bounded caching.
 The default [responsive table](http://localhost:4200/orders) also caches up to
-three recently visited pages in its scoped `OrdersFacade`.
+three recently visited pages in its scoped `OrdersFacade` and virtualizes
+the rows within each page with Angular CDK.
 Measure both with `pnpm measure --label orders-grid --orders-grid --compression br`.
 
 ## Verify and measure

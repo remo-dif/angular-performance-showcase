@@ -43,13 +43,16 @@ export async function summarize(directory) {
       ['Long tasks', 'longTaskCount'], ['Window blocking (ms)', 'blockingMs'],
     ];
     const rows = [];
-    for (const mode of ['table', 'grid']) for (const state of ['cold', 'warm']) for (const phase of ['initial', 'next', 'previous']) {
+    const phases = ['initial', 'next', 'previous'];
+    if (repetitions.some(run => run.table?.cold?.scrollLast || run.grid?.cold?.scrollLast)) phases.push('scrollLast');
+    for (const mode of ['table', 'grid']) for (const state of ['cold', 'warm']) for (const phase of phases) {
       for (const [label, key] of fields) rows.push(row(`${mode}-${state}-${phase}`, label,
         repetitions.map(run => run[mode]?.[state]?.[phase]?.[key])));
     }
     await writeFile(`${directory}/summary.md`, [
       '# Orders grid benchmark', '',
       ...Object.entries(environment).map(([key, value]) => `- ${key}: ${value}`), '',
+      ...(phases.includes('scrollLast') ? ['Scroll-last measures from a programmatic scroll to the end of the current page until the last record intersects the viewport and the next animation-frame callback.'] : []),
       'Both variants use 50-record server pages and the same API. Each pair uses a fresh browser context per mode, with a second document for the warm visit. Next and Previous are measured from pointerdown to the next animation-frame callback with the correct first record and total. Window blocking sums long-task portions beyond 50 ms intersecting the measurement window. It is not Lighthouse TBT.',
       '', '| Scenario | Metric | Samples | Median | p75 | Min | Max |', '| --- | --- | ---: | ---: | ---: | ---: | ---: |',
       ...rows, '', `- ${repetitions.filter(run => !run.tableError && !run.gridError).length}/${repetitionsPerScenario} complete pairs. Network: ${JSON.stringify(networkConditions)}.`, '',

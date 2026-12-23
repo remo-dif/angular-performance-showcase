@@ -49,7 +49,7 @@ const scenarios = [
     name: "orders-first-page",
     target: 'a[href="/orders"]',
     event: "pointerdown",
-    ready: "app-orders tbody",
+    ready: 'app-orders [role="table"]',
   },
 ] as const;
 
@@ -93,8 +93,8 @@ async function observeAction(
             }
             if (readiness.kind === "rows") {
               return (
-                (element as HTMLTableSectionElement | null)?.rows.length ===
-                readiness.rows
+                Number(element?.getAttribute("aria-rowcount")) === readiness.rows + 1 &&
+                Boolean(element?.querySelector('[data-order-id="1"]'))
               );
             }
             if (readiness.kind === "query") {
@@ -338,9 +338,8 @@ for (const scenario of scenarios) {
             { timeout: 30000 },
           );
         } else if (readiness.kind === "rows") {
-          await expect(page.locator(`${scenario.ready} tr`)).toHaveCount(
-            readiness.rows,
-          );
+          await expect(page.locator(scenario.ready)).toHaveAttribute("aria-rowcount", String(readiness.rows + 1));
+          await expect(page.locator(`${scenario.ready} [data-order-id="1"]`)).toBeVisible();
         } else {
           await expect(page.locator(scenario.ready)).toHaveText(readiness.text);
         }
