@@ -1492,6 +1492,102 @@ solely to virtual scrolling.
   reader verification, field metrics, heap memory, Lighthouse and concurrent
   backend behavior are outside this run.
 
+### Step 19 repeat with Brave closed
+
+The initial loading cost was checked again using fresh production builds
+of the exact Step 18 and Step 19 measured commits. The experiments ran
+sequentially in a detached worktree with its own lockfile-pinned offline pnpm
+installation, leaving `optimized` checked out in the primary workspace.
+The archived result directories were assigned the next repository indices
+on import, with the original measurements and environment SHA preserved.
+No application or evaluator code was modified for the repeat.
+
+| Revision | Command | Results |
+| --- | --- | --- |
+| `80e31925d5f7d41a429d96acc004ddecadbb28e9` | `pnpm measure --label orders-page-cache-repeat --orders-grid --compression br` | [Step 18 repeat](../results/41-orders-page-cache-repeat-80e3192/summary.md) · [raw repetitions](../results/41-orders-page-cache-repeat-80e3192/orders-grid/comparison.json) |
+| `2d17c7ff221b37a0e4388ce3f46fc9fb8917df48` | `pnpm measure --label orders-virtualization-repeat --orders-grid --compression br` | [Step 19 repeat](../results/42-orders-virtualization-repeat-2d17c7f/summary.md) · [raw repetitions](../results/42-orders-virtualization-repeat-2d17c7f/orders-grid/comparison.json) |
+
+Both runs use 15 alternating table/AG Grid pairs, fresh desktop contexts,
+Node 24.20.0, Chromium 151.0.7922.34, CPU throttling 4×, 150 ms latency,
+204,800 B/s download, 84,375 B/s upload, Brotli 11 static assets and Brotli
+6 API responses. The initial-ready condition checks the expected first
+record and total, followed by the next animation-frame callback. Both
+production builds and benchmark suites passed. All 15 pairs of each run
+completed (180 phase samples at Step 18 and 240 at Step 19). The shared
+initial, Next and Previous phases are comparable, with an additional
+scroll-last phase in the Step 19 protocol. The latter also takes place
+before opening the second (warm) document.
+
+#### Initial-ready timing (median, p75, min–max, ms)
+
+| View and cache state | Step 18 repeat | Step 19 repeat | Median change |
+| --- | ---: | ---: | ---: |
+| Table cold | 1,584.40 / 1,594.00 / 1,537.40–1,723.30 | 1,643.60 / 1,655.60 / 1,632.00–1,670.00 | +59.20 (+3.74%) |
+| Table warm | 940.70 / 980.30 / 852.20–1,334.80 | 1,141.20 / 1,150.70 / 970.10–1,198.30 | +200.50 (+21.31%) |
+| AG Grid cold | 2,874.50 / 2,893.50 / 2,858.10–3,435.90 | 2,886.50 / 2,892.40 / 2,852.40–3,228.50 | +12.00 (+0.42%) |
+| AG Grid warm | 1,597.20 / 1,642.10 / 1,486.60–2,084.30 | 1,586.50 / 1,635.50 / 1,485.30–1,664.10 | −10.70 (−0.67%) |
+
+Both table initial-ready medians increased again, and the cold Step 18
+p75 is below the Step 19 minimum. The full observed ranges overlap. The
+median AG Grid initial timings varied by less than 1%, even though the
+absolute warm timings differ from the original Step 18 and Step 19 runs.
+This control supports a table-specific opening cost in the repeated
+experiment. Revisions were measured in sequential batches and were not
+randomly interleaved, so the exact delta remains subject to background
+activity and order effects.
+
+#### Table loading, rendering and interactions (median)
+
+| Metric | Step 18 cached table | Step 19 CDK table |
+| --- | ---: | ---: |
+| Cold total transfer (bytes) | 99,189 | 106,583 |
+| Warm total transfer (bytes) | 2,272 | 2,272 |
+| JS/CSS decoded (bytes, either visit) | 330,034 | 358,318 |
+| Cold window blocking (ms) | 173 | 186 |
+| Warm window blocking (ms) | 281 | 411 |
+| DOM elements | 518 | 180 |
+| Rendered order rows | 50 | 12 |
+| Cold Previous (ms) | 29.10 | 20.00 |
+| Warm Previous (ms) | 53.00 | 27.90 |
+| Cold scroll-last (ms) | — | 20.90 |
+| Warm scroll-last (ms) | — | 21.50 |
+
+The CDK table repeatedly transfers 7,394 additional cold bytes (+7.45%)
+and decodes 28,284 additional JS/CSS bytes (+8.57%). Cold and warm
+visits benefit from the same API data size and count as before. The
+additional CDK chunk is visible in the cold Resource Timing entries.
+The timings below are derived from the first `/api/v1/orders` entry and
+ready-frame timestamp in each raw visit, with medians computed separately.
+
+| Timing (ms from navigation, except response-to-ready) | Step 18 | Step 19 |
+| --- | ---: | ---: |
+| Cold API start | 1,338.00 | 1,385.10 |
+| Cold API response end | 1,516.40 | 1,564.50 |
+| Cold API response end to ready | 66.20 | 79.60 |
+| Warm API start | 658.10 | 817.50 |
+| Warm API response end | 839.30 | 999.80 |
+| Warm API response end to ready | 115.50 | 134.20 |
+
+The larger median delay precedes the API response, consistent with work
+or scheduling prior to requesting order data. These timings do not
+quantify how much time is spent specifically parsing CDK, executing Angular
+or rendering. A CPU trace would be required for that attribution. In the
+same Step 19 repeat, AG Grid's cold and warm scroll-last medians were 60.30
+and 57.10 ms compared with 20.90 and 21.50 ms for CDK. Both variants made
+zero API requests or transfers on Previous and scroll-last. The CDK
+view retains its smaller DOM and lower repeat navigation latency, with a
+measurable startup trade-off against the pre-virtualization cached table.
+
+**Environment and limitations.** Brave was absent in process checks before
+both runs and after completion. AC power was confirmed before setup. Twelve
+Node processes were listed before Step 18, and 16 before Step 19. WMI CPU
+samples before the respective runs were 48%, 56%, 54%, 29%, 42% and 16%,
+26%, 7%, 6%, 5%; the earlier worktree dependency installation had just
+finished. Background activity was therefore still variable. Measurements
+are local lab timings for the specified 50-record page under CPU/network
+emulation. Field Core Web Vitals and physical mobile performance were
+outside the repeat. The original measurements remain in the repository.
+
 ## Follow-up — zoneless change detection
 
 Zoneless change detection is active at Reference point 3. To isolate its effect,
